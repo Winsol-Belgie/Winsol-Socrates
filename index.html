@@ -841,21 +841,34 @@
       const statusEl = document.getElementById("admin-matrix-status");
       const btn = document.getElementById("admin-translate-btn");
       btn.disabled = true;
-      statusEl.innerHTML = `<span style="color:#888">🌐 Vertalingen worden gegenereerd… (kan 30-60s duren)</span>`;
-      try {
-        const res = await fetch(`${TS_API}/admin/translate-all`, {
-          method: "POST",
-          headers: { "X-Auth-Token": authToken },
-        });
-        const d = await res.json();
-        if (res.ok) {
-          const failInfo = d.failed && d.failed.length ? ` · ${d.failed.length} mislukt` : "";
-          statusEl.innerHTML = `<span style="color:green">✓ ${d.translated}/${d.total} vertalingen gecached${failInfo}</span>`;
-        } else {
-          statusEl.innerHTML = `<span style="color:#c53030">Fout: ${d.error}</span>`;
+      // Eén request per item (handleiding/component × taal): kort, betrouwbaar, met voortgang
+      const targets = ["MANUAL", "SCREEN", "LAMEL", "LED", "ZIP"];
+      const langs   = ["fr", "en", "de", "es", "it"];
+      const jobs    = targets.flatMap(tg => langs.map(l => ({ target: tg, lang: l })));
+      let done = 0, ok = 0;
+      const failed = [];
+      const show = () => { statusEl.innerHTML = `<span style="color:#888">🌐 Vertalen… ${done}/${jobs.length}</span>`; };
+      show();
+      async function runJob(job) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const res = await fetch(`${TS_API}/admin/translate-one`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "X-Auth-Token": authToken },
+              body: JSON.stringify(job),
+            });
+            if (res.ok) { ok++; return; }
+          } catch {}
         }
-      } catch (err) {
-        statusEl.innerHTML = `<span style="color:#c53030">Fout: ${err.message}</span>`;
+        failed.push(`${job.target} ${job.lang.toUpperCase()}`);
+      }
+      const queue = jobs.slice();
+      const worker = async () => { while (queue.length) { await runJob(queue.shift()); done++; show(); } };
+      try {
+        await Promise.all([worker(), worker(), worker(), worker()]);
+        statusEl.innerHTML = failed.length
+          ? `<span style="color:#c53030">${ok}/${jobs.length} klaar · mislukt: ${failed.join(", ")} — druk opnieuw op Vertalen</span>`
+          : `<span style="color:green">✓ ${ok}/${jobs.length} vertalingen klaar</span>`;
       } finally {
         btn.disabled = false;
       }
