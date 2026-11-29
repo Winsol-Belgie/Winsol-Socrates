@@ -549,3 +549,11 @@ button:disabled { opacity:.6; cursor:not-allowed; }
 .sup-camera video { width:100%; max-height:75vh; background:#000; border-radius:8px; object-fit:contain; }
 .sup-camera-bar { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
 .sup-camera-bar .ts-btn.primary { display:inline-flex; align-items:center; gap:6px; }
+/* Support-status: één balk + één knop */
+.sup-state-bar { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; border:1px solid var(--border); margin:4px 0 12px; }
+.sup-state-bar .sup-dot { width:14px; height:14px; }
+.sup-state-bar b { display:block; font-size:1rem; letter-spacing:.02em; }
+.sup-state-bar small { display:block; color:var(--muted); font-size:0.82rem; margin-top:2px; }
+.sup-state-bar.on  { background:#dcfce7; border-color:#22c55e; }
+.sup-state-bar.off { background:#f1f1f3; border-color:#d1d5db; }
+.sup-state-btn { min-width:220px; }
