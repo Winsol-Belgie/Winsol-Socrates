@@ -589,3 +589,19 @@ img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover
 @media (max-width: 560px) { .sup-start-btn { width:100%; justify-content:center; } }
 @media (max-width: 640px) { .composer > .sup-icon-btn, .composer > .mic-btn { justify-self:start; } }
 .sup-icon-btn.mic-recording { background:#fee2e2; border-color:#ef4444; color:#b91c1c; animation: mic-pulse 1s ease-in-out infinite; }
+/* Afsluitnotitie + archief */
+.sup-modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:9998; padding:16px; }
+.sup-modal-box { background:#fff; border-radius:12px; padding:18px; width:min(560px,100%); box-shadow:0 10px 40px rgba(0,0,0,.2); }
+.sup-modal-box h2 { font-size:1.05rem; margin:0 0 8px; }
+.sup-modal-box textarea, .sup-note-edit, .sup-hist-search { width:100%; box-sizing:border-box; font-family:inherit; font-size:0.95rem; padding:10px; border:1px solid var(--border); border-radius:8px; margin-top:8px; }
+.sup-h3 { font-size:0.9rem; margin:14px 0 0; }
+.sup-orig { font-size:0.75rem; color:var(--muted); margin-top:4px; font-style:italic; }
+.sup-hist-list { display:flex; flex-direction:column; margin-top:10px; max-height:60vh; overflow:auto; }
+.sup-hist-row { display:grid; grid-template-columns:120px 1fr 1.3fr; gap:12px; align-items:center; text-align:left; background:#fff; border:none; border-top:1px solid var(--border); border-radius:0; padding:10px 6px; font-weight:400; color:var(--text); }
+.sup-hist-row:hover { background:#fffbe6; }
+.sup-hist-date { font-size:0.8rem; color:var(--muted); }
+.sup-hist-who small { display:block; color:var(--muted); font-size:0.78rem; }
+.sup-hist-note { font-size:0.85rem; }
+.sup-hist-note.empty { color:#b45309; font-style:italic; }
+#sup-archive { margin-top:12px; }
+@media (max-width:640px) { .sup-hist-row { grid-template-columns:1fr; gap:4px; } }

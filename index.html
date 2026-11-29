@@ -505,7 +505,8 @@
       // Admin: enkel voor admins
       document.getElementById("tab-btn-admin").style.display = (role === "admin") ? "" : "none";
       // Support-tab: enkel voor supportmedewerkers
-      document.getElementById("tab-btn-support").style.display = (!isGuest && info && info.support) ? "" : "none";
+      // Support-tab: supportmedewerkers (status + gesprekken) en admins (archief)
+      document.getElementById("tab-btn-support").style.display = (!isGuest && ((info && info.support) || role === "admin")) ? "" : "none";
       // Live support-chat starten (niet voor gasten)
       if (!isGuest && typeof window.supStart === "function") window.supStart(info || {});
       activateTab("handleiding");

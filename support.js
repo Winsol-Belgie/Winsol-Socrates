@@ -85,7 +85,9 @@
   let selGroup = null, lastNotice = "", lastError = "";
   const rendered = { chat: null, desk: null };   // conv-id die momenteel in elk paneel staat
   let ackedUpTo = 0;
-  let chatMode = "ai";                            // "ai" = SO!Crates, "live" = live support                              // hoogste id van de ander dat we al bevestigd hebben
+  let chatMode = "ai";
+  let lastClosedForNote = null;                   // {id, naam} na afsluiten door installateur
+  let histItems = null, histQuery = "", histOpen = null, histFocusNote = false, histMsg = "";                            // "ai" = SO!Crates, "live" = live support                              // hoogste id van de ander dat we al bevestigd hebben
 
   // Vinkjes (WhatsApp-stijl) voor eigen berichten
   const TICK1 = '<svg viewBox="0 0 16 11" width="16" height="11"><path d="M11.1.6 4.6 7.9 1.9 5.3.8 6.4l3.9 3.8L12.2 1.7z" fill="currentColor"/></svg>';
@@ -136,7 +138,7 @@
   function send(obj) { if (connected()) ws.send(JSON.stringify(obj)); }
 
   function handle(m) {
-    if (m.type === "hello")    { me = m.me; renderDesk(); return; }
+    if (m.type === "hello")    { me = m.me; renderDesk(); if (canArchive() && histItems === null) { renderArchive(); loadHistory(); } return; }
     if (m.type === "presence") { presence = m; render(); return; }
     if (m.type === "conv") {
       conv = m.conv; ackedUpTo = 0; lastNotice = ""; lastError = ""; render();
@@ -178,10 +180,22 @@
     if (m.type === "closed") {
       if (conv && conv.id === m.convId) {
         const wasInstaller = conv.installer.username === authUsername;
+        if (!wasInstaller && m.by !== authUsername) {
+          lastClosedForNote = { id: conv.id, naam: conv.installer.naam || conv.installer.username };
+        }
         conv = null; selGroup = null;
         lastNotice = wasInstaller ? t().ended : "";
       }
-      render(); return;
+      render();
+      if (canArchive()) loadHistory();
+      return;
+    }
+    if (m.type === "history")     { histItems = m.items; renderArchive(); return; }
+    if (m.type === "historyConv") { histOpen = m.conv; renderArchive(); return; }
+    if (m.type === "noteSaved") {
+      const it = (histItems || []).find(x => x.id === m.convId); if (it) it.note = m.note;
+      if (histOpen && histOpen.id === m.convId) histOpen.note = m.note;
+      histMsg = "✓ Notitie opgeslagen"; renderArchive(); return;
     }
     if (m.type === "error") {
       lastError = m.message === "not_available" ? t().notAvail : (m.message || "");
@@ -364,11 +378,21 @@
   }
 
   // Supportkant (Support-tab, Nederlands)
+  const canArchive = () => !!(info.support || authRole === "admin");
+  function deskParts() {
+    const root = document.getElementById("sup-desk");
+    if (!root) return {};
+    if (!root.querySelector("#sup-desk-main")) root.innerHTML = `<div id="sup-desk-main"></div><div id="sup-archive"></div>`;
+    return { main: root.querySelector("#sup-desk-main"), arch: root.querySelector("#sup-archive") };
+  }
   function renderDesk() {
-    const el = document.getElementById("sup-desk");
-    if (!el || stopped || !info.support) return;
+    if (stopped || !canArchive()) return;
+    const { main: el, arch } = deskParts();
+    if (!el) return;
     const mine = conv && conv.support.username === authUsername ? conv : null;
     const manual = me?.status || "offline";
+    arch.style.display = mine ? "none" : "";
+    if (!info.support) { el.innerHTML = ""; rendered.desk = null; return; }   // admin zonder supportprofiel: enkel archief
 
     if (mine) {
       if (rendered.desk !== mine.id) {
@@ -386,8 +410,12 @@
 
     // Eén statusbalk (huidige toestand) + één knop (de actie)
     const on = manual === "available";
+    const closedBanner = lastClosedForNote
+      ? `<div class="sup-banner">Het gesprek met ${esc(lastClosedForNote.naam)} werd afgesloten door de installateur.
+           <button class="ts-btn primary ts-btn-sm" data-addnote style="margin-left:8px">Notitie toevoegen</button>
+           <button class="ts-btn secondary ts-btn-sm" data-skipnote>Later</button></div>` : "";
     const myGroups = (info.groups || []).map(groupName).join(", ");
-    el.innerHTML = `<div class="sup-card"><h2>🎧 Support</h2>
+    el.innerHTML = `${closedBanner}<div class="sup-card"><h2>🎧 Support</h2>
       <p class="sup-sub">${connected() ? "Verbonden" : "Niet verbonden — opnieuw verbinden…"} · Groepen: ${esc(myGroups || "—")}</p>
       <div class="sup-state-bar ${on ? "on" : "off"}">
         <span class="sup-dot ${on ? "available" : ""}"></span>
@@ -404,10 +432,94 @@
           ? `<p class="sup-note sup-error">🔕 Meldingen zijn geblokkeerd in je browser. Klik op het slotje links van het webadres → Meldingen → Toestaan, en herlaad de pagina.</p>`
           : `<p class="sup-note">🔔 Bij "Zet mij beschikbaar" vraagt je browser of SO!Crates meldingen mag tonen — kies <b>Toestaan</b>.</p>`}
       </div>`;
+    el.querySelector("[data-addnote]")?.addEventListener("click", () => {
+      const id = lastClosedForNote.id; lastClosedForNote = null; renderDesk(); openHistoryConv(id, true);
+    });
+    el.querySelector("[data-skipnote]")?.addEventListener("click", () => { lastClosedForNote = null; renderDesk(); });
     el.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", async () => {
       if (b.dataset.st === "available") await askNotifyPermission();
       send({ type: "status", status: b.dataset.st });
     }));
+  }
+
+  // ── Afsluiten met notitie (support) ─────────────────────────────────────────
+  function noteDialog(initial) {
+    return new Promise(resolve => {
+      const ov = document.createElement("div");
+      ov.className = "sup-modal";
+      ov.innerHTML = `<div class="sup-modal-box">
+        <h2>Gesprek afsluiten</h2>
+        <label class="sup-note" for="sup-note-ta">Wat was het probleem en de oplossing? Kort en technisch, <b>zonder namen</b> — deze notitie wordt later gebruikt om SO!Crates slimmer te maken.</label>
+        <textarea id="sup-note-ta" rows="5" maxlength="4000" placeholder="bv. Lamellen sloten niet: eindpunten verloren na stroomonderbreking. Opgelost door opnieuw in te lopen (handleiding MP0xx).">${esc(initial)}</textarea>
+        <div class="sup-actions">
+          <button class="ts-btn secondary ts-btn-sm" data-x="cancel">Annuleren</button>
+          <button class="ts-btn secondary ts-btn-sm" data-x="skip">Afsluiten zonder notitie</button>
+          <button class="ts-btn primary ts-btn-sm" data-x="ok">Afsluiten</button>
+        </div></div>`;
+      document.body.appendChild(ov);
+      const ta = ov.querySelector("textarea"); ta.focus();
+      const done = v => { ov.remove(); resolve(v); };
+      ov.querySelector('[data-x="cancel"]').onclick = () => done(null);
+      ov.querySelector('[data-x="skip"]').onclick = () => done("");
+      ov.querySelector('[data-x="ok"]').onclick = () => done(ta.value.trim());
+    });
+  }
+
+  // ── Archief afgesloten gesprekken (support + admin) ─────────────────────────
+  function loadHistory() { send({ type: "history", q: histQuery }); }
+  function openHistoryConv(id, focusNote) { histFocusNote = !!focusNote; histMsg = ""; send({ type: "historyConv", convId: id }); }
+  const dateStr = ts => ts ? new Date(ts).toLocaleString("nl-BE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  function renderArchive() {
+    const { arch } = deskParts();
+    if (!arch || stopped || !canArchive()) return;
+    if (histOpen) {
+      const c = histOpen, i = c.installer;
+      const msgs = c.purged ? `<p class="sup-note">Berichten gewist volgens de bewaartermijn. De notitie blijft bewaard.</p>`
+        : c.messages.map(x => {
+            const fromInstaller = x.sender === i.username;
+            const body = x.photo === "deleted" ? `<i>📷 Foto verwijderd (bewaartermijn)</i>`
+              : x.photo ? `<img class="sup-photo" data-key="${esc(x.photo)}" alt="Foto">`
+              : esc(fromInstaller ? (x.tr?.nl || x.text) : x.text).replace(/\n/g, "<br>")
+                + (fromInstaller && x.tr?.nl ? `<div class="sup-orig">${esc(x.lang ? x.lang.toUpperCase() + ": " : "")}${esc(x.text)}</div>` : "");
+            return `<div class="msg ${fromInstaller ? "assistant" : "user"}"><div class="bubble">${body}<div class="sup-time">${timeStr(x.ts)}</div></div></div>`;
+          }).join("");
+      arch.innerHTML = `<div class="sup-card">
+        <div class="sup-conv-head"><div class="sup-who"><b>${esc(i.naam || i.username)}${i.firma ? " – " + esc(i.firma) : ""}
+          <small>${esc(groupName(c.group))} · ${esc(c.support.naam)} · ${dateStr(c.created)} → ${dateStr(c.closed)}${i.gsm ? " · " + esc(i.gsm) : ""}${i.email ? " · " + esc(i.email) : ""}</small></b></div>
+          <button class="ts-btn secondary ts-btn-sm" data-back>← Lijst</button></div>
+        <div class="sup-msgs" style="min-height:0">${msgs || `<p class="sup-note">Geen berichten.</p>`}</div>
+        <h3 class="sup-h3">Notitie (probleem + oplossing, zonder namen)</h3>
+        <textarea class="sup-note-edit" rows="4" maxlength="4000">${esc(c.note || "")}</textarea>
+        <div class="sup-actions"><button class="ts-btn primary ts-btn-sm" data-savenote>Notitie opslaan</button>
+          <span class="sup-note">${esc(histMsg)}</span></div></div>`;
+      arch.querySelector("[data-back]").onclick = () => { histOpen = null; histMsg = ""; renderArchive(); loadHistory(); };
+      arch.querySelector("[data-savenote]").onclick = () => send({ type: "note", convId: c.id, note: arch.querySelector(".sup-note-edit").value });
+      arch.querySelectorAll("img[data-key]").forEach(img => photoUrl(img.dataset.key)
+        .then(u => { img.src = u; img.onclick = () => openPhoto(u); })
+        .catch(() => img.replaceWith(document.createTextNode("📷 Foto niet beschikbaar"))));
+      if (histFocusNote) { histFocusNote = false; const ta = arch.querySelector(".sup-note-edit"); ta.focus(); ta.scrollIntoView({ block: "center" }); }
+      return;
+    }
+    const rows = (histItems || []).map(x => `<button class="sup-hist-row" data-open="${esc(x.id)}">
+        <span class="sup-hist-date">${dateStr(x.closed)}</span>
+        <span class="sup-hist-who"><b>${esc(x.purged ? "(gewist)" : (x.naam || x.installer))}</b>${x.firma ? " – " + esc(x.firma) : ""}
+          <small>${esc(groupName(x.group))} · ${esc(x.supportNaam)} · ${x.n} ber.${x.np ? " · 📷 " + x.np : ""}${x.lang && x.lang !== "nl" ? " · " + esc(x.lang.toUpperCase()) : ""}</small></span>
+        <span class="sup-hist-note ${x.note ? "" : "empty"}">${x.note ? esc(x.note.slice(0, 120)) + (x.note.length > 120 ? "…" : "") : "geen notitie"}</span>
+      </button>`).join("");
+    const listHtml = histItems === null ? `<p class="sup-note">Laden…</p>` : rows || `<p class="sup-note">Geen gesprekken gevonden.</p>`;
+    const existing = arch.querySelector(".sup-hist-list");
+    if (existing && arch.querySelector(".sup-hist-search")) {          // zoekbalk behouden (cursor blijft staan)
+      existing.innerHTML = listHtml;
+      existing.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openHistoryConv(b.dataset.open));
+      return;
+    }
+    arch.innerHTML = `<div class="sup-card"><h2>📚 Afgesloten gesprekken</h2>
+      <input type="search" class="sup-hist-search" placeholder="Zoek op naam, firma, groep of notitie…" value="${esc(histQuery)}">
+      <div class="sup-hist-list">${listHtml}</div>
+      <p class="sup-note" style="margin-top:10px">Bewaartermijn: berichten 24 maanden, foto's 12 maanden na afsluiten. Daarna automatisch gewist; de notitie blijft (zonder naam van de installateur).</p></div>`;
+    const search = arch.querySelector(".sup-hist-search");
+    let tmr; search.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { histQuery = search.value; loadHistory(); }, 300); };
+    arch.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openHistoryConv(b.dataset.open));
   }
 
   // Gemeenschappelijk gespreksscherm
@@ -440,7 +552,12 @@
     };
     el.querySelector("[data-send]").addEventListener("click", doSend);
     ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doSend(); } });
-    el.querySelector("[data-end]").addEventListener("click", () => { if (conv && confirm(endQ)) send({ type: "close", convId: conv.id }); });
+    el.querySelector("[data-end]").addEventListener("click", async () => {
+      if (!conv) return;
+      if (side !== "desk") { if (confirm(endQ)) send({ type: "close", convId: conv.id }); return; }
+      const note = await noteDialog("");
+      if (note !== null) send({ type: "close", convId: conv.id, note });
+    });
     const statusEl = el.querySelector(".sup-photo-status");
     for (const inp of el.querySelectorAll("[data-photo], [data-photo-capture]")) {
       inp.addEventListener("change", async () => {
@@ -628,6 +745,7 @@
         if (isNew) box.scrollTop = box.scrollHeight;
         return;
       }
+      if (msg.photo === "deleted") { wrap.innerHTML = `<div class="bubble"><i>📷</i>${time}</div>`; return; }
       wrap.innerHTML = `<div class="bubble sup-photo-bubble"><img class="sup-photo" alt="${esc(T.photo)}">${time}</div>`;
       const img = wrap.querySelector("img");
       if (msg._src) { img.src = msg._src; img.addEventListener("click", () => openPhoto(msg._src)); if (isNew) box.scrollTop = box.scrollHeight; return; }
@@ -663,6 +781,7 @@
     info = profile || {};
     stopped = false; backoff = 1000;
     me = null; conv = null; selGroup = null; lastNotice = ""; lastError = ""; chatMode = "ai";
+    histItems = null; histQuery = ""; histOpen = null; lastClosedForNote = null;
     rendered.chat = rendered.desk = null;
     const old = ws; ws = null;
     if (old) { try { old.close(); } catch {} }
@@ -693,5 +812,5 @@
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTimeout(() => { updateToolbar(); ackVisible(); }, 0)));
   document.addEventListener("visibilitychange", ackVisible);
   // Support-tab openen → badge weg
-  document.getElementById("tab-btn-support")?.addEventListener("click", () => badge(false));
+  document.getElementById("tab-btn-support")?.addEventListener("click", () => { badge(false); if (canArchive() && !histOpen) loadHistory(); });
 })();
