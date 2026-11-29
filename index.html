@@ -489,11 +489,12 @@
       return { "X-Auth-Token": authToken };
     }
 
-    let authSupport = false;
+    let authSupport = false, authSupervisor = false;
     function showApp(username, role, info) {
       authUsername = username;
       authRole     = role;
       authSupport  = !!(info && info.support);
+      authSupervisor = !!(info && info.supervisor);
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("main-app").style.display     = "block";
       const isGuest = (role === "guest");
@@ -505,8 +506,8 @@
       // Admin: enkel voor admins
       document.getElementById("tab-btn-admin").style.display = (role === "admin") ? "" : "none";
       // Support-tab: enkel voor supportmedewerkers
-      // Support-tab: supportmedewerkers (status + gesprekken) en admins (archief)
-      document.getElementById("tab-btn-support").style.display = (!isGuest && ((info && info.support) || role === "admin")) ? "" : "none";
+      // Support-tab: support (status + gesprekken + archief), supervisor en admin (overzicht, cijfers, archief)
+      document.getElementById("tab-btn-support").style.display = (!isGuest && ((info && (info.support || info.supervisor)) || role === "admin")) ? "" : "none";
       // Live support-chat starten (niet voor gasten)
       if (!isGuest && typeof window.supStart === "function") window.supStart(info || {});
       activateTab("handleiding");
@@ -526,9 +527,10 @@
       const code = (sel && sel.value !== "auto") ? sel.value : (navigator.language || "nl").slice(0, 2).toLowerCase();
       const l = topbarLabels[code] || topbarLabels.nl;
       document.getElementById("topbar-loggedin").textContent = l.loggedIn;
-      document.getElementById("topbar-role").textContent     = authSupport
-        ? (authRole === "admin" ? `${l.admin} · support` : "support")
-        : (authRole === "admin" ? l.admin : l.user);
+      const extra = [authSupport && "support", authSupervisor && "supervisor"].filter(Boolean).join(" · ");
+      document.getElementById("topbar-role").textContent = authRole === "admin"
+        ? (extra ? `${l.admin} · ${extra}` : l.admin)
+        : (extra || l.user);
       document.getElementById("logoutBtn").textContent       = authRole === "guest" ? l.login : l.logout;
       if (sel) sel.querySelector('option[value="auto"]').textContent = l.auto;
     }
@@ -722,8 +724,8 @@
             return;
           }
           adminParsedMatrix = { _type: "users", users: r.users, groups: r.groups };
-          const nSup = r.users.filter(u => u.support).length;
-          preview.textContent = `✓ ${r.users.length} gebruiker${r.users.length !== 1 ? "s" : ""}, waarvan ${nSup} support · ${r.groups.length} productgroepen (wachtwoorden worden bij upload gehasht)`;
+          const nSup = r.users.filter(u => u.support).length, nSv = r.users.filter(u => u.supervisor).length;
+          preview.textContent = `✓ ${r.users.length} gebruiker${r.users.length !== 1 ? "s" : ""}, waarvan ${nSup} support en ${nSv} supervisor · ${r.groups.length} productgroepen (wachtwoorden worden bij upload gehasht)`;
           document.getElementById("admin-matrix-upload-btn").disabled = false;
         } else if (component === "handleiding") {
           // ── Handleiding parser ──
@@ -916,12 +918,12 @@
     function adminParseUsersWorkbook(workbook) {
       // Tabblad GROEPEN: CODE | NAAM | VOLGORDE   (productgroepen voor live support)
       // Tabblad gebruikers (eerste ander tabblad): USER | PW | ROLE | NAAM | FIRMA | GSM | EMAIL | GROEP
-      //   ROLE  = user, admin, support of "admin, support"
+      //   ROLE  = user, admin, support, supervisor (combineerbaar, bv. "admin, support" of "support, supervisor")
       //   GROEP = productgroepcodes (komma-gescheiden), verplicht voor support
       const errors = [];
       const sheetName = n => workbook.SheetNames.find(x => x.trim().toUpperCase() === n);
       const grpName = sheetName("GROEPEN");
-      const usrName = workbook.SheetNames.find(x => x !== grpName);
+      const usrName = workbook.SheetNames.find(x => x !== grpName && x.trim().toUpperCase() !== "ROLLEN"); // ROLLEN = enkel ter info
       const toRows  = n => n ? XLSX.utils.sheet_to_json(workbook.Sheets[n], { header: 1, defval: "" }) : [];
       const groups = [];
       if (grpName) {
@@ -950,13 +952,16 @@
         if (!username || !password) return;
         const roles = cell(r, cRole).toLowerCase().split(/[,;+\s]+/).filter(Boolean);
         const support = roles.includes("support");
+        const supervisor = roles.includes("supervisor");
+        const unknown = roles.filter(x => !["user", "admin", "support", "supervisor"].includes(x));
+        if (unknown.length) errors.push(`Rij ${i + 2} (${username}): onbekende rol "${unknown.join(", ")}".`);
         const grps = cell(r, cGrp).split(/[,;]/).map(x => x.trim().toUpperCase()).filter(Boolean);
         grps.filter(g => !codes.has(g)).forEach(g => errors.push(`Rij ${i + 2} (${username}): groep "${g}" staat niet in tabblad GROEPEN.`));
         if (support && !grps.length) errors.push(`Rij ${i + 2} (${username}): support zonder GROEP.`);
         users.push({
           username, password,
           role: roles.includes("admin") ? "admin" : "user",
-          support, groups: grps,
+          support, supervisor, groups: grps,
           naam: cell(r, cNaam), firma: cell(r, cFirma), gsm: cell(r, cGsm), email: cell(r, cMail),
         });
       });

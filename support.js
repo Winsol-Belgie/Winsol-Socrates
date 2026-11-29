@@ -87,7 +87,9 @@
   let ackedUpTo = 0;
   let chatMode = "ai";
   let lastClosedForNote = null;                   // {id, naam} na afsluiten door installateur
-  let histItems = null, histQuery = "", histOpen = null, histFocusNote = false, histMsg = "";                            // "ai" = SO!Crates, "live" = live support                              // hoogste id van de ander dat we al bevestigd hebben
+  let histItems = null, histQuery = "", histOpen = null, histFocusNote = false, histMsg = "";
+  let ovLive = null, ovStats = null, ovPeriod = "month", ovFrom = "", ovTo = "", ovOpenSup = null, ovTimer = null;
+  const missedSent = {};                          // groep → tijdstip (gemiste vraag max. 1x per 10 min melden)                            // "ai" = SO!Crates, "live" = live support                              // hoogste id van de ander dat we al bevestigd hebben
 
   // Vinkjes (WhatsApp-stijl) voor eigen berichten
   const TICK1 = '<svg viewBox="0 0 16 11" width="16" height="11"><path d="M11.1.6 4.6 7.9 1.9 5.3.8 6.4l3.9 3.8L12.2 1.7z" fill="currentColor"/></svg>';
@@ -138,7 +140,12 @@
   function send(obj) { if (connected()) ws.send(JSON.stringify(obj)); }
 
   function handle(m) {
-    if (m.type === "hello")    { me = m.me; renderDesk(); if (canArchive() && histItems === null) { renderArchive(); loadHistory(); } return; }
+    if (m.type === "hello")    {
+      me = m.me; renderDesk();
+      if (canArchive() && histItems === null) { renderArchive(); loadHistory(); }
+      if (canStats() && !ovStats) loadStats();
+      return;
+    }
     if (m.type === "presence") { presence = m; render(); return; }
     if (m.type === "conv") {
       conv = m.conv; ackedUpTo = 0; lastNotice = ""; lastError = ""; render();
@@ -191,6 +198,8 @@
       return;
     }
     if (m.type === "history")     { histItems = m.items; renderArchive(); return; }
+    if (m.type === "overview")    { ovLive = m; renderOverview(); return; }
+    if (m.type === "stats")       { ovStats = m; renderOverview(); return; }
     if (m.type === "historyConv") { histOpen = m.conv; renderArchive(); return; }
     if (m.type === "noteSaved") {
       const it = (histItems || []).find(x => x.id === m.convId); if (it) it.note = m.note;
@@ -340,6 +349,11 @@
         <span class="sup-state">${esc(T[s.status])}</span>
         </div>${s.status === "available" ? `<button class="ts-btn primary sup-start-btn" data-start="${esc(s.username)}">💬 ${esc(fmt(T.start, s.naam))}</button>` : ""}`).join("");
     const anyAvail = list.some(s => s.status === "available");
+    // Gemiste vraag registreren (max. 1x per 10 min per groep) — voor de cijfers van de teamlead
+    if (!anyAvail && (!missedSent[selGroup] || Date.now() - missedSent[selGroup] > 10 * 60 * 1000)) {
+      missedSent[selGroup] = Date.now();
+      send({ type: "missed", group: selGroup, reason: list.some(s => s.status === "busy") ? "busy" : "none" });
+    }
     el.innerHTML = `<div class="sup-card"><h2>💬 ${esc(T.title)} · ${esc(groupName(selGroup))}</h2>
       ${rows || ""}
       ${anyAvail ? "" : `<p class="sup-sub" style="margin-top:8px">${esc(list.length ? T.alt : T.none + " " + T.alt)}</p>`}
@@ -348,6 +362,11 @@
         <a class="ts-btn secondary ts-btn-sm" href="${mailHref(selGroup)}">✉️ ${esc(T.mail)}</a>
       </div>${err}</div>`;
     el.querySelector("[data-back]").addEventListener("click", () => { selGroup = null; lastError = ""; renderChat(); });
+    const mailA = el.querySelector('a[href^="mailto:"]');
+    if (mailA && !anyAvail) {
+      const grp = selGroup, reason = list.some(s => s.status === "busy") ? "busy" : "none";
+      mailA.addEventListener("click", () => send({ type: "missed", group: grp, reason, mail: true }));
+    }
     el.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
       lastError = ""; send({ type: "start", support: b.dataset.start, group: selGroup });
     }));
@@ -378,12 +397,13 @@
   }
 
   // Supportkant (Support-tab, Nederlands)
-  const canArchive = () => !!(info.support || authRole === "admin");
+  const canArchive = () => !!(info.support || info.supervisor || authRole === "admin");
+  const canStats   = () => !!(info.supervisor || authRole === "admin");
   function deskParts() {
     const root = document.getElementById("sup-desk");
     if (!root) return {};
-    if (!root.querySelector("#sup-desk-main")) root.innerHTML = `<div id="sup-desk-main"></div><div id="sup-archive"></div>`;
-    return { main: root.querySelector("#sup-desk-main"), arch: root.querySelector("#sup-archive") };
+    if (!root.querySelector("#sup-desk-main")) root.innerHTML = `<div id="sup-desk-main"></div><div id="sup-overview"></div><div id="sup-archive"></div>`;
+    return { main: root.querySelector("#sup-desk-main"), ov: root.querySelector("#sup-overview"), arch: root.querySelector("#sup-archive") };
   }
   function renderDesk() {
     if (stopped || !canArchive()) return;
@@ -392,7 +412,8 @@
     const mine = conv && conv.support.username === authUsername ? conv : null;
     const manual = me?.status || "offline";
     arch.style.display = mine ? "none" : "";
-    if (!info.support) { el.innerHTML = ""; rendered.desk = null; return; }   // admin zonder supportprofiel: enkel archief
+    const ovEl = document.getElementById("sup-overview"); if (ovEl) ovEl.style.display = mine ? "none" : "";
+    if (!info.support) { el.innerHTML = ""; rendered.desk = null; return; }   // supervisor/admin zonder supportprofiel: overzicht + archief
 
     if (mine) {
       if (rendered.desk !== mine.id) {
@@ -440,6 +461,82 @@
       if (b.dataset.st === "available") await askNotifyPermission();
       send({ type: "status", status: b.dataset.st });
     }));
+  }
+
+  // ── Supervisor/admin: live overzicht + cijfers (nooit berichten) ────────────
+  const durStr = ms => {
+    if (ms == null) return "—";
+    const m = Math.round(ms / 60000);
+    if (m < 1) return `${Math.max(1, Math.round(ms / 1000))} s`;
+    return m < 60 ? `${m} min` : `${Math.floor(m / 60)} u ${String(m % 60).padStart(2, "0")}`;
+  };
+  function periodRange() {
+    const now = new Date(), d0 = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+    if (ovPeriod === "week") { const d = d0(now); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return [d.getTime(), Date.now() + 1]; }
+    if (ovPeriod === "month") return [new Date(now.getFullYear(), now.getMonth(), 1).getTime(), Date.now() + 1];
+    if (ovPeriod === "lastmonth") return [new Date(now.getFullYear(), now.getMonth() - 1, 1).getTime(), new Date(now.getFullYear(), now.getMonth(), 1).getTime()];
+    if (ovPeriod === "year") { const d = d0(now); d.setFullYear(d.getFullYear() - 1); return [d.getTime(), Date.now() + 1]; }
+    const f = ovFrom ? new Date(ovFrom).getTime() : Date.now() - 30 * 86400000;
+    const t2 = ovTo ? new Date(ovTo).getTime() + 86400000 : Date.now() + 1;
+    return [f, t2];
+  }
+  function loadStats() { const [from, to] = periodRange(); send({ type: "stats", from, to }); }
+  function renderOverview() {
+    const { ov } = deskParts();
+    if (!ov || stopped || !canStats()) return;
+    if (!ov.querySelector(".sup-ov-live")) {
+      ov.innerHTML = `<div class="sup-card"><h2>👥 Supportteam — nu</h2><div class="sup-ov-live"></div>
+          <p class="sup-note" style="margin-top:8px">Je ziet wie in gesprek is, met wie en hoe lang — niet wat er gezegd wordt.</p></div>
+        <div class="sup-card" style="margin-top:12px"><h2>📊 Cijfers</h2>
+          <div class="sup-ov-periods">
+            ${[["week","Deze week"],["month","Deze maand"],["lastmonth","Vorige maand"],["year","Laatste 12 maanden"],["custom","Zelf kiezen"]]
+              .map(([k, l]) => `<button class="ts-btn secondary ts-btn-sm" data-period="${k}">${l}</button>`).join("")}
+            <span class="sup-ov-custom"><input type="date" data-from> – <input type="date" data-to>
+              <button class="ts-btn primary ts-btn-sm" data-apply>Toon</button></span>
+          </div>
+          <div class="sup-ov-stats"><p class="sup-note">Laden…</p></div></div>`;
+      ov.querySelectorAll("[data-period]").forEach(b => b.onclick = () => { ovPeriod = b.dataset.period; ovOpenSup = null; if (ovPeriod !== "custom") loadStats(); renderOverview(); });
+      ov.querySelector("[data-apply]").onclick = () => { ovFrom = ov.querySelector("[data-from]").value; ovTo = ov.querySelector("[data-to]").value; loadStats(); };
+      clearInterval(ovTimer); ovTimer = setInterval(() => { if (ovLive) renderOverview(); }, 30000);  // "sinds" bijwerken
+    }
+    ov.querySelectorAll("[data-period]").forEach(b => b.classList.toggle("on", b.dataset.period === ovPeriod));
+    ov.querySelector(".sup-ov-custom").style.display = ovPeriod === "custom" ? "" : "none";
+
+    // Live
+    const stLbl = { available: "🟢 Beschikbaar", busy: "🟠 In gesprek", offline: "⚪ Offline" };
+    const live = ovLive ? ovLive.live : [];
+    ov.querySelector(".sup-ov-live").innerHTML = live.length ? `<table class="sup-table"><thead><tr><th>Medewerker</th><th>Status</th><th>Sinds</th><th>Gesprek met</th></tr></thead><tbody>
+      ${live.map(x => `<tr><td><b>${esc(x.naam)}</b><small>${esc((x.groups || []).map(groupName).join(", "))}</small></td>
+        <td>${stLbl[x.status] || x.status}</td>
+        <td>${x.since ? `${timeStr(x.since)} <small>(${durStr(Date.now() - x.since)})</small>` : "—"}</td>
+        <td>${x.current ? `${esc(x.current.naam)}${x.current.firma ? " – " + esc(x.current.firma) : ""}<small>${esc(groupName(x.current.group))}${x.current.lang && x.current.lang !== "nl" ? " · " + esc(x.current.lang.toUpperCase()) : ""}</small>` : "—"}</td></tr>`).join("")}
+      </tbody></table>` : `<p class="sup-note">Nog geen supportmedewerkers ingesteld.</p>`;
+
+    // Cijfers
+    const box = ov.querySelector(".sup-ov-stats");
+    if (!ovStats) { box.innerHTML = `<p class="sup-note">Laden…</p>`; return; }
+    const S = ovStats;
+    const per = S.perSupport.map(x => `<tr class="sup-ov-row" data-sup="${esc(x.username)}">
+        <td><b>${esc(x.naam)}</b> <small>${ovOpenSup === x.username ? "▾" : "▸"} per firma</small></td><td>${x.n}${x.active ? ` <small>(${x.active} lopend)</small>` : ""}</td>
+        <td>${durStr(x.totalMs)}</td><td>${durStr(x.avgMs)}</td><td>${durStr(x.avgFirstMs)}</td>
+        <td class="${x.noNote ? "warn" : ""}">${x.noNote}</td></tr>
+      ${ovOpenSup === x.username ? `<tr><td colspan="6"><div class="sup-ov-firms">${x.firms.map(f => `<span>${esc(f.firma)} <b>${f.n}</b></span>`).join("") || "—"}</div></td></tr>` : ""}`).join("");
+    const chips = (arr, fmtK) => arr.map(x => `<span class="sup-chip">${esc(fmtK(x))} <b>${x.n}</b></span>`).join("") || `<span class="sup-note">—</span>`;
+    const reasonLbl = { none: "niemand beschikbaar", busy: "iedereen bezet" };
+    box.innerHTML = `
+      <p class="sup-note">${dateStr(S.from).slice(0, 10)} – ${dateStr(Math.min(S.to - 1, Date.now())).slice(0, 10)} · <b>${S.total}</b> gesprekken</p>
+      ${S.perSupport.length ? `<table class="sup-table"><thead><tr><th>Medewerker</th><th>Gesprekken</th><th>Totale duur</th><th>Gem. duur</th><th>Gem. eerste reactie</th><th>Zonder notitie</th></tr></thead><tbody>${per}</tbody></table>`
+        : `<p class="sup-note">Geen gesprekken in deze periode.</p>`}
+      <div class="sup-ov-grid">
+        <div><h3 class="sup-h3">Per productgroep</h3>${chips(S.byGroup, x => groupName(x.group))}</div>
+        <div><h3 class="sup-h3">Per taal installateur</h3>${chips(S.byLang, x => x.lang.toUpperCase())}</div>
+      </div>
+      <h3 class="sup-h3">Gemiste vragen <small class="sup-note">(installateur opende Live support en niemand was beschikbaar)</small></h3>
+      <p><b>${S.missed.total}</b> gemist · waarvan <b>${S.missed.mail}</b> daarna gemaild ${S.missed.byGroup.length ? "· " + chips(S.missed.byGroup, x => groupName(x.group)) : ""}</p>
+      ${S.missed.list.length ? `<table class="sup-table"><thead><tr><th>Wanneer</th><th>Installateur</th><th>Groep</th><th>Situatie</th><th>Mail</th></tr></thead><tbody>
+        ${S.missed.list.map(r => `<tr><td>${dateStr(r.ts)}</td><td>${esc(r.naam)}${r.firma ? " – " + esc(r.firma) : ""}</td><td>${esc(groupName(r.group))}</td><td>${reasonLbl[r.reason] || r.reason}</td><td>${r.mail ? "✉️" : ""}</td></tr>`).join("")}
+      </tbody></table>` : ""}`;
+    box.querySelectorAll("[data-sup]").forEach(tr => tr.onclick = () => { ovOpenSup = ovOpenSup === tr.dataset.sup ? null : tr.dataset.sup; renderOverview(); });
   }
 
   // ── Afsluiten met notitie (support) ─────────────────────────────────────────
@@ -782,6 +879,7 @@
     stopped = false; backoff = 1000;
     me = null; conv = null; selGroup = null; lastNotice = ""; lastError = ""; chatMode = "ai";
     histItems = null; histQuery = ""; histOpen = null; lastClosedForNote = null;
+    ovLive = null; ovStats = null; ovOpenSup = null; clearInterval(ovTimer);
     rendered.chat = rendered.desk = null;
     const old = ws; ws = null;
     if (old) { try { old.close(); } catch {} }
@@ -812,5 +910,9 @@
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTimeout(() => { updateToolbar(); ackVisible(); }, 0)));
   document.addEventListener("visibilitychange", ackVisible);
   // Support-tab openen → badge weg
-  document.getElementById("tab-btn-support")?.addEventListener("click", () => { badge(false); if (canArchive() && !histOpen) loadHistory(); });
+  document.getElementById("tab-btn-support")?.addEventListener("click", () => {
+    badge(false);
+    if (canArchive() && !histOpen) loadHistory();
+    if (canStats()) { loadStats(); send({ type: "overviewGet" }); }
+  });
 })();
