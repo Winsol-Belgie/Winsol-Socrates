@@ -92,6 +92,7 @@
   const newCid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   // Iconen
+  const ICON_HEADSET = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H6v-1a6 6 0 0 1 12 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2v.5a.5.5 0 0 1-.5.5H13a1 1 0 1 0 0 2h4.5a2.5 2.5 0 0 0 2.5-2.5V11a8 8 0 0 0-8-8z" fill="currentColor"/></svg>';
   const ICON_CAM = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/></svg>';
   const ICON_IMG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v9.6l4.3-4.3a1 1 0 0 1 1.4 0l3.3 3.3 2.3-2.3a1 1 0 0 1 1.4 0L20 15.6V6H4zm11 1.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5z" fill="currentColor"/></svg>';
 
@@ -277,9 +278,9 @@
     const liveSub = avail.length ? fmt(T.liveAvail, avail.map(s => s.naam).join(", ")) : busy ? T.liveBusy : T.liveOff;
     el.innerHTML = `<div class="chat-mode">
       <button type="button" class="chat-mode-btn ${chatMode === "ai" ? "active" : ""}" data-mode="ai">
-        <span class="chat-mode-ico">🤖</span><span><b>${esc(T.modeAi)}</b><small>${esc(T.modeAiSub)}</small></span></button>
+        <img class="chat-mode-ico" src="SO-Crates_Icon.png" alt=""><span><b>${esc(T.modeAi)}</b><small>${esc(T.modeAiSub)}</small></span></button>
       <button type="button" class="chat-mode-btn ${chatMode === "live" ? "active" : ""}" data-mode="live">
-        <span class="chat-mode-ico">👤</span><span><b>${esc(T.modeLive)} <span class="sup-dot ${liveDot}"></span></b><small>${esc(liveSub)}</small></span></button>
+        <span class="chat-mode-ico chat-mode-ico-live">${ICON_HEADSET}</span><span><b>${esc(T.modeLive)} <span class="sup-dot ${liveDot}"></span></b><small>${esc(liveSub)}</small></span></button>
     </div>`;
     el.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
       chatMode = b.dataset.mode; lastError = "";
@@ -513,6 +514,7 @@
 
   // Reset-knop (hoort bij SO!Crates) verbergen tijdens live gesprek en in de Support-tab
   function updateToolbar() {
+    return; // toolbar is altijd verborgen (Reset zit in de invoerbalk van SO!Crates) → geen verspringen
     const tb = document.querySelector(".toolbar");
     if (!tb) return;
     const live = document.getElementById("tab-chat")?.classList.contains("sup-live") || (!stopped && chatMode === "live");

@@ -570,3 +570,7 @@ button:disabled { opacity:.6; cursor:not-allowed; }
 #tab-chat.mode-live > #chat, #tab-chat.mode-live > .composer, #tab-chat.mode-live > #status { display:none; }
 .sup-start-btn { width:100%; margin:4px 0 10px; padding:12px; font-size:1rem; }
 .composer textarea { font-family:inherit; }
+/* Icoon in de keuzeknoppen + Reset in de invoerbalk */
+img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0; background:#fff; }
+.chat-mode-ico-live { width:40px; height:40px; border-radius:50%; background:var(--brand); color:#111; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.composer .reset-inline { flex-shrink:0; align-self:center; }

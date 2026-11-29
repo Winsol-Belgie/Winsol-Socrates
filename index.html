@@ -85,13 +85,12 @@
       </header>
 
       <!-- TOOLBAR -->
-      <div class="toolbar">
+      <div class="toolbar" style="display:none;"><!-- leeg: Reset staat nu in de invoerbalk van SO!Crates -->
         <div class="fields">
           <div class="language-box">
           </div>
         </div>
         <div class="actions">
-          <button id="resetBtn" title="New conversation">Reset</button>
         </div>
       </div>
 
@@ -111,6 +110,7 @@
         <div id="chat" class="chat" aria-live="polite"></div>
         <div class="composer">
           <textarea id="input" rows="3" placeholder="Type your question... (Shift+Enter = new line)"></textarea>
+          <button id="resetBtn" class="ts-btn secondary ts-btn-sm reset-inline" title="Nieuw gesprek">Reset</button>
           <button id="micBtn" class="mic-btn" title="Spreek je vraag in">🎤</button>
           <button id="sendBtn" class="primary">Send</button>
         </div>
