@@ -487,9 +487,11 @@
       return { "X-Auth-Token": authToken };
     }
 
+    let authSupport = false;
     function showApp(username, role, info) {
       authUsername = username;
       authRole     = role;
+      authSupport  = !!(info && info.support);
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("main-app").style.display     = "block";
       const isGuest = (role === "guest");
@@ -521,7 +523,9 @@
       const code = (sel && sel.value !== "auto") ? sel.value : (navigator.language || "nl").slice(0, 2).toLowerCase();
       const l = topbarLabels[code] || topbarLabels.nl;
       document.getElementById("topbar-loggedin").textContent = l.loggedIn;
-      document.getElementById("topbar-role").textContent     = authRole === "admin" ? l.admin : l.user;
+      document.getElementById("topbar-role").textContent     = authSupport
+        ? (authRole === "admin" ? `${l.admin} · support` : "support")
+        : (authRole === "admin" ? l.admin : l.user);
       document.getElementById("logoutBtn").textContent       = authRole === "guest" ? l.login : l.logout;
       if (sel) sel.querySelector('option[value="auto"]').textContent = l.auto;
     }

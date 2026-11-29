@@ -1,4 +1,4 @@
-// support.js — Live support-chat (fase 1, stap 1: status + tekstchat, nog zonder vertaling)
+// support.js — Live support-chat (fase 1, stap 1 + 2: status, tekstchat, vertaling, foto's)
 // Gebruikt uit index.html: TS_API, authToken, authUsername, escHtml(), activateTab()
 // Wordt gestart door showApp() via window.supStart(info) en gestopt bij uitloggen via window.supStop().
 (function () {
@@ -9,37 +9,43 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { title:"Live support", sub:"Chat rechtstreeks met een Winsol-technieker.", choose:"Kies een productgroep",
+    nl: { orig:"Toon origineel", trans:"Toon vertaling", photo:"Foto", sending:"Foto verzenden…", photoErr:"Foto verzenden mislukt.",
+          title:"Live support", sub:"Chat rechtstreeks met een Winsol-technieker.", choose:"Kies een productgroep",
           available:"Beschikbaar", busy:"Helpt iemand anders", offline:"Offline", chat:"Chat",
           none:"Momenteel is er geen support beschikbaar.", alt:"Stel je vraag hieronder aan SO!Crates, of mail ons.",
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { title:"Support en direct", sub:"Chattez directement avec un technicien Winsol.", choose:"Choisissez un groupe de produits",
+    fr: { orig:"Voir l'original", trans:"Voir la traduction", photo:"Photo", sending:"Envoi de la photo…", photoErr:"Échec de l'envoi de la photo.",
+          title:"Support en direct", sub:"Chattez directement avec un technicien Winsol.", choose:"Choisissez un groupe de produits",
           available:"Disponible", busy:"Aide quelqu'un d'autre", offline:"Hors ligne", chat:"Chat",
           none:"Aucun support n'est disponible pour le moment.", alt:"Posez votre question à SO!Crates ci-dessous, ou envoyez-nous un e-mail.",
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { title:"Live support", sub:"Chat directly with a Winsol technician.", choose:"Choose a product group",
+    en: { orig:"Show original", trans:"Show translation", photo:"Photo", sending:"Sending photo…", photoErr:"Sending the photo failed.",
+          title:"Live support", sub:"Chat directly with a Winsol technician.", choose:"Choose a product group",
           available:"Available", busy:"Helping someone else", offline:"Offline", chat:"Chat",
           none:"No support is available at the moment.", alt:"Ask SO!Crates your question below, or send us an e-mail.",
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { title:"Live-Support", sub:"Chatten Sie direkt mit einem Winsol-Techniker.", choose:"Wählen Sie eine Produktgruppe",
+    de: { orig:"Original anzeigen", trans:"Übersetzung anzeigen", photo:"Foto", sending:"Foto wird gesendet…", photoErr:"Senden des Fotos fehlgeschlagen.",
+          title:"Live-Support", sub:"Chatten Sie direkt mit einem Winsol-Techniker.", choose:"Wählen Sie eine Produktgruppe",
           available:"Verfügbar", busy:"Hilft gerade jemand anderem", offline:"Offline", chat:"Chat",
           none:"Derzeit ist kein Support verfügbar.", alt:"Stellen Sie Ihre Frage unten an SO!Crates oder schreiben Sie uns eine E-Mail.",
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { title:"Soporte en directo", sub:"Chatea directamente con un técnico de Winsol.", choose:"Elige un grupo de productos",
+    es: { orig:"Ver original", trans:"Ver traducción", photo:"Foto", sending:"Enviando foto…", photoErr:"No se pudo enviar la foto.",
+          title:"Soporte en directo", sub:"Chatea directamente con un técnico de Winsol.", choose:"Elige un grupo de productos",
           available:"Disponible", busy:"Atendiendo a otra persona", offline:"Desconectado", chat:"Chat",
           none:"En este momento no hay soporte disponible.", alt:"Haz tu pregunta a SO!Crates abajo, o envíanos un correo.",
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { title:"Supporto dal vivo", sub:"Chatta direttamente con un tecnico Winsol.", choose:"Scegli un gruppo di prodotti",
+    it: { orig:"Mostra originale", trans:"Mostra traduzione", photo:"Foto", sending:"Invio foto…", photoErr:"Invio della foto non riuscito.",
+          title:"Supporto dal vivo", sub:"Chatta direttamente con un tecnico Winsol.", choose:"Scegli un gruppo di prodotti",
           available:"Disponibile", busy:"Sta aiutando un'altra persona", offline:"Offline", chat:"Chat",
           none:"Al momento non è disponibile alcun supporto.", alt:"Fai la tua domanda a SO!Crates qui sotto, oppure inviaci un'e-mail.",
           mail:"E-mail al supporto", back:"Indietro", end:"Termina", endQ:"Terminare la conversazione?", ph:"Scrivi il tuo messaggio…", send:"Invia",
@@ -65,7 +71,7 @@
   function connect() {
     if (stopped || !authToken) return;
     let sock;
-    try { sock = new WebSocket(`${WS_URL}?token=${encodeURIComponent(authToken)}`); } catch { return schedule(); }
+    try { sock = new WebSocket(`${WS_URL}?token=${encodeURIComponent(authToken)}&lang=${langCode()}`); } catch { return schedule(); }
     ws = sock;
     sock.onopen = () => {
       if (ws !== sock) return;
@@ -97,10 +103,12 @@
     if (m.type === "presence") { presence = m; render(); return; }
     if (m.type === "conv")     { conv = m.conv; lastNotice = ""; lastError = ""; render(); if (isSupportSide()) badge(true); return; }
     if (m.type === "msg") {
-      if (conv && conv.id === m.convId && !conv.messages.some(x => x.id === m.message.id)) {
-        conv.messages.push(m.message);
-        appendMsg(m.message);
-        if (m.message.sender !== authUsername && isSupportSide()) badge(true);
+      if (conv && conv.id === m.convId) {
+        const i = conv.messages.findIndex(x => x.id === m.message.id);
+        const isNew = i < 0;
+        if (isNew) conv.messages.push(m.message); else conv.messages[i] = m.message;
+        upsertMsg(m.message);
+        if (isNew && m.message.sender !== authUsername && isSupportSide()) badge(true);
       }
       return;
     }
@@ -138,7 +146,7 @@
   }
 
   // ── Weergave ───────────────────────────────────────────────────────────────
-  function render() { renderChat(); renderDesk(); }
+  function render() { renderChat(); renderDesk(); updateToolbar(); }
 
   // Installateurskant (Chat-tab)
   function renderChat() {
@@ -156,7 +164,7 @@
         el.innerHTML = convHtml("chat", `<span class="sup-dot ${statusOf(mine.support.username)}"></span> ${esc(fmt(T.with, partner))}`
           + (mine.group ? `<small>${esc(groupName(mine.group))}</small>` : ""), T.end, T.ph, T.send);
         wireConv(el, "chat", T.endQ);
-        mine.messages.forEach(appendMsg);
+        mine.messages.forEach(upsertMsg);
         rendered.chat = mine.id;
       }
       el.querySelector(".sup-away").innerHTML = away;
@@ -217,7 +225,7 @@
           <small>${[i.username, i.gsm, i.email].filter(Boolean).map(esc).join(" · ")}${mine.group ? " · " + esc(groupName(mine.group)) : ""}</small>`;
         el.innerHTML = convHtml("desk", `<span class="sup-dot available"></span> ${who}`, "Afsluiten", "Typ je antwoord…", "Verstuur");
         wireConv(el, "desk", "Gesprek afsluiten?");
-        mine.messages.forEach(appendMsg);
+        mine.messages.forEach(upsertMsg);
         rendered.desk = mine.id;
       }
       return;
@@ -246,7 +254,10 @@
         <button class="ts-btn secondary ts-btn-sm" data-end>${esc(endLbl)}</button></div>
       <div class="sup-away"></div>
       <div class="sup-msgs" aria-live="polite"></div>
+      <div class="sup-photo-status"></div>
       <div class="composer">
+        <label class="mic-btn sup-photo-btn" title="${esc(side === "desk" ? "Foto" : t().photo)}">📷
+          <input type="file" accept="image/*" data-photo hidden></label>
         <textarea rows="2" placeholder="${esc(ph)}" maxlength="4000"></textarea>
         <button class="primary" data-send>${esc(sendLbl)}</button>
       </div></div>`;
@@ -262,17 +273,105 @@
     el.querySelector("[data-send]").addEventListener("click", doSend);
     ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doSend(); } });
     el.querySelector("[data-end]").addEventListener("click", () => { if (conv && confirm(endQ)) send({ type: "close", convId: conv.id }); });
+    const fileIn = el.querySelector("[data-photo]");
+    fileIn.addEventListener("change", async () => {
+      const f = fileIn.files[0]; fileIn.value = "";
+      if (f && conv) await sendPhoto(f, el.querySelector(".sup-photo-status"), side);
+    });
   }
-  function appendMsg(msg) {
+
+  // ── Foto's ─────────────────────────────────────────────────────────────────
+  // Verkleinen in de browser (max. 1600 px, JPEG) → opladen
+  async function shrink(file) {
+    const img = await new Promise((res, rej) => {
+      const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file);
+    });
+    const max = 1600, sc = Math.min(1, max / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(img.src);
+    return await new Promise(res => cv.toBlob(res, "image/jpeg", 0.82));
+  }
+  async function sendPhoto(file, statusEl, side) {
+    const T = side === "desk" ? L.nl : t();
+    statusEl.textContent = T.sending; statusEl.className = "sup-photo-status";
+    try {
+      const blob = await shrink(file);
+      const res = await fetch(`${TS_API}/support/photo?convId=${encodeURIComponent(conv.id)}`, {
+        method: "POST", headers: { "Content-Type": "image/jpeg", "X-Auth-Token": authToken }, body: blob,
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.status);
+      statusEl.textContent = "";
+    } catch (e) {
+      statusEl.textContent = `${T.photoErr} ${e.message || ""}`; statusEl.className = "sup-photo-status sup-error";
+    }
+  }
+  // Foto ophalen met token in de header (niet in de URL) → lokale blob-URL
+  const photoCache = new Map();
+  async function photoUrl(key) {
+    if (photoCache.has(key)) return photoCache.get(key);
+    const res = await fetch(`${TS_API}/support/photo?key=${encodeURIComponent(key)}`, { headers: { "X-Auth-Token": authToken } });
+    if (!res.ok) throw new Error(res.status);
+    const u = URL.createObjectURL(await res.blob());
+    photoCache.set(key, u);
+    return u;
+  }
+  function openPhoto(src) {
+    const ov = document.createElement("div");
+    ov.className = "sup-lightbox";
+    ov.innerHTML = `<img src="${src}" alt="">`;
+    ov.addEventListener("click", () => ov.remove());
+    document.body.appendChild(ov);
+  }
+  // Bericht tonen of bijwerken (zelfde id = bijwerken, bv. wanneer de vertaling binnenkomt)
+  function upsertMsg(msg) {
     if (!conv) return;
     const side = conv.support.username === authUsername ? "desk" : "chat";
     const box = document.querySelector(`.sup-conv[data-side="${side}"] .sup-msgs`);
     if (!box) return;
-    const wrap = document.createElement("div");
-    wrap.className = `msg ${msg.sender === authUsername ? "user" : "assistant"}`;
-    wrap.innerHTML = `<div class="bubble">${esc(msg.text).replace(/\n/g, "<br>")}<div class="sup-time">${timeStr(msg.ts)}</div></div>`;
-    box.appendChild(wrap);
-    box.scrollTop = box.scrollHeight;
+    const T = side === "desk" ? L.nl : t();
+    const myLang = side === "desk" ? "nl" : langCode();
+    const mine = msg.sender === authUsername;
+    let wrap = box.querySelector(`[data-mid="${msg.id}"]`);
+    const isNew = !wrap;
+    if (isNew) {
+      wrap = document.createElement("div");
+      wrap.dataset.mid = msg.id;
+      // op volgorde van id invoegen
+      const next = [...box.children].find(c => Number(c.dataset.mid) > msg.id);
+      box.insertBefore(wrap, next || null);
+    }
+    wrap.className = `msg ${mine ? "user" : "assistant"}`;
+    const time = `<div class="sup-time">${msg.pending ? "… " : ""}${timeStr(msg.ts)}</div>`;
+
+    if (msg.photo) {
+      wrap.innerHTML = `<div class="bubble"><img class="sup-photo" alt="${esc(T.photo)}">${time}</div>`;
+      const img = wrap.querySelector("img");
+      photoUrl(msg.photo).then(u => { img.src = u; img.addEventListener("click", () => openPhoto(u)); })
+                         .catch(() => { img.replaceWith(document.createTextNode("📷 " + T.photoErr)); });
+    } else {
+      // Eigen bericht: zoals getypt. Bericht van de ander: vertaling in mijn taal (indien er een is)
+      const trText = !mine && msg.tr && msg.tr[myLang];
+      const showOrig = wrap.dataset.orig === "1";
+      const body = trText && !showOrig ? trText : msg.text;
+      const srcLang = msg.lang && msg.lang !== myLang ? ` (${esc(msg.lang.toUpperCase())})` : "";
+      const toggle = trText
+        ? `<a href="#" class="sup-toggle">${esc(showOrig ? T.trans : T.orig)}${showOrig ? "" : srcLang}</a>` : "";
+      wrap.innerHTML = `<div class="bubble">${esc(body).replace(/\n/g, "<br>")}${toggle ? `<div class="sup-tr">${toggle}</div>` : ""}${time}</div>`;
+      const a = wrap.querySelector(".sup-toggle");
+      if (a) a.addEventListener("click", e => { e.preventDefault(); wrap.dataset.orig = showOrig ? "" : "1"; upsertMsg(msg); });
+    }
+    if (isNew) box.scrollTop = box.scrollHeight;
+  }
+
+  // Reset-knop (hoort bij SO!Crates) verbergen tijdens live gesprek en in de Support-tab
+  function updateToolbar() {
+    const tb = document.querySelector(".toolbar");
+    if (!tb) return;
+    const live = document.getElementById("tab-chat")?.classList.contains("sup-live");
+    const desk = document.getElementById("tab-support")?.classList.contains("active");
+    tb.style.display = (live || desk) && !stopped ? "none" : "";
   }
 
   // ── Start / stop (aangeroepen vanuit index.html) ───────────────────────────
@@ -297,10 +396,16 @@
     const d = document.getElementById("sup-desk");  if (d) d.innerHTML = "";
     document.getElementById("tab-chat")?.classList.remove("sup-live");
     badge(false);
+    updateToolbar();
   };
 
   // Taalwissel → installateurskant opnieuw tekenen (lopend gesprek blijft staan)
-  document.getElementById("language")?.addEventListener("change", () => { rendered.chat = null; renderChat(); });
+  document.getElementById("language")?.addEventListener("change", () => {
+    send({ type: "lang", lang: langCode() });
+    rendered.chat = null; renderChat();
+  });
+  // Bij elke tabwissel de Reset-knop juist tonen/verbergen
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTimeout(updateToolbar, 0)));
   // Support-tab openen → badge weg
   document.getElementById("tab-btn-support")?.addEventListener("click", () => badge(false));
 })();

@@ -525,3 +525,12 @@ button:disabled { opacity:.6; cursor:not-allowed; }
 .tab-btn .sup-badge { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444; margin-left:6px; vertical-align:middle; }
 /* Tijdens een live gesprek: SO!Crates-chat verbergen */
 #tab-chat.sup-live > #chat, #tab-chat.sup-live > .composer, #tab-chat.sup-live > #status { display:none; }
+/* Stap 2: vertaling, foto's, lettertype */
+.sup-conv textarea { font-family:inherit; }
+.sup-photo-btn { cursor:pointer; }
+.sup-photo { display:block; max-width:260px; max-height:260px; border-radius:8px; cursor:zoom-in; background:#eee; min-width:60px; min-height:60px; object-fit:cover; }
+.sup-tr { margin-top:4px; }
+.sup-toggle { font-size:0.72rem; color:var(--muted); text-decoration:underline; }
+.sup-photo-status { font-size:0.82rem; color:var(--muted); min-height:1em; margin-top:6px; }
+.sup-lightbox { position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; align-items:center; justify-content:center; z-index:9999; cursor:zoom-out; }
+.sup-lightbox img { max-width:95vw; max-height:95vh; border-radius:6px; }
