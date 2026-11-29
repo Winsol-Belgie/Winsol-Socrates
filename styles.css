@@ -605,3 +605,20 @@ img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover
 .sup-hist-note.empty { color:#b45309; font-style:italic; }
 #sup-archive { margin-top:12px; }
 @media (max-width:640px) { .sup-hist-row { grid-template-columns:1fr; gap:4px; } }
+/* Supervisor: live overzicht + cijfers */
+#sup-overview { margin-top:12px; }
+.sup-table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:6px; }
+.sup-table th { text-align:left; font-weight:600; color:var(--muted); font-size:0.78rem; padding:6px 8px; border-bottom:1px solid var(--border); }
+.sup-table td { padding:8px; border-bottom:1px solid var(--border); vertical-align:top; }
+.sup-table td small { display:block; color:var(--muted); font-size:0.76rem; }
+.sup-table td b + small { display:inline; margin-left:4px; }
+.sup-table td.warn { color:#b45309; font-weight:600; }
+.sup-ov-row { cursor:pointer; }
+.sup-ov-row:hover { background:#fffbe6; }
+.sup-ov-firms { display:flex; flex-wrap:wrap; gap:6px; }
+.sup-ov-firms span, .sup-chip { display:inline-block; background:#f1f1f3; border-radius:999px; padding:3px 10px; font-size:0.8rem; margin:2px 4px 2px 0; }
+.sup-ov-periods { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; }
+.sup-ov-periods .ts-btn.on { background:var(--brand); border-color:var(--brand); color:#111; }
+.sup-ov-custom input { font-family:inherit; padding:5px 8px; border:1px solid var(--border); border-radius:6px; }
+.sup-ov-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:640px) { .sup-ov-grid { grid-template-columns:1fr; } .sup-table { font-size:0.8rem; } }
