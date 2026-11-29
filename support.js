@@ -9,7 +9,8 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { camera:"Foto nemen", gallery:"Foto kiezen", shoot:"Neem foto", switchCam:"Andere camera", cancel:"Annuleren", camErr:"Camera niet beschikbaar.",
+    nl: { modeAi:"SO!Crates", modeAiSub:"AI-assistent, altijd beschikbaar", modeLive:"Live support", liveAvail:"{n} beschikbaar", liveBusy:"Momenteel bezet", liveOff:"Offline — stuur een mail", start:"Start chat met {n}",
+          camera:"Foto nemen", gallery:"Foto kiezen", shoot:"Neem foto", switchCam:"Andere camera", cancel:"Annuleren", camErr:"Camera niet beschikbaar.",
           orig:"Toon origineel", trans:"Toon vertaling", photo:"Foto", sending:"Foto verzenden…", photoErr:"Foto verzenden mislukt.",
           title:"Live support", sub:"Chat rechtstreeks met een Winsol-technieker.", choose:"Kies een productgroep",
           available:"Beschikbaar", busy:"Helpt iemand anders", offline:"Offline", chat:"Chat",
@@ -17,7 +18,8 @@
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { camera:"Prendre une photo", gallery:"Choisir une photo", shoot:"Prendre", switchCam:"Autre caméra", cancel:"Annuler", camErr:"Caméra indisponible.",
+    fr: { modeAi:"SO!Crates", modeAiSub:"Assistant IA, toujours disponible", modeLive:"Support en direct", liveAvail:"{n} disponible", liveBusy:"Occupé pour le moment", liveOff:"Hors ligne — envoyez un e-mail", start:"Démarrer le chat avec {n}",
+          camera:"Prendre une photo", gallery:"Choisir une photo", shoot:"Prendre", switchCam:"Autre caméra", cancel:"Annuler", camErr:"Caméra indisponible.",
           orig:"Voir l'original", trans:"Voir la traduction", photo:"Photo", sending:"Envoi de la photo…", photoErr:"Échec de l'envoi de la photo.",
           title:"Support en direct", sub:"Chattez directement avec un technicien Winsol.", choose:"Choisissez un groupe de produits",
           available:"Disponible", busy:"Aide quelqu'un d'autre", offline:"Hors ligne", chat:"Chat",
@@ -25,7 +27,8 @@
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { camera:"Take photo", gallery:"Choose photo", shoot:"Capture", switchCam:"Switch camera", cancel:"Cancel", camErr:"Camera not available.",
+    en: { modeAi:"SO!Crates", modeAiSub:"AI assistant, always available", modeLive:"Live support", liveAvail:"{n} available", liveBusy:"Currently busy", liveOff:"Offline — send an e-mail", start:"Start chat with {n}",
+          camera:"Take photo", gallery:"Choose photo", shoot:"Capture", switchCam:"Switch camera", cancel:"Cancel", camErr:"Camera not available.",
           orig:"Show original", trans:"Show translation", photo:"Photo", sending:"Sending photo…", photoErr:"Sending the photo failed.",
           title:"Live support", sub:"Chat directly with a Winsol technician.", choose:"Choose a product group",
           available:"Available", busy:"Helping someone else", offline:"Offline", chat:"Chat",
@@ -33,7 +36,8 @@
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { camera:"Foto aufnehmen", gallery:"Foto auswählen", shoot:"Aufnehmen", switchCam:"Andere Kamera", cancel:"Abbrechen", camErr:"Kamera nicht verfügbar.",
+    de: { modeAi:"SO!Crates", modeAiSub:"KI-Assistent, immer verfügbar", modeLive:"Live-Support", liveAvail:"{n} verfügbar", liveBusy:"Derzeit besetzt", liveOff:"Offline — schreiben Sie eine E-Mail", start:"Chat mit {n} starten",
+          camera:"Foto aufnehmen", gallery:"Foto auswählen", shoot:"Aufnehmen", switchCam:"Andere Kamera", cancel:"Abbrechen", camErr:"Kamera nicht verfügbar.",
           orig:"Original anzeigen", trans:"Übersetzung anzeigen", photo:"Foto", sending:"Foto wird gesendet…", photoErr:"Senden des Fotos fehlgeschlagen.",
           title:"Live-Support", sub:"Chatten Sie direkt mit einem Winsol-Techniker.", choose:"Wählen Sie eine Produktgruppe",
           available:"Verfügbar", busy:"Hilft gerade jemand anderem", offline:"Offline", chat:"Chat",
@@ -41,7 +45,8 @@
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { camera:"Hacer foto", gallery:"Elegir foto", shoot:"Capturar", switchCam:"Cambiar cámara", cancel:"Cancelar", camErr:"Cámara no disponible.",
+    es: { modeAi:"SO!Crates", modeAiSub:"Asistente IA, siempre disponible", modeLive:"Soporte en directo", liveAvail:"{n} disponible", liveBusy:"Ocupado en este momento", liveOff:"Desconectado — envíe un correo", start:"Iniciar chat con {n}",
+          camera:"Hacer foto", gallery:"Elegir foto", shoot:"Capturar", switchCam:"Cambiar cámara", cancel:"Cancelar", camErr:"Cámara no disponible.",
           orig:"Ver original", trans:"Ver traducción", photo:"Foto", sending:"Enviando foto…", photoErr:"No se pudo enviar la foto.",
           title:"Soporte en directo", sub:"Chatea directamente con un técnico de Winsol.", choose:"Elige un grupo de productos",
           available:"Disponible", busy:"Atendiendo a otra persona", offline:"Desconectado", chat:"Chat",
@@ -49,7 +54,8 @@
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { camera:"Scatta foto", gallery:"Scegli foto", shoot:"Scatta", switchCam:"Cambia fotocamera", cancel:"Annulla", camErr:"Fotocamera non disponibile.",
+    it: { modeAi:"SO!Crates", modeAiSub:"Assistente IA, sempre disponibile", modeLive:"Supporto dal vivo", liveAvail:"{n} disponibile", liveBusy:"Al momento occupato", liveOff:"Offline — invia un'e-mail", start:"Avvia chat con {n}",
+          camera:"Scatta foto", gallery:"Scegli foto", shoot:"Scatta", switchCam:"Cambia fotocamera", cancel:"Annulla", camErr:"Fotocamera non disponibile.",
           orig:"Mostra originale", trans:"Mostra traduzione", photo:"Foto", sending:"Invio foto…", photoErr:"Invio della foto non riuscito.",
           title:"Supporto dal vivo", sub:"Chatta direttamente con un tecnico Winsol.", choose:"Scegli un gruppo di prodotti",
           available:"Disponibile", busy:"Sta aiutando un'altra persona", offline:"Offline", chat:"Chat",
@@ -72,7 +78,8 @@
   let info = {}, me = null, presence = { groups: [], supports: [] }, conv = null;
   let selGroup = null, lastNotice = "", lastError = "";
   const rendered = { chat: null, desk: null };   // conv-id die momenteel in elk paneel staat
-  let ackedUpTo = 0;                              // hoogste id van de ander dat we al bevestigd hebben
+  let ackedUpTo = 0;
+  let chatMode = "ai";                            // "ai" = SO!Crates, "live" = live support                              // hoogste id van de ander dat we al bevestigd hebben
 
   // Vinkjes (WhatsApp-stijl) voor eigen berichten
   const TICK1 = '<svg viewBox="0 0 16 11" width="16" height="11"><path d="M11.1.6 4.6 7.9 1.9 5.3.8 6.4l3.9 3.8L12.2 1.7z" fill="currentColor"/></svg>';
@@ -198,6 +205,10 @@
     const T = t();
     const mine = conv && conv.installer.username === authUsername ? conv : null;
     tab.classList.toggle("sup-live", !!mine);
+    if (mine) chatMode = "live";
+    renderModeSwitch(!!mine);
+    tab.classList.toggle("mode-ai", chatMode === "ai");
+    tab.classList.toggle("mode-live", chatMode === "live");
 
     if (mine) {
       const partner = mine.support.naam || mine.support.username;
@@ -238,7 +249,7 @@
     const list = others.filter(s => s.groups.includes(selGroup));
     const rows = list.map(s => `<div class="sup-row"><span class="sup-dot ${s.status}"></span><span class="sup-name">${esc(s.naam)}</span>
         <span class="sup-state">${esc(T[s.status])}</span>
-        ${s.status === "available" ? `<button class="ts-btn primary ts-btn-sm" data-start="${esc(s.username)}">${esc(T.chat)}</button>` : ""}</div>`).join("");
+        </div>${s.status === "available" ? `<button class="ts-btn primary sup-start-btn" data-start="${esc(s.username)}">💬 ${esc(fmt(T.start, s.naam))}</button>` : ""}`).join("");
     const anyAvail = list.some(s => s.status === "available");
     el.innerHTML = `<div class="sup-card"><h2>💬 ${esc(T.title)} · ${esc(groupName(selGroup))}</h2>
       ${rows || ""}
@@ -250,6 +261,30 @@
     el.querySelector("[data-back]").addEventListener("click", () => { selGroup = null; lastError = ""; renderChat(); });
     el.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
       lastError = ""; send({ type: "start", support: b.dataset.start, group: selGroup });
+    }));
+  }
+
+  // Twee grote keuzes bovenaan de Chat-tab; tijdens een live gesprek verborgen
+  function renderModeSwitch(hidden) {
+    const el = document.getElementById("chat-mode");
+    if (!el) return;
+    if (hidden || stopped) { el.innerHTML = ""; return; }
+    const T = t();
+    const others = presence.supports.filter(s => s.username !== authUsername);
+    const avail = others.filter(s => s.status === "available");
+    const busy  = others.some(s => s.status === "busy");
+    const liveDot = avail.length ? "available" : busy ? "busy" : "";
+    const liveSub = avail.length ? fmt(T.liveAvail, avail.map(s => s.naam).join(", ")) : busy ? T.liveBusy : T.liveOff;
+    el.innerHTML = `<div class="chat-mode">
+      <button type="button" class="chat-mode-btn ${chatMode === "ai" ? "active" : ""}" data-mode="ai">
+        <span class="chat-mode-ico">🤖</span><span><b>${esc(T.modeAi)}</b><small>${esc(T.modeAiSub)}</small></span></button>
+      <button type="button" class="chat-mode-btn ${chatMode === "live" ? "active" : ""}" data-mode="live">
+        <span class="chat-mode-ico">👤</span><span><b>${esc(T.modeLive)} <span class="sup-dot ${liveDot}"></span></b><small>${esc(liveSub)}</small></span></button>
+    </div>`;
+    el.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+      chatMode = b.dataset.mode; lastError = "";
+      renderChat(); updateToolbar();
+      if (chatMode === "ai") setTimeout(() => document.getElementById("input")?.focus(), 0);
     }));
   }
 
@@ -480,7 +515,7 @@
   function updateToolbar() {
     const tb = document.querySelector(".toolbar");
     if (!tb) return;
-    const live = document.getElementById("tab-chat")?.classList.contains("sup-live");
+    const live = document.getElementById("tab-chat")?.classList.contains("sup-live") || (!stopped && chatMode === "live");
     const desk = document.getElementById("tab-support")?.classList.contains("active");
     tb.style.display = (live || desk) && !stopped ? "none" : "";
   }
@@ -489,7 +524,7 @@
   window.supStart = function (profile) {
     info = profile || {};
     stopped = false; backoff = 1000;
-    me = null; conv = null; selGroup = null; lastNotice = ""; lastError = "";
+    me = null; conv = null; selGroup = null; lastNotice = ""; lastError = ""; chatMode = "ai";
     rendered.chat = rendered.desk = null;
     const old = ws; ws = null;
     if (old) { try { old.close(); } catch {} }
@@ -505,7 +540,8 @@
     conv = null; me = null; info = {};
     const p = document.getElementById("sup-panel"); if (p) p.innerHTML = "";
     const d = document.getElementById("sup-desk");  if (d) d.innerHTML = "";
-    document.getElementById("tab-chat")?.classList.remove("sup-live");
+    document.getElementById("tab-chat")?.classList.remove("sup-live", "mode-ai", "mode-live");
+    const cm = document.getElementById("chat-mode"); if (cm) cm.innerHTML = "";
     badge(false);
     updateToolbar();
   };
