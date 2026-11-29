@@ -622,3 +622,11 @@ img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover
 .sup-ov-custom input { font-family:inherit; padding:5px 8px; border:1px solid var(--border); border-radius:6px; }
 .sup-ov-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 @media (max-width:640px) { .sup-ov-grid { grid-template-columns:1fr; } .sup-table { font-size:0.8rem; } }
+/* Archief: vuilnisemmer (admin) */
+.sup-hist-row { cursor:pointer; }
+.sup-hist-row.with-del { grid-template-columns:120px 1fr 1.3fr 36px; }
+.sup-hist-del { width:32px; height:32px; padding:0; border-radius:8px; border:1px solid transparent; background:transparent; color:#9ca3af; display:inline-flex; align-items:center; justify-content:center; }
+.sup-hist-del:hover { background:#fee2e2; border-color:#ef4444; color:#b91c1c; }
+.sup-danger { display:inline-flex; align-items:center; gap:6px; color:#b91c1c !important; }
+.sup-danger:hover { background:#fee2e2 !important; border-color:#ef4444 !important; }
+@media (max-width:640px) { .sup-hist-row.with-del { grid-template-columns:1fr 36px; } .sup-hist-row.with-del .sup-hist-del { grid-column:2; grid-row:1; } }

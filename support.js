@@ -102,6 +102,7 @@
   const newCid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   // Iconen
+  const ICON_TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" fill="currentColor"/></svg>';
   const ICON_MIC = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg>';
   const ICON_STOP = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
   const ICON_HEADSET = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H6v-1a6 6 0 0 1 12 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2v.5a.5.5 0 0 1-.5.5H13a1 1 0 1 0 0 2h4.5a2.5 2.5 0 0 0 2.5-2.5V11a8 8 0 0 0-8-8z" fill="currentColor"/></svg>';
@@ -201,6 +202,12 @@
     if (m.type === "overview")    { ovLive = m; renderOverview(); return; }
     if (m.type === "stats")       { ovStats = m; renderOverview(); return; }
     if (m.type === "historyConv") { histOpen = m.conv; renderArchive(); return; }
+    if (m.type === "convDeleted") {
+      histItems = (histItems || []).filter(x => x.id !== m.convId);
+      if (histOpen && histOpen.id === m.convId) histOpen = null;
+      renderArchive(); if (canStats()) loadStats();
+      return;
+    }
     if (m.type === "noteSaved") {
       const it = (histItems || []).find(x => x.id === m.convId); if (it) it.note = m.note;
       if (histOpen && histOpen.id === m.convId) histOpen.note = m.note;
@@ -588,8 +595,10 @@
         <h3 class="sup-h3">Notitie (probleem + oplossing, zonder namen)</h3>
         <textarea class="sup-note-edit" rows="4" maxlength="4000">${esc(c.note || "")}</textarea>
         <div class="sup-actions"><button class="ts-btn primary ts-btn-sm" data-savenote>Notitie opslaan</button>
+          ${authRole === "admin" ? `<button class="ts-btn secondary ts-btn-sm sup-danger" data-delconv>${ICON_TRASH} Gesprek verwijderen</button>` : ""}
           <span class="sup-note">${esc(histMsg)}</span></div></div>`;
       arch.querySelector("[data-back]").onclick = () => { histOpen = null; histMsg = ""; renderArchive(); loadHistory(); };
+      arch.querySelector("[data-delconv]")?.addEventListener("click", () => askDeleteConv(c.id));
       arch.querySelector("[data-savenote]").onclick = () => send({ type: "note", convId: c.id, note: arch.querySelector(".sup-note-edit").value });
       arch.querySelectorAll("img[data-key]").forEach(img => photoUrl(img.dataset.key)
         .then(u => { img.src = u; img.onclick = () => openPhoto(u); })
@@ -597,17 +606,19 @@
       if (histFocusNote) { histFocusNote = false; const ta = arch.querySelector(".sup-note-edit"); ta.focus(); ta.scrollIntoView({ block: "center" }); }
       return;
     }
-    const rows = (histItems || []).map(x => `<button class="sup-hist-row" data-open="${esc(x.id)}">
+    const isAdmin = authRole === "admin";
+    const rows = (histItems || []).map(x => `<div class="sup-hist-row${isAdmin ? " with-del" : ""}" role="button" tabindex="0" data-open="${esc(x.id)}">
         <span class="sup-hist-date">${dateStr(x.closed)}</span>
         <span class="sup-hist-who"><b>${esc(x.purged ? "(gewist)" : (x.naam || x.installer))}</b>${x.firma ? " – " + esc(x.firma) : ""}
           <small>${esc(groupName(x.group))} · ${esc(x.supportNaam)} · ${x.n} ber.${x.np ? " · 📷 " + x.np : ""}${x.lang && x.lang !== "nl" ? " · " + esc(x.lang.toUpperCase()) : ""}</small></span>
         <span class="sup-hist-note ${x.note ? "" : "empty"}">${x.note ? esc(x.note.slice(0, 120)) + (x.note.length > 120 ? "…" : "") : "geen notitie"}</span>
-      </button>`).join("");
+        ${isAdmin ? `<button type="button" class="sup-hist-del" data-del="${esc(x.id)}" title="Gesprek verwijderen" aria-label="Gesprek verwijderen">${ICON_TRASH}</button>` : ""}
+      </div>`).join("");
     const listHtml = histItems === null ? `<p class="sup-note">Laden…</p>` : rows || `<p class="sup-note">Geen gesprekken gevonden.</p>`;
     const existing = arch.querySelector(".sup-hist-list");
     if (existing && arch.querySelector(".sup-hist-search")) {          // zoekbalk behouden (cursor blijft staan)
       existing.innerHTML = listHtml;
-      existing.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openHistoryConv(b.dataset.open));
+      wireHistRows(existing);
       return;
     }
     arch.innerHTML = `<div class="sup-card"><h2>📚 Afgesloten gesprekken</h2>
@@ -616,7 +627,20 @@
       <p class="sup-note" style="margin-top:10px">Bewaartermijn: berichten 24 maanden, foto's 12 maanden na afsluiten. Daarna automatisch gewist; de notitie blijft (zonder naam van de installateur).</p></div>`;
     const search = arch.querySelector(".sup-hist-search");
     let tmr; search.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { histQuery = search.value; loadHistory(); }, 300); };
-    arch.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openHistoryConv(b.dataset.open));
+    wireHistRows(arch);
+  }
+  function wireHistRows(root) {
+    root.querySelectorAll("[data-open]").forEach(r => {
+      r.onclick = () => openHistoryConv(r.dataset.open);
+      r.onkeydown = e => { if (e.key === "Enter") openHistoryConv(r.dataset.open); };
+    });
+    root.querySelectorAll("[data-del]").forEach(b => b.onclick = e => { e.stopPropagation(); askDeleteConv(b.dataset.del); });
+  }
+  function askDeleteConv(id) {
+    const x = (histItems || []).find(i => i.id === id) || (histOpen && histOpen.id === id ? { naam: histOpen.installer.naam || histOpen.installer.username, closed: histOpen.closed } : {});
+    if (confirm(`Gesprek met ${x.naam || x.installer || "?"} van ${dateStr(x.closed)} definitief verwijderen?\n\nBerichten, foto's en notitie worden gewist. Dit kan niet ongedaan gemaakt worden.`)) {
+      send({ type: "deleteConv", convId: id });
+    }
   }
 
   // Gemeenschappelijk gespreksscherm
