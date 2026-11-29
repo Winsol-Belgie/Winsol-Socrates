@@ -494,3 +494,34 @@ button:disabled { opacity:.6; cursor:not-allowed; }
   flex-shrink: 0;
 }
 .step-of { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+
+/* ===== Live support-chat ===== */
+#sup-panel:empty { display:none; }
+#sup-panel { margin-bottom:12px; }
+.sup-card { background:var(--surface,#fff); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+.sup-card h2 { font-size:1rem; font-weight:600; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+.sup-sub { font-size:0.85rem; color:var(--muted); margin:0 0 12px; }
+.sup-groups { display:flex; flex-wrap:wrap; gap:8px; }
+.sup-groups .ts-btn { display:inline-flex; align-items:center; gap:8px; }
+.sup-dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex-shrink:0; background:#c4c4c8; }
+.sup-dot.available { background:#22c55e; }
+.sup-dot.busy      { background:#f59e0b; }
+.sup-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--border); }
+.sup-row:first-of-type { border-top:none; }
+.sup-row .sup-name { font-weight:600; }
+.sup-row .sup-state { font-size:0.85rem; color:var(--muted); flex:1; }
+.sup-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+.sup-note { font-size:0.85rem; color:var(--muted); }
+.sup-conv-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+.sup-conv-head .sup-who { flex:1; min-width:180px; }
+.sup-conv-head .sup-who small { display:block; color:var(--muted); font-weight:400; }
+.sup-msgs { display:flex; flex-direction:column; gap:10px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; min-height:220px; max-height:52vh; overflow:auto; }
+.sup-msgs .sup-time { font-size:0.7rem; color:var(--muted); margin-top:3px; text-align:right; }
+.sup-banner { font-size:0.85rem; background:#fff7e0; border:1px solid #f5d77a; border-radius:8px; padding:8px 10px; margin-bottom:10px; }
+.sup-error { color:#c53030; font-size:0.85rem; margin-top:8px; min-height:1em; }
+.sup-status-toggle { display:flex; gap:8px; }
+.sup-status-toggle .ts-btn.on-available { background:#dcfce7; border-color:#22c55e; }
+.sup-status-toggle .ts-btn.on-offline   { background:#f1f1f3; border-color:#9ca3af; }
+.tab-btn .sup-badge { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444; margin-left:6px; vertical-align:middle; }
+/* Tijdens een live gesprek: SO!Crates-chat verbergen */
+#tab-chat.sup-live > #chat, #tab-chat.sup-live > .composer, #tab-chat.sup-live > #status { display:none; }

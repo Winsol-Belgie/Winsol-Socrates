@@ -98,6 +98,7 @@
       <!-- TABS -->
       <div class="tabs">
         <button class="tab-btn" id="tab-btn-chat" data-tab="chat">Chat</button>
+        <button class="tab-btn" id="tab-btn-support" data-tab="support" style="display:none;">Support</button>
         <button class="tab-btn active" id="tab-btn-handleiding" data-tab="handleiding">Handleiding</button>
         <button class="tab-btn" id="tab-btn-troubleshoot" data-tab="troubleshoot">Probleemoplossing</button>
         <button class="tab-btn" id="tab-btn-admin" data-tab="admin" style="display:none;">Admin</button>
@@ -105,6 +106,7 @@
 
       <!-- TAB: CHAT -->
       <div id="tab-chat" class="tab-panel">
+        <div id="sup-panel"></div><!-- live support (support.js) -->
         <div id="chat" class="chat" aria-live="polite"></div>
         <div class="composer">
           <textarea id="input" rows="3" placeholder="Type your question... (Shift+Enter = new line)"></textarea>
@@ -112,6 +114,11 @@
           <button id="sendBtn" class="primary">Send</button>
         </div>
         <div id="status" class="status"></div>
+      </div>
+
+      <!-- TAB: SUPPORT (alleen supportmedewerkers) -->
+      <div id="tab-support" class="tab-panel">
+        <div id="sup-desk"></div>
       </div>
 
       <!-- TAB: PROBLEEMOPLOSSING -->
@@ -480,7 +487,7 @@
       return { "X-Auth-Token": authToken };
     }
 
-    function showApp(username, role) {
+    function showApp(username, role, info) {
       authUsername = username;
       authRole     = role;
       document.getElementById("login-screen").style.display = "none";
@@ -493,7 +500,10 @@
       document.getElementById("tab-btn-chat").style.display = isGuest ? "none" : "";
       // Admin: enkel voor admins
       document.getElementById("tab-btn-admin").style.display = (role === "admin") ? "" : "none";
-      // Starttab: gast → Probleemoplossing, anders → Chat
+      // Support-tab: enkel voor supportmedewerkers
+      document.getElementById("tab-btn-support").style.display = (!isGuest && info && info.support) ? "" : "none";
+      // Live support-chat starten (niet voor gasten)
+      if (!isGuest && typeof window.supStart === "function") window.supStart(info || {});
       activateTab("handleiding");
     }
 
@@ -610,7 +620,7 @@
         }
         authToken = data.token;
         localStorage.setItem("socrates_token", authToken);
-        showApp(data.username, data.role);
+        showApp(data.username, data.role, data);
       } catch {
         errEl.textContent = "Verbinding mislukt.";
       } finally {
@@ -628,7 +638,7 @@
         const res  = await fetch(`${TS_API}/auth/me`, { headers: { "X-Auth-Token": token } });
         if (res.ok) {
           const data = await res.json();
-          showApp(data.username, data.role);
+          showApp(data.username, data.role, data);
         } else {
           localStorage.removeItem("socrates_token");
           authToken = null;
@@ -654,8 +664,10 @@
       authUsername = null;
       authRole     = null;
       localStorage.removeItem("socrates_token");
-      // Admin tab verbergen
+      // Admin- en Support-tab verbergen, live verbinding sluiten
       document.getElementById("tab-btn-admin").style.display = "none";
+      document.getElementById("tab-btn-support").style.display = "none";
+      if (typeof window.supStop === "function") window.supStop();
       // Handleiding als standaardtab
       activateTab("handleiding");
       showLogin();
@@ -696,10 +708,15 @@
         const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
 
         if (component === "users") {
-          // ── USERS parser ──
-          const users = adminParseUsersExcel(rows);
-          adminParsedMatrix = { _type: "users", users };
-          preview.textContent = `✓ ${users.length} gebruiker${users.length !== 1 ? "s" : ""} (wachtwoorden worden bij upload gehasht)`;
+          // ── USERS parser: tabblad gebruikers + tabblad GROEPEN ──
+          const r = adminParseUsersWorkbook(workbook);
+          if (r.errors.length) {
+            preview.innerHTML = `<span style="color:#c53030">✗ ${r.errors.map(escHtml).join("<br>✗ ")}</span>`;
+            return;
+          }
+          adminParsedMatrix = { _type: "users", users: r.users, groups: r.groups };
+          const nSup = r.users.filter(u => u.support).length;
+          preview.textContent = `✓ ${r.users.length} gebruiker${r.users.length !== 1 ? "s" : ""}, waarvan ${nSup} support · ${r.groups.length} productgroepen (wachtwoorden worden bij upload gehasht)`;
           document.getElementById("admin-matrix-upload-btn").disabled = false;
         } else if (component === "handleiding") {
           // ── Handleiding parser ──
@@ -804,11 +821,11 @@
           const res = await fetch(`${TS_API}/admin/users`, {
             method: "POST",
             headers: { "Content-Type": "application/json", "X-Auth-Token": authToken },
-            body: JSON.stringify(adminParsedMatrix.users),
+            body: JSON.stringify({ users: adminParsedMatrix.users, groups: adminParsedMatrix.groups }),
           });
           const d = await res.json();
           if (res.ok) {
-            statusEl.innerHTML = `<span style="color:green">✓ ${d.users} gebruiker${d.users !== 1 ? "s" : ""} opgeslagen (wachtwoorden gehasht)</span>`;
+            statusEl.innerHTML = `<span style="color:green">✓ ${d.users} gebruiker${d.users !== 1 ? "s" : ""} opgeslagen (wachtwoorden gehasht) · ${d.support} support · ${d.groups} productgroepen</span>`;
           } else {
             statusEl.innerHTML = `<span style="color:#c53030">Fout: ${d.error}</span>`;
           }
@@ -874,27 +891,55 @@
       }
     });
 
-    function adminParseUsersExcel(rows) {
-      // Verwacht header: USER | PW | ROLE (of username/password/role, case-insensitief)
-      // Geeft array terug van { username, password, role }
-      if (!rows || rows.length < 2) return [];
-      const header = rows[0].map(h => String(h || "").trim().toLowerCase());
-      const colUser = header.findIndex(h => h === "user" || h === "username" || h === "gebruiker");
-      const colPw   = header.findIndex(h => h === "pw" || h === "password" || h === "wachtwoord");
-      const colRole = header.findIndex(h => h === "role" || h === "rol");
-      if (colUser < 0 || colPw < 0) return [];
-      const users = [];
-      for (const row of rows.slice(1)) {
-        const username = String(row[colUser] || "").trim();
-        const password = String(row[colPw]   || "").trim();
-        if (!username || !password) continue;
-        users.push({
-          username,
-          password,
-          role: colRole >= 0 ? String(row[colRole] || "").trim().toLowerCase() : "user",
+    function adminParseUsersWorkbook(workbook) {
+      // Tabblad GROEPEN: CODE | NAAM | VOLGORDE   (productgroepen voor live support)
+      // Tabblad gebruikers (eerste ander tabblad): USER | PW | ROLE | NAAM | FIRMA | GSM | EMAIL | GROEP
+      //   ROLE  = user, admin, support of "admin, support"
+      //   GROEP = productgroepcodes (komma-gescheiden), verplicht voor support
+      const errors = [];
+      const sheetName = n => workbook.SheetNames.find(x => x.trim().toUpperCase() === n);
+      const grpName = sheetName("GROEPEN");
+      const usrName = workbook.SheetNames.find(x => x !== grpName);
+      const toRows  = n => n ? XLSX.utils.sheet_to_json(workbook.Sheets[n], { header: 1, defval: "" }) : [];
+      const groups = [];
+      if (grpName) {
+        const rows = toRows(grpName);
+        const h = (rows[0] || []).map(v => String(v || "").trim().toLowerCase());
+        const cC = h.indexOf("code"), cN = h.indexOf("naam"), cV = h.indexOf("volgorde");
+        if (cC < 0 || cN < 0) errors.push("Tabblad GROEPEN: kolommen CODE en NAAM zijn verplicht.");
+        else rows.slice(1).forEach(r => {
+          const code = String(r[cC] || "").trim().toUpperCase(), naam = String(r[cN] || "").trim();
+          if (code && naam) groups.push({ code, naam, v: cV >= 0 ? Number(r[cV]) || 999 : 999 });
         });
+        groups.sort((a, b) => a.v - b.v);
       }
-      return users;
+      const codes = new Set(groups.map(g => g.code));
+      const rows = toRows(usrName);
+      const header = (rows[0] || []).map(h => String(h || "").trim().toLowerCase());
+      const col = (...names) => header.findIndex(h => names.includes(h));
+      const cUser = col("user", "username", "gebruiker"), cPw = col("pw", "password", "wachtwoord"), cRole = col("role", "rol");
+      const cNaam = col("naam", "name"), cFirma = col("firma", "bedrijf"), cGsm = col("gsm", "telefoon"),
+            cMail = col("email", "e-mail", "mail"), cGrp = col("groep", "groepen");
+      if (cUser < 0 || cPw < 0) { errors.push("Tabblad gebruikers: kolommen USER en PW zijn verplicht."); return { users: [], groups, errors }; }
+      const cell = (r, c) => c >= 0 ? String(r[c] || "").trim() : "";
+      const users = [];
+      rows.slice(1).forEach((r, i) => {
+        const username = cell(r, cUser), password = cell(r, cPw);
+        if (!username || !password) return;
+        const roles = cell(r, cRole).toLowerCase().split(/[,;+\s]+/).filter(Boolean);
+        const support = roles.includes("support");
+        const grps = cell(r, cGrp).split(/[,;]/).map(x => x.trim().toUpperCase()).filter(Boolean);
+        grps.filter(g => !codes.has(g)).forEach(g => errors.push(`Rij ${i + 2} (${username}): groep "${g}" staat niet in tabblad GROEPEN.`));
+        if (support && !grps.length) errors.push(`Rij ${i + 2} (${username}): support zonder GROEP.`);
+        users.push({
+          username, password,
+          role: roles.includes("admin") ? "admin" : "user",
+          support, groups: grps,
+          naam: cell(r, cNaam), firma: cell(r, cFirma), gsm: cell(r, cGsm), email: cell(r, cMail),
+        });
+      });
+      if (users.some(u => u.support) && !grpName) errors.push("Tabblad GROEPEN ontbreekt.");
+      return { users, groups: groups.map(({ code, naam }) => ({ code, naam })), errors };
     }
 
     function adminParseManualExcel(rows) {
@@ -1349,5 +1394,6 @@
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
   </script>
+      <script src="support.js"></script>
   </body>
 </html>
