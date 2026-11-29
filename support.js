@@ -9,42 +9,48 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { orig:"Toon origineel", trans:"Toon vertaling", photo:"Foto", sending:"Foto verzenden…", photoErr:"Foto verzenden mislukt.",
+    nl: { camera:"Foto nemen", gallery:"Foto kiezen", shoot:"Neem foto", switchCam:"Andere camera", cancel:"Annuleren", camErr:"Camera niet beschikbaar.",
+          orig:"Toon origineel", trans:"Toon vertaling", photo:"Foto", sending:"Foto verzenden…", photoErr:"Foto verzenden mislukt.",
           title:"Live support", sub:"Chat rechtstreeks met een Winsol-technieker.", choose:"Kies een productgroep",
           available:"Beschikbaar", busy:"Helpt iemand anders", offline:"Offline", chat:"Chat",
           none:"Momenteel is er geen support beschikbaar.", alt:"Stel je vraag hieronder aan SO!Crates, of mail ons.",
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { orig:"Voir l'original", trans:"Voir la traduction", photo:"Photo", sending:"Envoi de la photo…", photoErr:"Échec de l'envoi de la photo.",
+    fr: { camera:"Prendre une photo", gallery:"Choisir une photo", shoot:"Prendre", switchCam:"Autre caméra", cancel:"Annuler", camErr:"Caméra indisponible.",
+          orig:"Voir l'original", trans:"Voir la traduction", photo:"Photo", sending:"Envoi de la photo…", photoErr:"Échec de l'envoi de la photo.",
           title:"Support en direct", sub:"Chattez directement avec un technicien Winsol.", choose:"Choisissez un groupe de produits",
           available:"Disponible", busy:"Aide quelqu'un d'autre", offline:"Hors ligne", chat:"Chat",
           none:"Aucun support n'est disponible pour le moment.", alt:"Posez votre question à SO!Crates ci-dessous, ou envoyez-nous un e-mail.",
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { orig:"Show original", trans:"Show translation", photo:"Photo", sending:"Sending photo…", photoErr:"Sending the photo failed.",
+    en: { camera:"Take photo", gallery:"Choose photo", shoot:"Capture", switchCam:"Switch camera", cancel:"Cancel", camErr:"Camera not available.",
+          orig:"Show original", trans:"Show translation", photo:"Photo", sending:"Sending photo…", photoErr:"Sending the photo failed.",
           title:"Live support", sub:"Chat directly with a Winsol technician.", choose:"Choose a product group",
           available:"Available", busy:"Helping someone else", offline:"Offline", chat:"Chat",
           none:"No support is available at the moment.", alt:"Ask SO!Crates your question below, or send us an e-mail.",
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { orig:"Original anzeigen", trans:"Übersetzung anzeigen", photo:"Foto", sending:"Foto wird gesendet…", photoErr:"Senden des Fotos fehlgeschlagen.",
+    de: { camera:"Foto aufnehmen", gallery:"Foto auswählen", shoot:"Aufnehmen", switchCam:"Andere Kamera", cancel:"Abbrechen", camErr:"Kamera nicht verfügbar.",
+          orig:"Original anzeigen", trans:"Übersetzung anzeigen", photo:"Foto", sending:"Foto wird gesendet…", photoErr:"Senden des Fotos fehlgeschlagen.",
           title:"Live-Support", sub:"Chatten Sie direkt mit einem Winsol-Techniker.", choose:"Wählen Sie eine Produktgruppe",
           available:"Verfügbar", busy:"Hilft gerade jemand anderem", offline:"Offline", chat:"Chat",
           none:"Derzeit ist kein Support verfügbar.", alt:"Stellen Sie Ihre Frage unten an SO!Crates oder schreiben Sie uns eine E-Mail.",
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { orig:"Ver original", trans:"Ver traducción", photo:"Foto", sending:"Enviando foto…", photoErr:"No se pudo enviar la foto.",
+    es: { camera:"Hacer foto", gallery:"Elegir foto", shoot:"Capturar", switchCam:"Cambiar cámara", cancel:"Cancelar", camErr:"Cámara no disponible.",
+          orig:"Ver original", trans:"Ver traducción", photo:"Foto", sending:"Enviando foto…", photoErr:"No se pudo enviar la foto.",
           title:"Soporte en directo", sub:"Chatea directamente con un técnico de Winsol.", choose:"Elige un grupo de productos",
           available:"Disponible", busy:"Atendiendo a otra persona", offline:"Desconectado", chat:"Chat",
           none:"En este momento no hay soporte disponible.", alt:"Haz tu pregunta a SO!Crates abajo, o envíanos un correo.",
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { orig:"Mostra originale", trans:"Mostra traduzione", photo:"Foto", sending:"Invio foto…", photoErr:"Invio della foto non riuscito.",
+    it: { camera:"Scatta foto", gallery:"Scegli foto", shoot:"Scatta", switchCam:"Cambia fotocamera", cancel:"Annulla", camErr:"Fotocamera non disponibile.",
+          orig:"Mostra originale", trans:"Mostra traduzione", photo:"Foto", sending:"Invio foto…", photoErr:"Invio della foto non riuscito.",
           title:"Supporto dal vivo", sub:"Chatta direttamente con un tecnico Winsol.", choose:"Scegli un gruppo di prodotti",
           available:"Disponibile", busy:"Sta aiutando un'altra persona", offline:"Offline", chat:"Chat",
           none:"Al momento non è disponibile alcun supporto.", alt:"Fai la tua domanda a SO!Crates qui sotto, oppure inviaci un'e-mail.",
@@ -66,6 +72,21 @@
   let info = {}, me = null, presence = { groups: [], supports: [] }, conv = null;
   let selGroup = null, lastNotice = "", lastError = "";
   const rendered = { chat: null, desk: null };   // conv-id die momenteel in elk paneel staat
+  let ackedUpTo = 0;                              // hoogste id van de ander dat we al bevestigd hebben
+
+  // Vinkjes (WhatsApp-stijl) voor eigen berichten
+  const TICK1 = '<svg viewBox="0 0 16 11" width="16" height="11"><path d="M11.1.6 4.6 7.9 1.9 5.3.8 6.4l3.9 3.8L12.2 1.7z" fill="currentColor"/></svg>';
+  const TICK2 = '<svg viewBox="0 0 20 11" width="20" height="11"><path d="M11.1.6 4.6 7.9 1.9 5.3.8 6.4l3.9 3.8L12.2 1.7zM15.1.6 8.6 7.9l-.9-.9-1.1 1.2 2.1 2 7.5-8.5z" fill="currentColor"/></svg>';
+  function ticks(msg) {
+    if (msg._local)    return `<span class="sup-ticks" title="Verstuurd">${TICK1}</span>`;
+    if (msg.delivered) return `<span class="sup-ticks read" title="Gelezen">${TICK2}</span>`;
+    return `<span class="sup-ticks" title="${msg.pending ? "In vertaling" : "Ontvangen"}">${TICK2}</span>`;
+  }
+  const newCid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // Iconen
+  const ICON_CAM = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/></svg>';
+  const ICON_IMG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v9.6l4.3-4.3a1 1 0 0 1 1.4 0l3.3 3.3 2.3-2.3a1 1 0 0 1 1.4 0L20 15.6V6H4zm11 1.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5z" fill="currentColor"/></svg>';
 
   // ── Verbinding ─────────────────────────────────────────────────────────────
   function connect() {
@@ -101,14 +122,25 @@
   function handle(m) {
     if (m.type === "hello")    { me = m.me; renderDesk(); return; }
     if (m.type === "presence") { presence = m; render(); return; }
-    if (m.type === "conv")     { conv = m.conv; lastNotice = ""; lastError = ""; render(); if (isSupportSide()) badge(true); return; }
+    if (m.type === "conv")     { conv = m.conv; ackedUpTo = 0; lastNotice = ""; lastError = ""; render(); if (isSupportSide()) badge(true); ackVisible(); return; }
     if (m.type === "msg") {
       if (conv && conv.id === m.convId) {
         const i = conv.messages.findIndex(x => x.id === m.message.id);
         const isNew = i < 0;
         if (isNew) conv.messages.push(m.message); else conv.messages[i] = m.message;
         upsertMsg(m.message);
-        if (isNew && m.message.sender !== authUsername && isSupportSide()) badge(true);
+        if (m.message.sender !== authUsername) {
+          if (isNew && isSupportSide()) badge(true);
+          ackVisible();
+        }
+      }
+      return;
+    }
+    if (m.type === "delivered") {
+      if (conv && conv.id === m.convId) {
+        conv.messages.forEach(x => {
+          if (x.sender === authUsername && x.id <= m.upTo && !x.delivered) { x.delivered = m.ts; upsertMsg(x); }
+        });
       }
       return;
     }
@@ -124,6 +156,16 @@
       lastError = m.message === "not_available" ? t().notAvail : (m.message || "");
       render();
     }
+  }
+
+  // Berichten van de ander bevestigen zodra ze echt op het scherm staan
+  // (venster zichtbaar + juiste tab actief) → afzender krijgt blauwe vinkjes
+  function ackVisible() {
+    if (!conv || document.visibilityState !== "visible") return;
+    const tabId = conv.support.username === authUsername ? "tab-support" : "tab-chat";
+    if (!document.getElementById(tabId)?.classList.contains("active")) return;
+    const max = conv.messages.filter(x => x.sender !== authUsername && !x.pending).reduce((a, x) => Math.max(a, x.id), 0);
+    if (max > ackedUpTo) { ackedUpTo = max; send({ type: "ack", convId: conv.id, upTo: max }); }
   }
 
   // ── Helpers ────────────────────────────────────────────────────────────────
@@ -256,8 +298,10 @@
       <div class="sup-msgs" aria-live="polite"></div>
       <div class="sup-photo-status"></div>
       <div class="composer">
-        <label class="mic-btn sup-photo-btn" title="${esc(side === "desk" ? "Foto" : t().photo)}">📷
+        <button type="button" class="sup-icon-btn" data-cam title="${esc((side === "desk" ? L.nl : t()).camera)}" aria-label="${esc((side === "desk" ? L.nl : t()).camera)}">${ICON_CAM}</button>
+        <label class="sup-icon-btn" title="${esc((side === "desk" ? L.nl : t()).gallery)}" aria-label="${esc((side === "desk" ? L.nl : t()).gallery)}">${ICON_IMG}
           <input type="file" accept="image/*" data-photo hidden></label>
+        <input type="file" accept="image/*" capture="environment" data-photo-capture hidden>
         <textarea rows="2" placeholder="${esc(ph)}" maxlength="4000"></textarea>
         <button class="primary" data-send>${esc(sendLbl)}</button>
       </div></div>`;
@@ -266,17 +310,28 @@
     const ta = el.querySelector("textarea");
     const doSend = () => {
       const text = ta.value.trim();
-      if (!text || !conv) return;
-      send({ type: "msg", convId: conv.id, text });
+      if (!text || !conv || !connected()) return;
+      const cid = newCid();
+      upsertMsg({ id: 0, cid, _local: true, sender: authUsername, text, ts: Date.now(), tr: {} });
+      send({ type: "msg", convId: conv.id, text, cid });
       ta.value = ""; ta.focus();
     };
     el.querySelector("[data-send]").addEventListener("click", doSend);
     ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doSend(); } });
     el.querySelector("[data-end]").addEventListener("click", () => { if (conv && confirm(endQ)) send({ type: "close", convId: conv.id }); });
-    const fileIn = el.querySelector("[data-photo]");
-    fileIn.addEventListener("change", async () => {
-      const f = fileIn.files[0]; fileIn.value = "";
-      if (f && conv) await sendPhoto(f, el.querySelector(".sup-photo-status"), side);
+    const statusEl = el.querySelector(".sup-photo-status");
+    for (const inp of el.querySelectorAll("[data-photo], [data-photo-capture]")) {
+      inp.addEventListener("change", async () => {
+        const f = inp.files[0]; inp.value = "";
+        if (f && conv) await sendPhoto(f, statusEl, side);
+      });
+    }
+    // Camera: live beeld (pc, tablet, gsm); lukt dat niet → camera-app van het toestel
+    el.querySelector("[data-cam]").addEventListener("click", async () => {
+      const T = side === "desk" ? L.nl : t();
+      const blob = await openCamera(T).catch(() => "fallback");
+      if (blob === "fallback") { el.querySelector("[data-photo-capture]").click(); return; }
+      if (blob && conv) await sendPhoto(blob, statusEl, side);
     });
   }
 
@@ -296,16 +351,60 @@
   async function sendPhoto(file, statusEl, side) {
     const T = side === "desk" ? L.nl : t();
     statusEl.textContent = T.sending; statusEl.className = "sup-photo-status";
+    const cid = newCid();
     try {
       const blob = await shrink(file);
-      const res = await fetch(`${TS_API}/support/photo?convId=${encodeURIComponent(conv.id)}`, {
+      const localUrl = URL.createObjectURL(blob);
+      upsertMsg({ id: 0, cid, _local: true, sender: authUsername, text: "", photo: "local", _src: localUrl, ts: Date.now(), tr: {} });
+      const res = await fetch(`${TS_API}/support/photo?convId=${encodeURIComponent(conv.id)}&cid=${cid}`, {
         method: "POST", headers: { "Content-Type": "image/jpeg", "X-Auth-Token": authToken }, body: blob,
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.status);
       statusEl.textContent = "";
     } catch (e) {
+      document.querySelector(`[data-cid="${cid}"]`)?.remove();
       statusEl.textContent = `${T.photoErr} ${e.message || ""}`; statusEl.className = "sup-photo-status sup-error";
     }
+  }
+
+  // Cameravenster met live beeld (getUserMedia). Geeft een foto-blob terug, null bij annuleren,
+  // of gooit een fout als er geen camera/toestemming is (dan valt de app terug op de camera-app).
+  async function openCamera(T) {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("no camera api");
+    let facing = "environment", stream = null;
+    const ov = document.createElement("div");
+    ov.className = "sup-camera";
+    ov.innerHTML = `<div class="sup-camera-box"><video autoplay playsinline muted></video>
+      <div class="sup-camera-bar">
+        <button type="button" class="ts-btn secondary ts-btn-sm" data-c="cancel">${esc(T.cancel)}</button>
+        <button type="button" class="ts-btn secondary ts-btn-sm" data-c="switch">🔄 ${esc(T.switchCam)}</button>
+        <button type="button" class="ts-btn primary" data-c="shoot">${ICON_CAM} ${esc(T.shoot)}</button>
+      </div></div>`;
+    const video = ov.querySelector("video");
+    const stop = () => stream && stream.getTracks().forEach(tr => tr.stop());
+    const start = async () => {
+      stop();
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      video.srcObject = stream;
+    };
+    await start();                              // fout (geen camera / geweigerd) → naar de terugval
+    document.body.appendChild(ov);
+    const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+    if (cams.length < 2) ov.querySelector('[data-c="switch"]').style.display = "none";
+    return await new Promise(resolve => {
+      const done = v => { stop(); ov.remove(); resolve(v); };
+      ov.querySelector('[data-c="cancel"]').onclick = () => done(null);
+      ov.querySelector('[data-c="switch"]').onclick = async () => {
+        facing = facing === "environment" ? "user" : "environment";
+        try { await start(); } catch {}
+      };
+      ov.querySelector('[data-c="shoot"]').onclick = () => {
+        const cv = document.createElement("canvas");
+        cv.width = video.videoWidth; cv.height = video.videoHeight;
+        cv.getContext("2d").drawImage(video, 0, 0);
+        cv.toBlob(b => done(b), "image/jpeg", 0.9);
+      };
+    });
   }
   // Foto ophalen met token in de header (niet in de URL) → lokale blob-URL
   const photoCache = new Map();
@@ -333,21 +432,31 @@
     const T = side === "desk" ? L.nl : t();
     const myLang = side === "desk" ? "nl" : langCode();
     const mine = msg.sender === authUsername;
-    let wrap = box.querySelector(`[data-mid="${msg.id}"]`);
+    // Lokale bubbel (nog niet bevestigd door server) → zelfde element hergebruiken zodra het echte id er is
+    let wrap = msg.id ? box.querySelector(`[data-mid="${msg.id}"]`) : null;
+    if (!wrap && msg.cid) wrap = box.querySelector(`[data-cid="${msg.cid}"]`);
     const isNew = !wrap;
     if (isNew) {
       wrap = document.createElement("div");
-      wrap.dataset.mid = msg.id;
-      // op volgorde van id invoegen
-      const next = [...box.children].find(c => Number(c.dataset.mid) > msg.id);
+      // op volgorde van id invoegen; lokale bubbels altijd onderaan
+      const next = msg.id ? [...box.children].find(c => c.dataset.mid && Number(c.dataset.mid) > msg.id) : null;
       box.insertBefore(wrap, next || null);
     }
+    if (msg.id) { wrap.dataset.mid = msg.id; delete wrap.dataset.cid; } else if (msg.cid) wrap.dataset.cid = msg.cid;
     wrap.className = `msg ${mine ? "user" : "assistant"}`;
-    const time = `<div class="sup-time">${msg.pending ? "… " : ""}${timeStr(msg.ts)}</div>`;
+    const time = `<div class="sup-time">${timeStr(msg.ts)}${mine ? " " + ticks(msg) : ""}</div>`;
 
     if (msg.photo) {
-      wrap.innerHTML = `<div class="bubble"><img class="sup-photo" alt="${esc(T.photo)}">${time}</div>`;
+      // Foto al getoond (lokaal voorbeeld of eerder geladen)? Dan enkel tijd/vinkjes bijwerken
+      const existing = wrap.querySelector("img.sup-photo");
+      if (existing && existing.src) {
+        wrap.querySelector(".sup-time").outerHTML = time;
+        if (isNew) box.scrollTop = box.scrollHeight;
+        return;
+      }
+      wrap.innerHTML = `<div class="bubble sup-photo-bubble"><img class="sup-photo" alt="${esc(T.photo)}">${time}</div>`;
       const img = wrap.querySelector("img");
+      if (msg._src) { img.src = msg._src; img.addEventListener("click", () => openPhoto(msg._src)); if (isNew) box.scrollTop = box.scrollHeight; return; }
       photoUrl(msg.photo).then(u => { img.src = u; img.addEventListener("click", () => openPhoto(u)); })
                          .catch(() => { img.replaceWith(document.createTextNode("📷 " + T.photoErr)); });
     } else {
@@ -404,8 +513,9 @@
     send({ type: "lang", lang: langCode() });
     rendered.chat = null; renderChat();
   });
-  // Bij elke tabwissel de Reset-knop juist tonen/verbergen
-  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTimeout(updateToolbar, 0)));
+  // Bij elke tabwissel de Reset-knop juist tonen/verbergen en zichtbare berichten bevestigen
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTimeout(() => { updateToolbar(); ackVisible(); }, 0)));
+  document.addEventListener("visibilitychange", ackVisible);
   // Support-tab openen → badge weg
   document.getElementById("tab-btn-support")?.addEventListener("click", () => badge(false));
 })();
