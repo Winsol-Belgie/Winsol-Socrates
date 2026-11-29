@@ -587,3 +587,5 @@ img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover
 /* Startknop live chat: zo breed als de tekst (op gsm volle breedte) */
 .sup-start-btn { width:auto; display:inline-flex; align-items:center; gap:6px; padding:10px 22px; margin:2px 0 10px; }
 @media (max-width: 560px) { .sup-start-btn { width:100%; justify-content:center; } }
+@media (max-width: 640px) { .composer > .sup-icon-btn, .composer > .mic-btn { justify-self:start; } }
+.sup-icon-btn.mic-recording { background:#fee2e2; border-color:#ef4444; color:#b91c1c; animation: mic-pulse 1s ease-in-out infinite; }
