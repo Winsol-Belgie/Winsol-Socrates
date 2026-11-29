@@ -584,3 +584,6 @@ img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover
   .composer > .sup-icon-btn, .composer > .mic-btn { width:44px; min-width:44px; height:44px; }
   .composer > textarea { box-sizing:border-box; width:100%; }
 }
+/* Startknop live chat: zo breed als de tekst (op gsm volle breedte) */
+.sup-start-btn { width:auto; display:inline-flex; align-items:center; gap:6px; padding:10px 22px; margin:2px 0 10px; }
+@media (max-width: 560px) { .sup-start-btn { width:100%; justify-content:center; } }
