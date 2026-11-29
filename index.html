@@ -179,6 +179,7 @@
             </div>
             <div id="admin-matrix-preview" style="font-size:0.88rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></div>
             <div id="admin-matrix-status" style="font-size:0.88rem;margin-top:6px;min-height:1.2em;"></div>
+            <div id="admin-glossary-info" style="font-size:0.8rem;color:var(--muted);margin-top:8px;"></div>
           </div>
 
           <!-- PNG sectie -->
@@ -894,6 +895,21 @@
         btn.disabled = false;
       }
     });
+
+    // Actieve woordenlijst tonen (beheer gebeurt in de PPTX-vertaler)
+    async function adminShowGlossaryInfo() {
+      const el = document.getElementById("admin-glossary-info");
+      if (!el || !authToken) return;
+      try {
+        const res = await fetch(`${TS_API}/admin/glossary-info`, { headers: { "X-Auth-Token": authToken } });
+        const g = await res.json();
+        if (!res.ok) throw new Error(g.error || res.status);
+        el.innerHTML = g.source === "pptx-vertaler"
+          ? `📖 Woordenlijst: <b>${escHtml(g.fileName || "WOORDENLIJST")}</b> · ${g.terms} termen · ${escHtml((g.languages || []).join("/").toUpperCase())} · bijgewerkt ${escHtml(g.updatedAt ? new Date(g.updatedAt).toLocaleString("nl-BE") : "?")}${g.updatedBy ? " door " + escHtml(g.updatedBy) : ""}. Beheer via de PPTX-vertaler; druk daarna hier op Vertalen.`
+          : `📖 Geen gedeelde woordenlijst gevonden — vaste lijst in de worker wordt gebruikt.`;
+      } catch (e) { el.textContent = "Woordenlijst-info niet beschikbaar: " + e.message; }
+    }
+    document.getElementById("tab-btn-admin").addEventListener("click", adminShowGlossaryInfo);
 
     function adminParseUsersWorkbook(workbook) {
       // Tabblad GROEPEN: CODE | NAAM | VOLGORDE   (productgroepen voor live support)
