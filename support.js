@@ -9,7 +9,8 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { modeAi:"SO!Crates", modeAiSub:"AI-assistent, altijd beschikbaar", modeLive:"Live support", liveAvail:"{n} beschikbaar", liveBusy:"Momenteel bezet", liveOff:"Offline — stuur een mail", start:"Start chat met {n}",
+    nl: { mic:"Inspreken", micStop:"Stop opname", micBusy:"Spraak omzetten…", micErr:"Spraak omzetten mislukt.",
+          modeAi:"SO!Crates", modeAiSub:"AI-assistent, altijd beschikbaar", modeLive:"Live support", liveAvail:"{n} beschikbaar", liveBusy:"Momenteel bezet", liveOff:"Offline — stuur een mail", start:"Start chat met {n}",
           camera:"Foto nemen", gallery:"Foto kiezen", shoot:"Neem foto", switchCam:"Andere camera", cancel:"Annuleren", camErr:"Camera niet beschikbaar.",
           orig:"Toon origineel", trans:"Toon vertaling", photo:"Foto", sending:"Foto verzenden…", photoErr:"Foto verzenden mislukt.",
           title:"Live support", sub:"Chat rechtstreeks met een Winsol-technieker.", choose:"Kies een productgroep",
@@ -18,7 +19,8 @@
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { modeAi:"SO!Crates", modeAiSub:"Assistant IA, toujours disponible", modeLive:"Support en direct", liveAvail:"{n} disponible", liveBusy:"Occupé pour le moment", liveOff:"Hors ligne — envoyez un e-mail", start:"Démarrer le chat avec {n}",
+    fr: { mic:"Dicter", micStop:"Arrêter l'enregistrement", micBusy:"Conversion de la voix…", micErr:"Échec de la reconnaissance vocale.",
+          modeAi:"SO!Crates", modeAiSub:"Assistant IA, toujours disponible", modeLive:"Support en direct", liveAvail:"{n} disponible", liveBusy:"Occupé pour le moment", liveOff:"Hors ligne — envoyez un e-mail", start:"Démarrer le chat avec {n}",
           camera:"Prendre une photo", gallery:"Choisir une photo", shoot:"Prendre", switchCam:"Autre caméra", cancel:"Annuler", camErr:"Caméra indisponible.",
           orig:"Voir l'original", trans:"Voir la traduction", photo:"Photo", sending:"Envoi de la photo…", photoErr:"Échec de l'envoi de la photo.",
           title:"Support en direct", sub:"Chattez directement avec un technicien Winsol.", choose:"Choisissez un groupe de produits",
@@ -27,7 +29,8 @@
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { modeAi:"SO!Crates", modeAiSub:"AI assistant, always available", modeLive:"Live support", liveAvail:"{n} available", liveBusy:"Currently busy", liveOff:"Offline — send an e-mail", start:"Start chat with {n}",
+    en: { mic:"Dictate", micStop:"Stop recording", micBusy:"Converting speech…", micErr:"Speech recognition failed.",
+          modeAi:"SO!Crates", modeAiSub:"AI assistant, always available", modeLive:"Live support", liveAvail:"{n} available", liveBusy:"Currently busy", liveOff:"Offline — send an e-mail", start:"Start chat with {n}",
           camera:"Take photo", gallery:"Choose photo", shoot:"Capture", switchCam:"Switch camera", cancel:"Cancel", camErr:"Camera not available.",
           orig:"Show original", trans:"Show translation", photo:"Photo", sending:"Sending photo…", photoErr:"Sending the photo failed.",
           title:"Live support", sub:"Chat directly with a Winsol technician.", choose:"Choose a product group",
@@ -36,7 +39,8 @@
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { modeAi:"SO!Crates", modeAiSub:"KI-Assistent, immer verfügbar", modeLive:"Live-Support", liveAvail:"{n} verfügbar", liveBusy:"Derzeit besetzt", liveOff:"Offline — schreiben Sie eine E-Mail", start:"Chat mit {n} starten",
+    de: { mic:"Diktieren", micStop:"Aufnahme stoppen", micBusy:"Sprache wird umgewandelt…", micErr:"Spracherkennung fehlgeschlagen.",
+          modeAi:"SO!Crates", modeAiSub:"KI-Assistent, immer verfügbar", modeLive:"Live-Support", liveAvail:"{n} verfügbar", liveBusy:"Derzeit besetzt", liveOff:"Offline — schreiben Sie eine E-Mail", start:"Chat mit {n} starten",
           camera:"Foto aufnehmen", gallery:"Foto auswählen", shoot:"Aufnehmen", switchCam:"Andere Kamera", cancel:"Abbrechen", camErr:"Kamera nicht verfügbar.",
           orig:"Original anzeigen", trans:"Übersetzung anzeigen", photo:"Foto", sending:"Foto wird gesendet…", photoErr:"Senden des Fotos fehlgeschlagen.",
           title:"Live-Support", sub:"Chatten Sie direkt mit einem Winsol-Techniker.", choose:"Wählen Sie eine Produktgruppe",
@@ -45,7 +49,8 @@
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { modeAi:"SO!Crates", modeAiSub:"Asistente IA, siempre disponible", modeLive:"Soporte en directo", liveAvail:"{n} disponible", liveBusy:"Ocupado en este momento", liveOff:"Desconectado — envíe un correo", start:"Iniciar chat con {n}",
+    es: { mic:"Dictar", micStop:"Detener grabación", micBusy:"Convirtiendo voz…", micErr:"Error en el reconocimiento de voz.",
+          modeAi:"SO!Crates", modeAiSub:"Asistente IA, siempre disponible", modeLive:"Soporte en directo", liveAvail:"{n} disponible", liveBusy:"Ocupado en este momento", liveOff:"Desconectado — envíe un correo", start:"Iniciar chat con {n}",
           camera:"Hacer foto", gallery:"Elegir foto", shoot:"Capturar", switchCam:"Cambiar cámara", cancel:"Cancelar", camErr:"Cámara no disponible.",
           orig:"Ver original", trans:"Ver traducción", photo:"Foto", sending:"Enviando foto…", photoErr:"No se pudo enviar la foto.",
           title:"Soporte en directo", sub:"Chatea directamente con un técnico de Winsol.", choose:"Elige un grupo de productos",
@@ -54,7 +59,8 @@
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { modeAi:"SO!Crates", modeAiSub:"Assistente IA, sempre disponibile", modeLive:"Supporto dal vivo", liveAvail:"{n} disponibile", liveBusy:"Al momento occupato", liveOff:"Offline — invia un'e-mail", start:"Avvia chat con {n}",
+    it: { mic:"Detta", micStop:"Ferma registrazione", micBusy:"Conversione della voce…", micErr:"Riconoscimento vocale non riuscito.",
+          modeAi:"SO!Crates", modeAiSub:"Assistente IA, sempre disponibile", modeLive:"Supporto dal vivo", liveAvail:"{n} disponibile", liveBusy:"Al momento occupato", liveOff:"Offline — invia un'e-mail", start:"Avvia chat con {n}",
           camera:"Scatta foto", gallery:"Scegli foto", shoot:"Scatta", switchCam:"Cambia fotocamera", cancel:"Annulla", camErr:"Fotocamera non disponibile.",
           orig:"Mostra originale", trans:"Mostra traduzione", photo:"Foto", sending:"Invio foto…", photoErr:"Invio della foto non riuscito.",
           title:"Supporto dal vivo", sub:"Chatta direttamente con un tecnico Winsol.", choose:"Scegli un gruppo di prodotti",
@@ -92,6 +98,8 @@
   const newCid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   // Iconen
+  const ICON_MIC = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg>';
+  const ICON_STOP = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
   const ICON_HEADSET = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H6v-1a6 6 0 0 1 12 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2v.5a.5.5 0 0 1-.5.5H13a1 1 0 1 0 0 2h4.5a2.5 2.5 0 0 0 2.5-2.5V11a8 8 0 0 0-8-8z" fill="currentColor"/></svg>';
   const ICON_CAM = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/></svg>';
   const ICON_IMG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v9.6l4.3-4.3a1 1 0 0 1 1.4 0l3.3 3.3 2.3-2.3a1 1 0 0 1 1.4 0L20 15.6V6H4zm11 1.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5z" fill="currentColor"/></svg>';
@@ -130,7 +138,18 @@
   function handle(m) {
     if (m.type === "hello")    { me = m.me; renderDesk(); return; }
     if (m.type === "presence") { presence = m; render(); return; }
-    if (m.type === "conv")     { conv = m.conv; ackedUpTo = 0; lastNotice = ""; lastError = ""; render(); if (isSupportSide()) badge(true); ackVisible(); return; }
+    if (m.type === "conv") {
+      conv = m.conv; ackedUpTo = 0; lastNotice = ""; lastError = ""; render();
+      if (isSupportSide()) {
+        badge(true);
+        if (notifiedConv !== conv.id && !conv.messages.length) {
+          const i = conv.installer;
+          notifySupport("Nieuw supportgesprek", `${i.naam || i.username}${i.firma ? " – " + i.firma : ""} · ${groupName(conv.group)}`, true);
+        }
+        notifiedConv = conv.id;
+      }
+      ackVisible(); return;
+    }
     if (m.type === "msg") {
       if (conv && conv.id === m.convId) {
         const i = conv.messages.findIndex(x => x.id === m.message.id);
@@ -138,7 +157,11 @@
         if (isNew) conv.messages.push(m.message); else conv.messages[i] = m.message;
         upsertMsg(m.message);
         if (m.message.sender !== authUsername) {
-          if (isNew && isSupportSide()) badge(true);
+          if (isNew && isSupportSide()) {
+            badge(true);
+            const i = conv.installer;
+            notifySupport(`Bericht van ${i.naam || i.username}`, m.message.photo ? "📷 Foto" : (m.message.tr?.nl || m.message.text));
+          }
           ackVisible();
         }
       }
@@ -165,6 +188,57 @@
       render();
     }
   }
+
+  // ── Meldingen voor support (Windows-melding + geluid + knipperende titel) ──
+  let audioCtx = null, notifiedConv = null, titleTimer = null;
+  const baseTitle = document.title;
+  function unlockSound() {               // na een klik van de gebruiker mag de browser geluid afspelen
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch {}
+  }
+  function beep() {
+    if (!audioCtx) return;
+    try {
+      const t0 = audioCtx.currentTime;
+      [[880, 0], [1175, 0.18]].forEach(([f, d]) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.25, t0 + d + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.16);
+        o.connect(g).connect(audioCtx.destination); o.start(t0 + d); o.stop(t0 + d + 0.17);
+      });
+    } catch {}
+  }
+  const supportLooking = () => document.visibilityState === "visible" && document.getElementById("tab-support")?.classList.contains("active");
+  function flashTitle(text) {
+    clearInterval(titleTimer);
+    let on = false;
+    titleTimer = setInterval(() => {
+      if (document.visibilityState === "visible" && supportLooking()) { clearInterval(titleTimer); document.title = baseTitle; return; }
+      on = !on; document.title = on ? `🔔 ${text}` : baseTitle;
+    }, 1000);
+  }
+  function notifySupport(title, body, always) {
+    if (!info.support) return;
+    if (supportLooking() && !always) return;
+    beep();
+    if (supportLooking()) return;
+    flashTitle(title);
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        const n = new Notification(title, { body, icon: "SO-Crates_Icon.png", tag: "socrates-support", renotify: true });
+        n.onclick = () => { window.focus(); activateTab("support"); badge(false); ackVisible(); n.close(); };
+      } catch {}
+    }
+  }
+  async function askNotifyPermission() {
+    unlockSound();
+    if ("Notification" in window && Notification.permission === "default") {
+      try { await Notification.requestPermission(); } catch {}
+    }
+  }
+  document.addEventListener("visibilitychange", () => { if (supportLooking()) { clearInterval(titleTimer); document.title = baseTitle; } });
+  // Geluid vrijgeven bij de eerste klik ergens in de app (browsers blokkeren geluid zonder klik)
+  document.addEventListener("pointerdown", unlockSound, { once: true });
 
   // Berichten van de ander bevestigen zodra ze echt op het scherm staan
   // (venster zichtbaar + juiste tab actief) → afzender krijgt blauwe vinkjes
@@ -323,8 +397,17 @@
       </div>
       <button class="ts-btn ${on ? "secondary" : "primary"} sup-state-btn" data-st="${on ? "offline" : "available"}">
         ${on ? "Zet mij offline" : "Zet mij beschikbaar"}</button>
-      <p class="sup-note" style="margin-top:12px">Sluit je de app, dan sta je automatisch offline.</p></div>`;
-    el.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => send({ type: "status", status: b.dataset.st })));
+      <p class="sup-note" style="margin-top:12px">Sluit je de app, dan sta je automatisch offline.</p>
+      ${!("Notification" in window) ? "" : Notification.permission === "granted"
+        ? `<p class="sup-note">🔔 Meldingen staan aan: je krijgt een Windows-melding en een geluid bij een nieuw gesprek of bericht.</p>`
+        : Notification.permission === "denied"
+          ? `<p class="sup-note sup-error">🔕 Meldingen zijn geblokkeerd in je browser. Klik op het slotje links van het webadres → Meldingen → Toestaan, en herlaad de pagina.</p>`
+          : `<p class="sup-note">🔔 Bij "Zet mij beschikbaar" vraagt je browser of SO!Crates meldingen mag tonen — kies <b>Toestaan</b>.</p>`}
+      </div>`;
+    el.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", async () => {
+      if (b.dataset.st === "available") await askNotifyPermission();
+      send({ type: "status", status: b.dataset.st });
+    }));
   }
 
   // Gemeenschappelijk gespreksscherm
@@ -340,6 +423,7 @@
         <label class="sup-icon-btn" title="${esc((side === "desk" ? L.nl : t()).gallery)}" aria-label="${esc((side === "desk" ? L.nl : t()).gallery)}">${ICON_IMG}
           <input type="file" accept="image/*" data-photo hidden></label>
         <input type="file" accept="image/*" capture="environment" data-photo-capture hidden>
+        <button type="button" class="sup-icon-btn" data-mic title="${esc((side === "desk" ? L.nl : t()).mic)}" aria-label="${esc((side === "desk" ? L.nl : t()).mic)}">${ICON_MIC}</button>
         <textarea rows="2" placeholder="${esc(ph)}" maxlength="4000"></textarea>
         <button class="primary" data-send>${esc(sendLbl)}</button>
       </div></div>`;
@@ -364,6 +448,46 @@
         if (f && conv) await sendPhoto(f, statusEl, side);
       });
     }
+    // Spraak: opnemen → omzetten naar tekst (in de taal van deze kant) → in het tekstvak, nalezen, dan Verstuur
+    const micBtn = el.querySelector("[data-mic]");
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) micBtn.style.display = "none";
+    let rec = null, chunks = [];
+    micBtn.addEventListener("click", async () => {
+      const T = side === "desk" ? L.nl : t();
+      if (rec && rec.state === "recording") { rec.stop(); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+        const mimeType = types.find(x => MediaRecorder.isTypeSupported(x)) || "";
+        rec = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+        chunks = [];
+        rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = async () => {
+          stream.getTracks().forEach(x => x.stop());
+          micBtn.classList.remove("mic-recording"); micBtn.innerHTML = ICON_MIC; micBtn.title = T.mic;
+          micBtn.disabled = true; statusEl.textContent = T.micBusy; statusEl.className = "sup-photo-status";
+          try {
+            const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+            const lang = side === "desk" ? "nl" : langCode();
+            const res = await fetch(`${TS_API}/transcribe?language=${lang}`, {
+              method: "POST", headers: { "Content-Type": blob.type, "X-Auth-Token": authToken }, body: blob,
+            });
+            const data = await res.json();
+            if (!res.ok || !data.text) throw new Error(data.error || res.status);
+            ta.value = (ta.value ? ta.value + " " : "") + data.text.trim();
+            ta.focus();
+            statusEl.textContent = "";
+          } catch (e) {
+            statusEl.textContent = T.micErr; statusEl.className = "sup-photo-status sup-error";
+          } finally { micBtn.disabled = false; }
+        };
+        rec.start();
+        micBtn.classList.add("mic-recording"); micBtn.innerHTML = ICON_STOP; micBtn.title = T.micStop;
+      } catch (e) {
+        statusEl.textContent = T.micErr; statusEl.className = "sup-photo-status sup-error";
+      }
+    });
+
     // Camera: live beeld (pc, tablet, gsm); lukt dat niet → camera-app van het toestel
     el.querySelector("[data-cam]").addEventListener("click", async () => {
       const T = side === "desk" ? L.nl : t();
