@@ -630,3 +630,10 @@ img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover
 .sup-danger { display:inline-flex; align-items:center; gap:6px; color:#b91c1c !important; }
 .sup-danger:hover { background:#fee2e2 !important; border-color:#ef4444 !important; }
 @media (max-width:640px) { .sup-hist-row.with-del { grid-template-columns:1fr 36px; } .sup-hist-row.with-del .sup-hist-del { grid-column:2; grid-row:1; } }
+/* Drag & drop / plakken van afbeeldingen */
+.sup-conv { position:relative; }
+.sup-dropzone { position:absolute; inset:0; background:rgba(255,213,0,.18); border:3px dashed var(--brand); border-radius:10px; display:flex; align-items:center; justify-content:center; z-index:5; pointer-events:none; }
+.sup-dropzone[hidden] { display:none; }
+.sup-dropzone span { background:#fff; padding:10px 18px; border-radius:999px; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+.sup-tip { font-size:0.75rem; color:var(--muted); margin-top:6px; }
+@media (pointer:coarse) { .sup-tip { display:none; } }

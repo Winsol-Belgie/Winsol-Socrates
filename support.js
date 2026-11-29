@@ -9,7 +9,8 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { mic:"Inspreken", micStop:"Stop opname", micBusy:"Spraak omzetten…", micErr:"Spraak omzetten mislukt.",
+    nl: { drop:"Laat los om te versturen", tipDrop:"Tip: sleep een afbeelding in het gesprek of plak een schermafdruk (Ctrl+V).",
+          mic:"Inspreken", micStop:"Stop opname", micBusy:"Spraak omzetten…", micErr:"Spraak omzetten mislukt.",
           modeAi:"SO!Crates", modeAiSub:"AI-assistent, altijd beschikbaar", modeLive:"Live support", liveAvail:"{n} beschikbaar", liveBusy:"Momenteel bezet", liveOff:"Offline — stuur een mail", start:"Start chat met {n}",
           camera:"Foto nemen", gallery:"Foto kiezen", shoot:"Neem foto", switchCam:"Andere camera", cancel:"Annuleren", camErr:"Camera niet beschikbaar.",
           orig:"Toon origineel", trans:"Toon vertaling", photo:"Foto", sending:"Foto verzenden…", photoErr:"Foto verzenden mislukt.",
@@ -19,7 +20,8 @@
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { mic:"Dicter", micStop:"Arrêter l'enregistrement", micBusy:"Conversion de la voix…", micErr:"Échec de la reconnaissance vocale.",
+    fr: { drop:"Relâchez pour envoyer", tipDrop:"Astuce : glissez une image dans la conversation ou collez une capture d'écran (Ctrl+V).",
+          mic:"Dicter", micStop:"Arrêter l'enregistrement", micBusy:"Conversion de la voix…", micErr:"Échec de la reconnaissance vocale.",
           modeAi:"SO!Crates", modeAiSub:"Assistant IA, toujours disponible", modeLive:"Support en direct", liveAvail:"{n} disponible", liveBusy:"Occupé pour le moment", liveOff:"Hors ligne — envoyez un e-mail", start:"Démarrer le chat avec {n}",
           camera:"Prendre une photo", gallery:"Choisir une photo", shoot:"Prendre", switchCam:"Autre caméra", cancel:"Annuler", camErr:"Caméra indisponible.",
           orig:"Voir l'original", trans:"Voir la traduction", photo:"Photo", sending:"Envoi de la photo…", photoErr:"Échec de l'envoi de la photo.",
@@ -29,7 +31,8 @@
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { mic:"Dictate", micStop:"Stop recording", micBusy:"Converting speech…", micErr:"Speech recognition failed.",
+    en: { drop:"Drop to send", tipDrop:"Tip: drag an image into the chat or paste a screenshot (Ctrl+V).",
+          mic:"Dictate", micStop:"Stop recording", micBusy:"Converting speech…", micErr:"Speech recognition failed.",
           modeAi:"SO!Crates", modeAiSub:"AI assistant, always available", modeLive:"Live support", liveAvail:"{n} available", liveBusy:"Currently busy", liveOff:"Offline — send an e-mail", start:"Start chat with {n}",
           camera:"Take photo", gallery:"Choose photo", shoot:"Capture", switchCam:"Switch camera", cancel:"Cancel", camErr:"Camera not available.",
           orig:"Show original", trans:"Show translation", photo:"Photo", sending:"Sending photo…", photoErr:"Sending the photo failed.",
@@ -39,7 +42,8 @@
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { mic:"Diktieren", micStop:"Aufnahme stoppen", micBusy:"Sprache wird umgewandelt…", micErr:"Spracherkennung fehlgeschlagen.",
+    de: { drop:"Zum Senden loslassen", tipDrop:"Tipp: Ziehen Sie ein Bild in den Chat oder fügen Sie einen Screenshot ein (Strg+V).",
+          mic:"Diktieren", micStop:"Aufnahme stoppen", micBusy:"Sprache wird umgewandelt…", micErr:"Spracherkennung fehlgeschlagen.",
           modeAi:"SO!Crates", modeAiSub:"KI-Assistent, immer verfügbar", modeLive:"Live-Support", liveAvail:"{n} verfügbar", liveBusy:"Derzeit besetzt", liveOff:"Offline — schreiben Sie eine E-Mail", start:"Chat mit {n} starten",
           camera:"Foto aufnehmen", gallery:"Foto auswählen", shoot:"Aufnehmen", switchCam:"Andere Kamera", cancel:"Abbrechen", camErr:"Kamera nicht verfügbar.",
           orig:"Original anzeigen", trans:"Übersetzung anzeigen", photo:"Foto", sending:"Foto wird gesendet…", photoErr:"Senden des Fotos fehlgeschlagen.",
@@ -49,7 +53,8 @@
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { mic:"Dictar", micStop:"Detener grabación", micBusy:"Convirtiendo voz…", micErr:"Error en el reconocimiento de voz.",
+    es: { drop:"Suelte para enviar", tipDrop:"Consejo: arrastre una imagen al chat o pegue una captura de pantalla (Ctrl+V).",
+          mic:"Dictar", micStop:"Detener grabación", micBusy:"Convirtiendo voz…", micErr:"Error en el reconocimiento de voz.",
           modeAi:"SO!Crates", modeAiSub:"Asistente IA, siempre disponible", modeLive:"Soporte en directo", liveAvail:"{n} disponible", liveBusy:"Ocupado en este momento", liveOff:"Desconectado — envíe un correo", start:"Iniciar chat con {n}",
           camera:"Hacer foto", gallery:"Elegir foto", shoot:"Capturar", switchCam:"Cambiar cámara", cancel:"Cancelar", camErr:"Cámara no disponible.",
           orig:"Ver original", trans:"Ver traducción", photo:"Foto", sending:"Enviando foto…", photoErr:"No se pudo enviar la foto.",
@@ -59,7 +64,8 @@
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { mic:"Detta", micStop:"Ferma registrazione", micBusy:"Conversione della voce…", micErr:"Riconoscimento vocale non riuscito.",
+    it: { drop:"Rilascia per inviare", tipDrop:"Suggerimento: trascina un'immagine nella chat o incolla uno screenshot (Ctrl+V).",
+          mic:"Detta", micStop:"Ferma registrazione", micBusy:"Conversione della voce…", micErr:"Riconoscimento vocale non riuscito.",
           modeAi:"SO!Crates", modeAiSub:"Assistente IA, sempre disponibile", modeLive:"Supporto dal vivo", liveAvail:"{n} disponibile", liveBusy:"Al momento occupato", liveOff:"Offline — invia un'e-mail", start:"Avvia chat con {n}",
           camera:"Scatta foto", gallery:"Scegli foto", shoot:"Scatta", switchCam:"Cambia fotocamera", cancel:"Annulla", camErr:"Fotocamera non disponibile.",
           orig:"Mostra originale", trans:"Mostra traduzione", photo:"Foto", sending:"Invio foto…", photoErr:"Invio della foto non riuscito.",
@@ -651,6 +657,7 @@
       <div class="sup-away"></div>
       <div class="sup-msgs" aria-live="polite"></div>
       <div class="sup-photo-status"></div>
+      <div class="sup-dropzone" hidden><span>📥 ${esc((side === "desk" ? L.nl : t()).drop)}</span></div>
       <div class="composer">
         <button type="button" class="sup-icon-btn" data-cam title="${esc((side === "desk" ? L.nl : t()).camera)}" aria-label="${esc((side === "desk" ? L.nl : t()).camera)}">${ICON_CAM}</button>
         <label class="sup-icon-btn" title="${esc((side === "desk" ? L.nl : t()).gallery)}" aria-label="${esc((side === "desk" ? L.nl : t()).gallery)}">${ICON_IMG}
@@ -659,7 +666,8 @@
         <button type="button" class="sup-icon-btn" data-mic title="${esc((side === "desk" ? L.nl : t()).mic)}" aria-label="${esc((side === "desk" ? L.nl : t()).mic)}">${ICON_MIC}</button>
         <textarea rows="2" placeholder="${esc(ph)}" maxlength="4000"></textarea>
         <button class="primary" data-send>${esc(sendLbl)}</button>
-      </div></div>`;
+      </div>
+      <div class="sup-tip">${esc((side === "desk" ? L.nl : t()).tipDrop)}</div></div>`;
   }
   function wireConv(el, side, endQ) {
     const ta = el.querySelector("textarea");
@@ -686,6 +694,29 @@
         if (f && conv) await sendPhoto(f, statusEl, side);
       });
     }
+    // Afbeeldingen slepen in het gesprek, of plakken (schermafdruk, Ctrl+V)
+    const card = el.querySelector(".sup-conv");
+    const dz = el.querySelector(".sup-dropzone");
+    const imagesFrom = list => [...(list || [])].filter(f => f && f.type && f.type.startsWith("image/"));
+    const sendAll = async files => { for (const f of files) { if (conv) await sendPhoto(f, statusEl, side); } };
+    let dragDepth = 0;
+    const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
+    card.addEventListener("dragenter", e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; dz.hidden = false; });
+    card.addEventListener("dragover",  e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+    card.addEventListener("dragleave", e => { if (!hasFiles(e)) return; if (--dragDepth <= 0) { dragDepth = 0; dz.hidden = true; } });
+    card.addEventListener("drop", async e => {
+      if (!hasFiles(e)) return;
+      e.preventDefault(); dragDepth = 0; dz.hidden = true;
+      const files = imagesFrom(e.dataTransfer.files);
+      if (files.length) await sendAll(files);
+    });
+    card.addEventListener("paste", async e => {
+      const files = imagesFrom([...(e.clipboardData?.items || [])].filter(i => i.kind === "file").map(i => i.getAsFile()));
+      if (!files.length) return;           // gewone tekst plakken blijft gewoon werken
+      e.preventDefault();
+      await sendAll(files);
+    });
+
     // Spraak: opnemen → omzetten naar tekst (in de taal van deze kant) → in het tekstvak, nalezen, dan Verstuur
     const micBtn = el.querySelector("[data-mic]");
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) micBtn.style.display = "none";
