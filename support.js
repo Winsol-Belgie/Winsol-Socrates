@@ -409,32 +409,43 @@
   // of gooit een fout als er geen camera/toestemming is (dan valt de app terug op de camera-app).
   async function openCamera(T) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("no camera api");
-    let facing = "environment", stream = null;
+    // Gsm/tablet → achtercamera; pc → webcam (anders kiest Windows soms de gekoppelde gsm via "Koppeling met Windows")
+    const touch = window.matchMedia("(pointer:coarse)").matches;
+    let remembered = null;
+    try { remembered = localStorage.getItem("sup_camera") || null; } catch {}
+    let stream = null;
     const ov = document.createElement("div");
     ov.className = "sup-camera";
     ov.innerHTML = `<div class="sup-camera-box"><video autoplay playsinline muted></video>
       <div class="sup-camera-bar">
         <button type="button" class="ts-btn secondary ts-btn-sm" data-c="cancel">${esc(T.cancel)}</button>
-        <button type="button" class="ts-btn secondary ts-btn-sm" data-c="switch">🔄 ${esc(T.switchCam)}</button>
+        <select class="sup-camera-select" data-c="select" title="${esc(T.switchCam)}"></select>
         <button type="button" class="ts-btn primary" data-c="shoot">${ICON_CAM} ${esc(T.shoot)}</button>
       </div></div>`;
     const video = ov.querySelector("video");
+    const sel = ov.querySelector('[data-c="select"]');
     const stop = () => stream && stream.getTracks().forEach(tr => tr.stop());
-    const start = async () => {
+    const start = async deviceId => {
       stop();
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      const v = deviceId ? { deviceId: { exact: deviceId } } : { facingMode: touch ? "environment" : "user" };
+      stream = await navigator.mediaDevices.getUserMedia({ video: { ...v, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
       video.srcObject = stream;
+      return stream.getVideoTracks()[0]?.getSettings().deviceId || deviceId || "";
     };
-    await start();                              // fout (geen camera / geweigerd) → naar de terugval
+    let current;
+    try { current = await start(remembered); }
+    catch (e) { if (!remembered) throw e; current = await start(null); }   // onthouden camera weg → standaard
     document.body.appendChild(ov);
+    // Keuzelijst met alle camera's (namen zijn pas zichtbaar na toestemming)
     const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
-    if (cams.length < 2) ov.querySelector('[data-c="switch"]').style.display = "none";
+    if (cams.length < 2) sel.style.display = "none";
+    sel.innerHTML = cams.map((c, i) => `<option value="${esc(c.deviceId)}">${esc(c.label || "Camera " + (i + 1))}</option>`).join("");
+    sel.value = current;
     return await new Promise(resolve => {
       const done = v => { stop(); ov.remove(); resolve(v); };
       ov.querySelector('[data-c="cancel"]').onclick = () => done(null);
-      ov.querySelector('[data-c="switch"]').onclick = async () => {
-        facing = facing === "environment" ? "user" : "environment";
-        try { await start(); } catch {}
+      sel.onchange = async () => {
+        try { current = await start(sel.value); try { localStorage.setItem("sup_camera", sel.value); } catch {} } catch {}
       };
       ov.querySelector('[data-c="shoot"]').onclick = () => {
         const cv = document.createElement("canvas");
@@ -444,6 +455,7 @@
       };
     });
   }
+
   // Foto ophalen met token in de header (niet in de URL) → lokale blob-URL
   const photoCache = new Map();
   async function photoUrl(key) {
