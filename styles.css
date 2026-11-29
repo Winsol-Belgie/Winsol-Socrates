@@ -574,3 +574,13 @@ button:disabled { opacity:.6; cursor:not-allowed; }
 img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0; background:#fff; }
 .chat-mode-ico-live { width:40px; height:40px; border-radius:50%; background:var(--brand); color:#111; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
 .composer .reset-inline { flex-shrink:0; align-self:center; }
+.sup-camera-select { font-family:inherit; font-size:0.9rem; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#fff; max-width:260px; }
+/* Gsm: tekstvak bovenaan over de volle breedte, knoppen eronder (links iconen, rechts Verstuur) */
+@media (max-width: 640px) {
+  .composer { display:grid; grid-template-columns:auto auto 1fr auto; gap:8px; align-items:center; }
+  .composer > textarea { grid-column:1 / -1; grid-row:1; }
+  .composer > #sendBtn, .composer > [data-send] { grid-column:4; grid-row:2; align-self:center; }
+  .composer > .sup-icon-btn, .composer > .mic-btn, .composer > .reset-inline { grid-row:2; align-self:center; }
+  .composer > .sup-icon-btn, .composer > .mic-btn { width:44px; min-width:44px; height:44px; }
+  .composer > textarea { box-sizing:border-box; width:100%; }
+}
