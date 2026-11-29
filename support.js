@@ -274,18 +274,20 @@
     }
     rendered.desk = null;
 
-    const toggle = `<div class="sup-status-toggle">
-        <button class="ts-btn ${manual === "available" ? "on-available" : ""}" data-st="available"><span class="sup-dot available"></span>Beschikbaar</button>
-        <button class="ts-btn ${manual !== "available" ? "on-offline" : ""}" data-st="offline"><span class="sup-dot"></span>Offline</button>
-      </div>`;
+    // Eén statusbalk (huidige toestand) + één knop (de actie)
+    const on = manual === "available";
     const myGroups = (info.groups || []).map(groupName).join(", ");
     el.innerHTML = `<div class="sup-card"><h2>🎧 Support</h2>
       <p class="sup-sub">${connected() ? "Verbonden" : "Niet verbonden — opnieuw verbinden…"} · Groepen: ${esc(myGroups || "—")}</p>
-      ${toggle}
-      <p class="sup-note" style="margin-top:14px">${manual === "available"
-        ? "Je bent beschikbaar. Een nieuw gesprek verschijnt hier automatisch. Laat dit tabblad openstaan."
-        : "Je bent offline. Installateurs zien je niet als beschikbaar."}</p>
-      <p class="sup-note">Sluit je de app, dan sta je automatisch offline.</p></div>`;
+      <div class="sup-state-bar ${on ? "on" : "off"}">
+        <span class="sup-dot ${on ? "available" : ""}"></span>
+        <div><b>${on ? "Je bent BESCHIKBAAR" : "Je bent OFFLINE"}</b>
+          <small>${on ? "Installateurs kunnen een gesprek met je starten. Een nieuw gesprek verschijnt hier automatisch — laat dit tabblad openstaan."
+                      : "Installateurs zien je niet als beschikbaar."}</small></div>
+      </div>
+      <button class="ts-btn ${on ? "secondary" : "primary"} sup-state-btn" data-st="${on ? "offline" : "available"}">
+        ${on ? "Zet mij offline" : "Zet mij beschikbaar"}</button>
+      <p class="sup-note" style="margin-top:12px">Sluit je de app, dan sta je automatisch offline.</p></div>`;
     el.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => send({ type: "status", status: b.dataset.st })));
   }
 
