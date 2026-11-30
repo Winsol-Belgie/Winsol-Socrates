@@ -99,9 +99,9 @@
       <!-- TABS -->
       <div class="tabs">
         <button class="tab-btn" id="tab-btn-chat" data-tab="chat">Chat</button>
-        <button class="tab-btn" id="tab-btn-support" data-tab="support" style="display:none;">Support</button>
         <button class="tab-btn active" id="tab-btn-handleiding" data-tab="handleiding">Handleiding</button>
         <button class="tab-btn" id="tab-btn-troubleshoot" data-tab="troubleshoot">Probleemoplossing</button>
+        <button class="tab-btn" id="tab-btn-support" data-tab="support" style="display:none;">Support</button>
         <button class="tab-btn" id="tab-btn-admin" data-tab="admin" style="display:none;">Admin</button>
       </div>
 
@@ -1264,10 +1264,10 @@
         <div class="ts-step-header">
           <div class="section-title"><span class="step-badge">${n}</span><span>${step.titel}</span><span class="step-of">${manT().stepOf(n, total)}</span></div>
           <div class="ts-action-row">
-            <button class="ts-btn secondary ts-btn-sm" id="man-prev">${manT().btnPrev}</button>
+            <button class="ts-btn secondary ts-btn-sm man-nav-btn" id="man-prev">${manNavLabel(manT().btnPrev)}</button>
             ${isLast
               ? `<button class="ts-btn primary ts-btn-sm" id="man-finish">${manT().btnFinish}</button>`
-              : `<button class="ts-btn primary ts-btn-sm" id="man-next">${manT().btnNext}</button>`}
+              : `<button class="ts-btn primary ts-btn-sm man-nav-btn" id="man-next">${manNavLabel(manT().btnNext)}</button>`}
           </div>
         </div>
         <div class="ts-complaint-label">${manCurrentManual.naam}</div>
@@ -1336,6 +1336,14 @@
       manUpdateTabLabel();
       if (manLoaded) { manMergedData = null; manLoaded = false; manLoad(); manLoaded = true; }
     });
+
+    // Handleiding-navigatie: tekst bovenaan, pijl eronder ("← Vorige" en "Volgende →" → zelfde opbouw)
+    function manNavLabel(lbl) {
+      const m = String(lbl).match(/^\s*([←→])\s*(.+)$/) || String(lbl).match(/^(.+?)\s*([←→])\s*$/);
+      if (!m) return escHtml(lbl);
+      const [arrow, text] = /[←→]/.test(m[1]) ? [m[1], m[2]] : [m[2], m[1]];
+      return `<span class="man-nav-txt">${escHtml(text)}</span><span class="man-nav-arrow">${arrow}</span>`;
+    }
 
     function escHtml(str) {
       return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
