@@ -9,7 +9,9 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { drop:"Laat los om te versturen", tipDrop:"Tip: sleep een afbeelding in het gesprek of plak een schermafdruk (Ctrl+V).",
+    nl: { pTitle:"Voor je start: privacy", pAccept:"Akkoord, start de chat", pCancel:"Annuleren",
+          pBody:["Je gesprek en je foto's worden bewaard om je te helpen en onze service te verbeteren: tekst 24 maanden en foto's 12 maanden na het afsluiten van het gesprek. Daarna worden ze automatisch gewist.", "Berichten worden automatisch vertaald via een AI-dienst (OpenAI). Spraak wordt omgezet naar tekst; de opname zelf wordt niet bewaard.", "Alles wordt versleuteld verstuurd en versleuteld opgeslagen in de EU. Dit is geen end-to-end-versleuteling: supportmedewerkers van Winsol en hun teamleiding kunnen je gesprekken lezen.", "Fotografeer bij voorkeur geen personen, nummerplaten of huisnummers.", "Vragen over je gegevens? Mail naar pergolasupport@winsol.eu."],
+          drop:"Laat los om te versturen", tipDrop:"Tip: sleep een afbeelding in het gesprek of plak een schermafdruk (Ctrl+V).",
           mic:"Inspreken", micStop:"Stop opname", micBusy:"Spraak omzetten…", micErr:"Spraak omzetten mislukt.",
           modeAi:"SO!Crates", modeAiSub:"AI-assistent, altijd beschikbaar", modeLive:"Live support", liveAvail:"{n} beschikbaar", liveBusy:"Momenteel bezet", liveOff:"Offline — stuur een mail", start:"Start chat met {n}",
           camera:"Foto nemen", gallery:"Foto kiezen", shoot:"Neem foto", switchCam:"Andere camera", cancel:"Annuleren", camErr:"Camera niet beschikbaar.",
@@ -20,7 +22,9 @@
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { drop:"Relâchez pour envoyer", tipDrop:"Astuce : glissez une image dans la conversation ou collez une capture d'écran (Ctrl+V).",
+    fr: { pTitle:"Avant de commencer : confidentialité", pAccept:"J'accepte, démarrer le chat", pCancel:"Annuler",
+          pBody:["Votre conversation et vos photos sont conservées pour vous aider et améliorer notre service : le texte 24 mois et les photos 12 mois après la clôture de la conversation. Elles sont ensuite supprimées automatiquement.", "Les messages sont traduits automatiquement par un service d'IA (OpenAI). La voix est convertie en texte ; l'enregistrement lui-même n'est pas conservé.", "Tout est transmis et stocké de manière chiffrée dans l'UE. Il ne s'agit pas d'un chiffrement de bout en bout : les collaborateurs du support Winsol et leur responsable peuvent lire vos conversations.", "Évitez de photographier des personnes, des plaques d'immatriculation ou des numéros de maison.", "Des questions sur vos données ? Écrivez à pergolasupport@winsol.eu."],
+          drop:"Relâchez pour envoyer", tipDrop:"Astuce : glissez une image dans la conversation ou collez une capture d'écran (Ctrl+V).",
           mic:"Dicter", micStop:"Arrêter l'enregistrement", micBusy:"Conversion de la voix…", micErr:"Échec de la reconnaissance vocale.",
           modeAi:"SO!Crates", modeAiSub:"Assistant IA, toujours disponible", modeLive:"Support en direct", liveAvail:"{n} disponible", liveBusy:"Occupé pour le moment", liveOff:"Hors ligne — envoyez un e-mail", start:"Démarrer le chat avec {n}",
           camera:"Prendre une photo", gallery:"Choisir une photo", shoot:"Prendre", switchCam:"Autre caméra", cancel:"Annuler", camErr:"Caméra indisponible.",
@@ -31,7 +35,9 @@
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { drop:"Drop to send", tipDrop:"Tip: drag an image into the chat or paste a screenshot (Ctrl+V).",
+    en: { pTitle:"Before you start: privacy", pAccept:"I agree, start the chat", pCancel:"Cancel",
+          pBody:["Your conversation and photos are kept to help you and improve our service: text for 24 months and photos for 12 months after the conversation is closed. After that they are deleted automatically.", "Messages are translated automatically by an AI service (OpenAI). Speech is converted to text; the recording itself is not kept.", "Everything is sent and stored encrypted in the EU. This is not end-to-end encryption: Winsol support staff and their team lead can read your conversations.", "Please avoid photographing people, licence plates or house numbers.", "Questions about your data? E-mail pergolasupport@winsol.eu."],
+          drop:"Drop to send", tipDrop:"Tip: drag an image into the chat or paste a screenshot (Ctrl+V).",
           mic:"Dictate", micStop:"Stop recording", micBusy:"Converting speech…", micErr:"Speech recognition failed.",
           modeAi:"SO!Crates", modeAiSub:"AI assistant, always available", modeLive:"Live support", liveAvail:"{n} available", liveBusy:"Currently busy", liveOff:"Offline — send an e-mail", start:"Start chat with {n}",
           camera:"Take photo", gallery:"Choose photo", shoot:"Capture", switchCam:"Switch camera", cancel:"Cancel", camErr:"Camera not available.",
@@ -42,7 +48,9 @@
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { drop:"Zum Senden loslassen", tipDrop:"Tipp: Ziehen Sie ein Bild in den Chat oder fügen Sie einen Screenshot ein (Strg+V).",
+    de: { pTitle:"Bevor Sie beginnen: Datenschutz", pAccept:"Einverstanden, Chat starten", pCancel:"Abbrechen",
+          pBody:["Ihr Gespräch und Ihre Fotos werden gespeichert, um Ihnen zu helfen und unseren Service zu verbessern: Text 24 Monate und Fotos 12 Monate nach Abschluss des Gesprächs. Danach werden sie automatisch gelöscht.", "Nachrichten werden automatisch von einem KI-Dienst (OpenAI) übersetzt. Sprache wird in Text umgewandelt; die Aufnahme selbst wird nicht gespeichert.", "Alles wird verschlüsselt übertragen und verschlüsselt in der EU gespeichert. Es handelt sich nicht um eine Ende-zu-Ende-Verschlüsselung: Supportmitarbeiter von Winsol und ihre Teamleitung können Ihre Gespräche lesen.", "Fotografieren Sie möglichst keine Personen, Kennzeichen oder Hausnummern.", "Fragen zu Ihren Daten? Schreiben Sie an pergolasupport@winsol.eu."],
+          drop:"Zum Senden loslassen", tipDrop:"Tipp: Ziehen Sie ein Bild in den Chat oder fügen Sie einen Screenshot ein (Strg+V).",
           mic:"Diktieren", micStop:"Aufnahme stoppen", micBusy:"Sprache wird umgewandelt…", micErr:"Spracherkennung fehlgeschlagen.",
           modeAi:"SO!Crates", modeAiSub:"KI-Assistent, immer verfügbar", modeLive:"Live-Support", liveAvail:"{n} verfügbar", liveBusy:"Derzeit besetzt", liveOff:"Offline — schreiben Sie eine E-Mail", start:"Chat mit {n} starten",
           camera:"Foto aufnehmen", gallery:"Foto auswählen", shoot:"Aufnehmen", switchCam:"Andere Kamera", cancel:"Abbrechen", camErr:"Kamera nicht verfügbar.",
@@ -53,7 +61,9 @@
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { drop:"Suelte para enviar", tipDrop:"Consejo: arrastre una imagen al chat o pegue una captura de pantalla (Ctrl+V).",
+    es: { pTitle:"Antes de empezar: privacidad", pAccept:"Acepto, iniciar el chat", pCancel:"Cancelar",
+          pBody:["Su conversación y sus fotos se conservan para ayudarle y mejorar nuestro servicio: el texto 24 meses y las fotos 12 meses después de cerrar la conversación. Después se eliminan automáticamente.", "Los mensajes se traducen automáticamente mediante un servicio de IA (OpenAI). La voz se convierte en texto; la grabación en sí no se conserva.", "Todo se envía y se almacena cifrado en la UE. No se trata de un cifrado de extremo a extremo: el personal de soporte de Winsol y su responsable pueden leer sus conversaciones.", "Evite fotografiar personas, matrículas o números de casa.", "¿Preguntas sobre sus datos? Escriba a pergolasupport@winsol.eu."],
+          drop:"Suelte para enviar", tipDrop:"Consejo: arrastre una imagen al chat o pegue una captura de pantalla (Ctrl+V).",
           mic:"Dictar", micStop:"Detener grabación", micBusy:"Convirtiendo voz…", micErr:"Error en el reconocimiento de voz.",
           modeAi:"SO!Crates", modeAiSub:"Asistente IA, siempre disponible", modeLive:"Soporte en directo", liveAvail:"{n} disponible", liveBusy:"Ocupado en este momento", liveOff:"Desconectado — envíe un correo", start:"Iniciar chat con {n}",
           camera:"Hacer foto", gallery:"Elegir foto", shoot:"Capturar", switchCam:"Cambiar cámara", cancel:"Cancelar", camErr:"Cámara no disponible.",
@@ -64,7 +74,9 @@
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { drop:"Rilascia per inviare", tipDrop:"Suggerimento: trascina un'immagine nella chat o incolla uno screenshot (Ctrl+V).",
+    it: { pTitle:"Prima di iniziare: privacy", pAccept:"Accetto, avvia la chat", pCancel:"Annulla",
+          pBody:["La conversazione e le foto vengono conservate per aiutarti e migliorare il nostro servizio: il testo per 24 mesi e le foto per 12 mesi dopo la chiusura della conversazione. Poi vengono eliminate automaticamente.", "I messaggi vengono tradotti automaticamente da un servizio di IA (OpenAI). La voce viene convertita in testo; la registrazione non viene conservata.", "Tutto viene trasmesso e archiviato in forma crittografata nell'UE. Non si tratta di crittografia end-to-end: il personale di supporto Winsol e il loro responsabile possono leggere le tue conversazioni.", "Evita di fotografare persone, targhe o numeri civici.", "Domande sui tuoi dati? Scrivi a pergolasupport@winsol.eu."],
+          drop:"Rilascia per inviare", tipDrop:"Suggerimento: trascina un'immagine nella chat o incolla uno screenshot (Ctrl+V).",
           mic:"Detta", micStop:"Ferma registrazione", micBusy:"Conversione della voce…", micErr:"Riconoscimento vocale non riuscito.",
           modeAi:"SO!Crates", modeAiSub:"Assistente IA, sempre disponibile", modeLive:"Supporto dal vivo", liveAvail:"{n} disponibile", liveBusy:"Al momento occupato", liveOff:"Offline — invia un'e-mail", start:"Avvia chat con {n}",
           camera:"Scatta foto", gallery:"Scegli foto", shoot:"Scatta", switchCam:"Cambia fotocamera", cancel:"Annulla", camErr:"Fotocamera non disponibile.",
@@ -151,6 +163,7 @@
       me = m.me; renderDesk();
       if (canArchive() && histItems === null) { renderArchive(); loadHistory(); }
       if (canStats() && !ovStats) loadStats();
+      if (authRole === "admin" && !auditData) { renderAudit(); send({ type: "audit" }); }
       return;
     }
     if (m.type === "presence") { presence = m; render(); return; }
@@ -207,11 +220,11 @@
     if (m.type === "history")     { histItems = m.items; renderArchive(); return; }
     if (m.type === "overview")    { ovLive = m; renderOverview(); return; }
     if (m.type === "stats")       { ovStats = m; renderOverview(); return; }
-    if (m.type === "historyConv") { histOpen = m.conv; renderArchive(); return; }
+    if (m.type === "historyConv") { histOpen = m.conv; renderArchive(); if (authRole === "admin") send({ type: "audit" }); return; }
     if (m.type === "convDeleted") {
       histItems = (histItems || []).filter(x => x.id !== m.convId);
       if (histOpen && histOpen.id === m.convId) histOpen = null;
-      renderArchive(); if (canStats()) loadStats();
+      renderArchive(); if (canStats()) loadStats(); if (authRole === "admin") send({ type: "audit" });
       return;
     }
     if (m.type === "noteSaved") {
@@ -219,6 +232,10 @@
       if (histOpen && histOpen.id === m.convId) histOpen.note = m.note;
       histMsg = "✓ Notitie opgeslagen"; renderArchive(); return;
     }
+    if (m.type === "consentOk") { if (me) me.consent = true; return; }
+    if (m.type === "audit")     { auditData = m; renderAudit(); return; }
+    if (m.type === "cleanupDone") { auditMsg = `✓ Opkuis uitgevoerd: ${m.photos} foto's en ${m.convs} gesprekken volgens bewaartermijn gewist, ${m.migrated || 0} bestaande gegevens alsnog versleuteld.`; send({ type: "audit" }); return; }
+    if (m.type === "error" && m.message === "consent_required") { if (me) me.consent = false; lastError = ""; renderChat(); return; }
     if (m.type === "error") {
       lastError = m.message === "not_available" ? t().notAvail : (m.message || "");
       render();
@@ -380,8 +397,14 @@
       const grp = selGroup, reason = list.some(s => s.status === "busy") ? "busy" : "none";
       mailA.addEventListener("click", () => send({ type: "missed", group: grp, reason, mail: true }));
     }
-    el.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
-      lastError = ""; send({ type: "start", support: b.dataset.start, group: selGroup });
+    el.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", async () => {
+      lastError = "";
+      const target = b.dataset.start, grp = selGroup;
+      if (!me?.consent) {
+        if (!(await privacyDialog())) return;
+        send({ type: "consent" }); if (me) me.consent = true;
+      }
+      send({ type: "start", support: target, group: grp });
     }));
   }
 
@@ -550,6 +573,55 @@
         ${S.missed.list.map(r => `<tr><td>${dateStr(r.ts)}</td><td>${esc(r.naam)}${r.firma ? " – " + esc(r.firma) : ""}</td><td>${esc(groupName(r.group))}</td><td>${reasonLbl[r.reason] || r.reason}</td><td>${r.mail ? "✉️" : ""}</td></tr>`).join("")}
       </tbody></table>` : ""}`;
     box.querySelectorAll("[data-sup]").forEach(tr => tr.onclick = () => { ovOpenSup = ovOpenSup === tr.dataset.sup ? null : tr.dataset.sup; renderOverview(); });
+  }
+
+  // ── Privacymelding (eenmalig per installateur, bewaard in de hub) ───────────
+  function privacyDialog() {
+    const T = t();
+    return new Promise(resolve => {
+      const ov = document.createElement("div");
+      ov.className = "sup-modal";
+      ov.innerHTML = `<div class="sup-modal-box"><h2>🔒 ${esc(T.pTitle)}</h2>
+        <ul class="sup-privacy">${T.pBody.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <div class="sup-actions"><button class="ts-btn secondary ts-btn-sm" data-x="no">${esc(T.pCancel)}</button>
+          <button class="ts-btn primary" data-x="ok">${esc(T.pAccept)}</button></div></div>`;
+      document.body.appendChild(ov);
+      const done = v => { ov.remove(); resolve(v); };
+      ov.querySelector('[data-x="no"]').onclick = () => done(false);
+      ov.querySelector('[data-x="ok"]').onclick = () => done(true);
+    });
+  }
+
+  // ── Logboek inzage (enkel admin) ────────────────────────────────────────────
+  let auditData = null, auditMsg = "";
+  const AUDIT_LBL = { open: "👁 gesprek geopend", photo: "🖼 foto bekeken", note: "✏️ notitie aangepast", note_cleared: "✏️ notitie gewist",
+                      delete: "🗑 gesprek verwijderd", cleanup: "🧹 opkuis handmatig gestart" };
+  function renderAudit() {
+    const root = document.getElementById("sup-desk");
+    if (!root || stopped || authRole !== "admin") return;
+    let box = root.querySelector("#sup-audit");
+    if (!box) { box = document.createElement("div"); box.id = "sup-audit"; root.appendChild(box); }
+    const A = auditData;
+    const rows = (A?.items || []).map(r => {
+      const d = r.detail || {};
+      const conv = d.installer ? `${esc(d.installer)}${d.firma ? " – " + esc(d.firma) : ""}<small>${esc(groupName(d.group || ""))}${d.closed ? " · afgesloten " + dateStr(d.closed) : ""}${r.action === "delete" ? ` · ${d.msgs} ber., ${d.photos} foto's` : ""}</small>`
+        : r.action === "cleanup" ? `<small>${d.photos} foto's, ${d.convs} gesprekken, ${d.migrated || 0} versleuteld</small>` : "—";
+      return `<tr class="${r.action === "delete" ? "sup-audit-del" : ""}"><td>${dateStr(r.ts)}</td><td><b>${esc(r.actorNaam)}</b><small>${esc(r.role || "")}</small></td>
+        <td>${AUDIT_LBL[r.action] || esc(r.action)}</td><td>${conv}</td></tr>`;
+    }).join("");
+    box.innerHTML = `<div class="sup-card" style="margin-top:12px"><h2>🔍 Logboek inzage <small class="sup-note">(enkel admins)</small></h2>
+      <p class="sup-note">${A ? (A.encryption ? "🔒 Versleuteling in de opslag: <b>actief</b>." : "⚠️ Versleuteling in de opslag: <b>niet actief</b> (secret SUPPORT_ENC_KEY ontbreekt).") : ""}
+        Wie opende, wijzigde of verwijderde een afgesloten gesprek. Wordt 24 maanden bewaard en kan niet via de app gewist worden.</p>
+      <div class="sup-actions" style="margin:6px 0 10px"><button class="ts-btn secondary ts-btn-sm" data-ref>↻ Vernieuwen</button>
+        <button class="ts-btn secondary ts-btn-sm" data-clean>🧹 Opkuis + versleuteling nu uitvoeren</button><span class="sup-note">${esc(auditMsg)}</span></div>
+      ${rows ? `<div style="max-height:50vh;overflow:auto"><table class="sup-table"><thead><tr><th>Wanneer</th><th>Wie</th><th>Actie</th><th>Gesprek</th></tr></thead><tbody>${rows}</tbody></table></div>`
+             : `<p class="sup-note">${A ? "Nog geen inzage gelogd." : "Laden…"}</p>`}</div>`;
+    box.querySelector("[data-ref]").onclick = () => { auditMsg = ""; send({ type: "audit" }); };
+    box.querySelector("[data-clean]").onclick = () => {
+      if (confirm("Opkuis nu uitvoeren? Gesprekken en foto's die ouder zijn dan de bewaartermijn worden gewist, en bestaande leesbare gegevens worden versleuteld.")) {
+        auditMsg = "Bezig…"; renderAudit(); send({ type: "cleanupNow" });
+      }
+    };
   }
 
   // ── Afsluiten met notitie (support) ─────────────────────────────────────────
@@ -934,7 +1006,7 @@
     stopped = false; backoff = 1000;
     me = null; conv = null; selGroup = null; lastNotice = ""; lastError = ""; chatMode = "ai";
     histItems = null; histQuery = ""; histOpen = null; lastClosedForNote = null;
-    ovLive = null; ovStats = null; ovOpenSup = null; clearInterval(ovTimer);
+    ovLive = null; ovStats = null; ovOpenSup = null; clearInterval(ovTimer); auditData = null; auditMsg = "";
     rendered.chat = rendered.desk = null;
     const old = ws; ws = null;
     if (old) { try { old.close(); } catch {} }
@@ -969,5 +1041,6 @@
     badge(false);
     if (canArchive() && !histOpen) loadHistory();
     if (canStats()) { loadStats(); send({ type: "overviewGet" }); }
+    if (authRole === "admin") send({ type: "audit" });
   });
 })();

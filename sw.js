@@ -1,48 +1,52 @@
 // SO!Crates Service Worker
-const CACHE    = "socrates-v2";
-const STATIC   = ["/", "/index.html", "/app.js", "/styles.css", "/manifest.json",
-                  "/SO-Crates_Icon.png", "/SO-Crates_Logo_mini.png",
-                  "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"];
+// - Pagina, code en data: NETWERK EERST (altijd de nieuwste versie; cache enkel als terugval zonder netwerk)
+// - Afbeeldingen/iconen van de app: cache eerst (snel), op de achtergrond bijgewerkt
+// - Worker-API (login, chat, foto's, handleidingen, live support): nooit via de service worker
+// VERSION ophogen bij wijzigingen aan dit bestand → app toont "Nieuwe versie beschikbaar".
+const VERSION = "socrates-2026-11-30";
+const CORE = ["./", "./index.html", "./app.js", "./support.js", "./styles.css", "./manifest.json",
+              "./icon-192.png", "./icon-512.png", "./SO-Crates_Icon.png", "./SO-Crates_Logo_mini.png"];
 
-// Installatie: cache alle statische bestanden
 self.addEventListener("install", e => {
-  e.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(STATIC)).then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).catch(() => {}));
 });
 
-// Activatie: verwijder oude caches
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// Fetch: cache-first voor statische assets, network-first voor API
-self.addEventListener("fetch", e => {
-  const url = new URL(e.request.url);
+// De pagina vraagt om de nieuwe versie meteen te activeren (knop "Herladen")
+self.addEventListener("message", e => { if (e.data === "SKIP_WAITING") self.skipWaiting(); });
 
-  // API-calls (worker): altijd via netwerk, nooit cachen
-  if (url.hostname.endsWith("workers.dev") || url.hostname.endsWith("winsol.eu")) {
-    e.respondWith(fetch(e.request).catch(() => new Response(
-      JSON.stringify({ error: "Offline — geen verbinding met de server." }),
-      { status: 503, headers: { "Content-Type": "application/json" } }
-    )));
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;                         // POST (foto's, chat …) → gewoon netwerk
+  const url = new URL(req.url);
+  const sameOrigin = url.origin === self.location.origin;
+  const isCdn = url.hostname === "cdnjs.cloudflare.com";
+  if (!sameOrigin && !isCdn) return;                        // worker-API en andere sites → gewoon netwerk
+  if (sameOrigin && !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
+
+  const isImage = /\.(png|jpe?g|webp|svg|ico)$/i.test(url.pathname);
+  if (isImage || isCdn) {
+    // cache eerst, ondertussen bijwerken
+    e.respondWith(caches.open(VERSION).then(async c => {
+      const hit = await c.match(req);
+      const net = fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
+      return hit || net;
+    }));
     return;
   }
-
-  // Statische assets: cache-first
+  // netwerk eerst (HTML, JS, CSS, JSON)
+  // (een navigatie-Request mag niet met extra opties gekopieerd worden → dan via de URL)
+  const fresh = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req, { cache: "no-cache" });
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(res => {
-        if (res.ok && e.request.method === "GET") {
-          caches.open(CACHE).then(cache => cache.put(e.request, res.clone()));
-        }
-        return res;
-      });
-    })
+    fresh
+      .then(res => { if (res.ok) caches.open(VERSION).then(c => c.put(req, res.clone())); return res; })
+      .catch(async () => (await caches.match(req)) || (req.mode === "navigate" ? caches.match("./index.html") : Response.error()))
   );
 });
