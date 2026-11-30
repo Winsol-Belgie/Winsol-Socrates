@@ -9,7 +9,8 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { pTitle:"Voor je start: privacy", pAccept:"Akkoord, start de chat", pCancel:"Annuleren",
+    nl: { myTitle:"Mijn gesprekken", mySub:"Je laatste {max} afgesloten gesprekken van de afgelopen {days} dagen.", myNone:"Nog geen afgesloten gesprekken.", msgsN:"ber.", closedByOther:"{n} heeft het gesprek afgesloten.", closedByMe:"Je hebt het gesprek afgesloten.", newChat:"Nieuw gesprek", pdf:"Bewaar als PDF / afdrukken", convWith:"Gesprek met {n}", you:"Jij", printTitle:"Supportgesprek Winsol", printHint:"Tip: kies „Opslaan als PDF” als printer.", readonly:"Afgesloten gesprek — enkel lezen.",
+          pTitle:"Voor je start: privacy", pAccept:"Akkoord, start de chat", pCancel:"Annuleren",
           pBody:["Je gesprek en je foto's worden bewaard om je te helpen en onze service te verbeteren: tekst 24 maanden en foto's 12 maanden na het afsluiten van het gesprek. Daarna worden ze automatisch gewist.", "Berichten worden automatisch vertaald via een AI-dienst (OpenAI). Spraak wordt omgezet naar tekst; de opname zelf wordt niet bewaard.", "Alles wordt versleuteld verstuurd en versleuteld opgeslagen in de EU. Dit is geen end-to-end-versleuteling: supportmedewerkers van Winsol en hun teamleiding kunnen je gesprekken lezen.", "Fotografeer bij voorkeur geen personen, nummerplaten of huisnummers.", "Vragen over je gegevens? Mail naar pergolasupport@winsol.eu."],
           drop:"Laat los om te versturen", tipDrop:"Tip: sleep een afbeelding in het gesprek of plak een schermafdruk (Ctrl+V).",
           mic:"Inspreken", micStop:"Stop opname", micBusy:"Spraak omzetten…", micErr:"Spraak omzetten mislukt.",
@@ -22,7 +23,8 @@
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { pTitle:"Avant de commencer : confidentialité", pAccept:"J'accepte, démarrer le chat", pCancel:"Annuler",
+    fr: { myTitle:"Mes conversations", mySub:"Vos {max} dernières conversations clôturées des {days} derniers jours.", myNone:"Pas encore de conversations clôturées.", msgsN:"msg.", closedByOther:"{n} a clôturé la conversation.", closedByMe:"Vous avez clôturé la conversation.", newChat:"Nouvelle conversation", pdf:"Enregistrer en PDF / imprimer", convWith:"Conversation avec {n}", you:"Vous", printTitle:"Conversation support Winsol", printHint:"Astuce : choisissez « Enregistrer au format PDF » comme imprimante.", readonly:"Conversation clôturée — lecture seule.",
+          pTitle:"Avant de commencer : confidentialité", pAccept:"J'accepte, démarrer le chat", pCancel:"Annuler",
           pBody:["Votre conversation et vos photos sont conservées pour vous aider et améliorer notre service : le texte 24 mois et les photos 12 mois après la clôture de la conversation. Elles sont ensuite supprimées automatiquement.", "Les messages sont traduits automatiquement par un service d'IA (OpenAI). La voix est convertie en texte ; l'enregistrement lui-même n'est pas conservé.", "Tout est transmis et stocké de manière chiffrée dans l'UE. Il ne s'agit pas d'un chiffrement de bout en bout : les collaborateurs du support Winsol et leur responsable peuvent lire vos conversations.", "Évitez de photographier des personnes, des plaques d'immatriculation ou des numéros de maison.", "Des questions sur vos données ? Écrivez à pergolasupport@winsol.eu."],
           drop:"Relâchez pour envoyer", tipDrop:"Astuce : glissez une image dans la conversation ou collez une capture d'écran (Ctrl+V).",
           mic:"Dicter", micStop:"Arrêter l'enregistrement", micBusy:"Conversion de la voix…", micErr:"Échec de la reconnaissance vocale.",
@@ -35,7 +37,8 @@
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { pTitle:"Before you start: privacy", pAccept:"I agree, start the chat", pCancel:"Cancel",
+    en: { myTitle:"My conversations", mySub:"Your last {max} closed conversations from the past {days} days.", myNone:"No closed conversations yet.", msgsN:"msg.", closedByOther:"{n} closed the conversation.", closedByMe:"You closed the conversation.", newChat:"New conversation", pdf:"Save as PDF / print", convWith:"Conversation with {n}", you:"You", printTitle:"Winsol support conversation", printHint:"Tip: choose “Save as PDF” as the printer.", readonly:"Closed conversation — read only.",
+          pTitle:"Before you start: privacy", pAccept:"I agree, start the chat", pCancel:"Cancel",
           pBody:["Your conversation and photos are kept to help you and improve our service: text for 24 months and photos for 12 months after the conversation is closed. After that they are deleted automatically.", "Messages are translated automatically by an AI service (OpenAI). Speech is converted to text; the recording itself is not kept.", "Everything is sent and stored encrypted in the EU. This is not end-to-end encryption: Winsol support staff and their team lead can read your conversations.", "Please avoid photographing people, licence plates or house numbers.", "Questions about your data? E-mail pergolasupport@winsol.eu."],
           drop:"Drop to send", tipDrop:"Tip: drag an image into the chat or paste a screenshot (Ctrl+V).",
           mic:"Dictate", micStop:"Stop recording", micBusy:"Converting speech…", micErr:"Speech recognition failed.",
@@ -48,7 +51,8 @@
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { pTitle:"Bevor Sie beginnen: Datenschutz", pAccept:"Einverstanden, Chat starten", pCancel:"Abbrechen",
+    de: { myTitle:"Meine Gespräche", mySub:"Ihre letzten {max} abgeschlossenen Gespräche der letzten {days} Tage.", myNone:"Noch keine abgeschlossenen Gespräche.", msgsN:"Nachr.", closedByOther:"{n} hat das Gespräch beendet.", closedByMe:"Sie haben das Gespräch beendet.", newChat:"Neues Gespräch", pdf:"Als PDF speichern / drucken", convWith:"Gespräch mit {n}", you:"Sie", printTitle:"Winsol-Supportgespräch", printHint:"Tipp: Wählen Sie „Als PDF speichern“ als Drucker.", readonly:"Beendetes Gespräch — nur lesen.",
+          pTitle:"Bevor Sie beginnen: Datenschutz", pAccept:"Einverstanden, Chat starten", pCancel:"Abbrechen",
           pBody:["Ihr Gespräch und Ihre Fotos werden gespeichert, um Ihnen zu helfen und unseren Service zu verbessern: Text 24 Monate und Fotos 12 Monate nach Abschluss des Gesprächs. Danach werden sie automatisch gelöscht.", "Nachrichten werden automatisch von einem KI-Dienst (OpenAI) übersetzt. Sprache wird in Text umgewandelt; die Aufnahme selbst wird nicht gespeichert.", "Alles wird verschlüsselt übertragen und verschlüsselt in der EU gespeichert. Es handelt sich nicht um eine Ende-zu-Ende-Verschlüsselung: Supportmitarbeiter von Winsol und ihre Teamleitung können Ihre Gespräche lesen.", "Fotografieren Sie möglichst keine Personen, Kennzeichen oder Hausnummern.", "Fragen zu Ihren Daten? Schreiben Sie an pergolasupport@winsol.eu."],
           drop:"Zum Senden loslassen", tipDrop:"Tipp: Ziehen Sie ein Bild in den Chat oder fügen Sie einen Screenshot ein (Strg+V).",
           mic:"Diktieren", micStop:"Aufnahme stoppen", micBusy:"Sprache wird umgewandelt…", micErr:"Spracherkennung fehlgeschlagen.",
@@ -61,7 +65,8 @@
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { pTitle:"Antes de empezar: privacidad", pAccept:"Acepto, iniciar el chat", pCancel:"Cancelar",
+    es: { myTitle:"Mis conversaciones", mySub:"Sus últimas {max} conversaciones cerradas de los últimos {days} días.", myNone:"Aún no hay conversaciones cerradas.", msgsN:"mens.", closedByOther:"{n} ha cerrado la conversación.", closedByMe:"Ha cerrado la conversación.", newChat:"Nueva conversación", pdf:"Guardar como PDF / imprimir", convWith:"Conversación con {n}", you:"Usted", printTitle:"Conversación de soporte Winsol", printHint:"Consejo: elija «Guardar como PDF» como impresora.", readonly:"Conversación cerrada — solo lectura.",
+          pTitle:"Antes de empezar: privacidad", pAccept:"Acepto, iniciar el chat", pCancel:"Cancelar",
           pBody:["Su conversación y sus fotos se conservan para ayudarle y mejorar nuestro servicio: el texto 24 meses y las fotos 12 meses después de cerrar la conversación. Después se eliminan automáticamente.", "Los mensajes se traducen automáticamente mediante un servicio de IA (OpenAI). La voz se convierte en texto; la grabación en sí no se conserva.", "Todo se envía y se almacena cifrado en la UE. No se trata de un cifrado de extremo a extremo: el personal de soporte de Winsol y su responsable pueden leer sus conversaciones.", "Evite fotografiar personas, matrículas o números de casa.", "¿Preguntas sobre sus datos? Escriba a pergolasupport@winsol.eu."],
           drop:"Suelte para enviar", tipDrop:"Consejo: arrastre una imagen al chat o pegue una captura de pantalla (Ctrl+V).",
           mic:"Dictar", micStop:"Detener grabación", micBusy:"Convirtiendo voz…", micErr:"Error en el reconocimiento de voz.",
@@ -74,7 +79,8 @@
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { pTitle:"Prima di iniziare: privacy", pAccept:"Accetto, avvia la chat", pCancel:"Annulla",
+    it: { myTitle:"Le mie conversazioni", mySub:"Le tue ultime {max} conversazioni chiuse degli ultimi {days} giorni.", myNone:"Nessuna conversazione chiusa.", msgsN:"mess.", closedByOther:"{n} ha chiuso la conversazione.", closedByMe:"Hai chiuso la conversazione.", newChat:"Nuova conversazione", pdf:"Salva come PDF / stampa", convWith:"Conversazione con {n}", you:"Tu", printTitle:"Conversazione di supporto Winsol", printHint:"Suggerimento: scegli «Salva come PDF» come stampante.", readonly:"Conversazione chiusa — sola lettura.",
+          pTitle:"Prima di iniziare: privacy", pAccept:"Accetto, avvia la chat", pCancel:"Annulla",
           pBody:["La conversazione e le foto vengono conservate per aiutarti e migliorare il nostro servizio: il testo per 24 mesi e le foto per 12 mesi dopo la chiusura della conversazione. Poi vengono eliminate automaticamente.", "I messaggi vengono tradotti automaticamente da un servizio di IA (OpenAI). La voce viene convertita in testo; la registrazione non viene conservata.", "Tutto viene trasmesso e archiviato in forma crittografata nell'UE. Non si tratta di crittografia end-to-end: il personale di supporto Winsol e il loro responsabile possono leggere le tue conversazioni.", "Evita di fotografare persone, targhe o numeri civici.", "Domande sui tuoi dati? Scrivi a pergolasupport@winsol.eu."],
           drop:"Rilascia per inviare", tipDrop:"Suggerimento: trascina un'immagine nella chat o incolla uno screenshot (Ctrl+V).",
           mic:"Detta", micStop:"Ferma registrazione", micBusy:"Conversione della voce…", micErr:"Riconoscimento vocale non riuscito.",
@@ -104,7 +110,9 @@
   const rendered = { chat: null, desk: null };   // conv-id die momenteel in elk paneel staat
   let ackedUpTo = 0;
   let chatMode = "ai";
-  let lastClosedForNote = null;                   // {id, naam} na afsluiten door installateur
+  let lastClosedForNote = null;
+  let roConv = null, roFrom = null;               // afgesloten gesprek (enkel lezen) bij de installateur; roFrom: "closed" | "history"
+  let myHist = null;                              // "Mijn gesprekken"                   // {id, naam} na afsluiten door installateur
   let histItems = null, histQuery = "", histOpen = null, histFocusNote = false, histMsg = "";
   let ovLive = null, ovStats = null, ovPeriod = "month", ovFrom = "", ovTo = "", ovOpenSup = null, ovTimer = null;
   const missedSent = {};                          // groep → tijdstip (gemiste vraag max. 1x per 10 min melden)                            // "ai" = SO!Crates, "live" = live support                              // hoogste id van de ander dat we al bevestigd hebben
@@ -168,6 +176,7 @@
     }
     if (m.type === "presence") { presence = m; render(); return; }
     if (m.type === "conv") {
+      roConv = null; roFrom = null;
       conv = m.conv; ackedUpTo = 0; lastNotice = ""; lastError = ""; render();
       if (isSupportSide()) {
         badge(true);
@@ -210,14 +219,17 @@
         if (!wasInstaller && m.by !== authUsername) {
           lastClosedForNote = { id: conv.id, naam: conv.installer.naam || conv.installer.username };
         }
+        if (wasInstaller) { roConv = { ...conv, status: "closed", closed: Date.now(), closedBy: m.by }; roFrom = "closed"; myHist = null; }
         conv = null; selGroup = null;
-        lastNotice = wasInstaller ? t().ended : "";
+        lastNotice = "";
       }
       render();
       if (canArchive()) loadHistory();
       return;
     }
     if (m.type === "history")     { histItems = m.items; renderArchive(); return; }
+    if (m.type === "myHistory")   { myHist = m; renderChat(); return; }
+    if (m.type === "myConv")      { roConv = m.conv; roFrom = "history"; rendered.ro = null; renderChat(); return; }
     if (m.type === "overview")    { ovLive = m; renderOverview(); return; }
     if (m.type === "stats")       { ovStats = m; renderOverview(); return; }
     if (m.type === "historyConv") { histOpen = m.conv; renderArchive(); if (authRole === "admin") send({ type: "audit" }); return; }
@@ -354,6 +366,9 @@
     }
     rendered.chat = null;
 
+    if (roConv && chatMode === "live") { renderReadOnly(el, T); return; }
+    rendered.ro = null;
+
     if (!connected()) {
       el.innerHTML = `<div class="sup-card"><div class="sup-note">${esc(T.connecting)}</div></div>`;
       return;
@@ -368,9 +383,21 @@
         const dot = st.includes("available") ? "available" : st.includes("busy") ? "busy" : "";
         return `<button class="ts-btn" data-grp="${esc(g.code)}"><span class="sup-dot ${dot}"></span>${esc(g.naam)}</button>`;
       }).join("");
+      if (myHist === null) { myHist = { items: null }; send({ type: "myHistory" }); }
+      const mh = myHist && myHist.items;
+      const myList = mh === null || mh === undefined ? `<p class="sup-note">…</p>`
+        : mh.length ? mh.map(x => `<button class="sup-my-row" data-my="${esc(x.id)}">
+            <span class="sup-hist-date">${dateStr(x.closed)}</span>
+            <span><b>${esc(fmt(T.convWith, x.supportNaam))}</b><small>${esc(groupName(x.group))} · ${x.n} ${esc(T.msgsN)}${x.np ? " · 📷 " + x.np : ""}</small></span>
+            <span class="sup-my-open">›</span></button>`).join("")
+        : `<p class="sup-note">${esc(T.myNone)}</p>`;
       el.innerHTML = `<div class="sup-card">${notice}<h2>💬 ${esc(T.title)}</h2><p class="sup-sub">${esc(T.sub)} ${esc(T.choose)}:</p>
-        <div class="sup-groups">${btns || `<span class="sup-note">${esc(T.none)}</span>`}</div>${err}</div>`;
+        <div class="sup-groups">${btns || `<span class="sup-note">${esc(T.none)}</span>`}</div>${err}</div>
+        <div class="sup-card" style="margin-top:12px"><h2>🕘 ${esc(T.myTitle)}</h2>
+          <p class="sup-sub">${esc(T.mySub.replace("{max}", myHist?.max || 10).replace("{days}", myHist?.days || 30))}</p>
+          <div class="sup-my-list">${myList}</div></div>`;
       el.querySelectorAll("[data-grp]").forEach(b => b.addEventListener("click", () => { selGroup = b.dataset.grp; lastError = ""; lastNotice = ""; renderChat(); }));
+      el.querySelectorAll("[data-my]").forEach(b => b.addEventListener("click", () => send({ type: "myConv", convId: b.dataset.my })));
       return;
     }
 
@@ -406,6 +433,76 @@
       }
       send({ type: "start", support: target, group: grp });
     }));
+  }
+
+  // ── Afgesloten gesprek bij de installateur: enkel lezen (A1 / B1) ──────────
+  function msgBodyFor(x, c, myLang, T) {
+    const mine = x.sender === authUsername;
+    if (x.photo === "deleted") return `<i>📷</i>`;
+    if (x.photo) return `<img class="sup-photo" data-key="${esc(x.photo)}" alt="${esc(T.photo)}">`;
+    const tr = !mine && x.tr && x.tr[myLang];
+    return esc(tr || x.text).replace(/\n/g, "<br>") + (tr ? `<div class="sup-orig">${esc(x.text)}</div>` : "");
+  }
+  function renderReadOnly(el, T) {
+    const c = roConv, myLang = langCode();
+    if (rendered.ro === c.id + myLang) return;
+    rendered.ro = c.id + myLang;
+    const partner = c.support.naam || c.support.username;
+    const banner = roFrom === "closed"
+      ? (c.closedBy === authUsername ? T.closedByMe : fmt(T.closedByOther, partner)) : T.readonly;
+    const msgs = c.messages.map(x => `<div class="msg ${x.sender === authUsername ? "user" : "assistant"}"><div class="bubble">${msgBodyFor(x, c, myLang, T)}<div class="sup-time">${timeStr(x.ts)}</div></div></div>`).join("");
+    el.innerHTML = `<div class="sup-card sup-conv">
+      <div class="sup-conv-head"><div class="sup-who"><b>${esc(fmt(T.convWith, partner))}<small>${esc(groupName(c.group))} · ${dateStr(c.created)}</small></b></div></div>
+      <div class="sup-banner">🔒 ${esc(banner)}</div>
+      <div class="sup-msgs">${msgs}</div>
+      <div class="sup-actions">
+        ${roFrom === "closed" ? `<button class="ts-btn primary ts-btn-sm" data-new>💬 ${esc(T.newChat)}</button>` : `<button class="ts-btn secondary ts-btn-sm" data-back>← ${esc(T.back)}</button>`}
+        <button class="ts-btn secondary ts-btn-sm" data-pdf>⬇ ${esc(T.pdf)}</button>
+      </div></div>`;
+    const box = el.querySelector(".sup-msgs"); box.scrollTop = box.scrollHeight;
+    el.querySelectorAll("img[data-key]").forEach(img => photoUrl(img.dataset.key)
+      .then(u => { img.src = u; img.onclick = () => openPhoto(u); }).catch(() => img.replaceWith(document.createTextNode("📷"))));
+    const leave = () => { roConv = null; roFrom = null; rendered.ro = null; selGroup = null; renderChat(); };
+    el.querySelector("[data-new]")?.addEventListener("click", leave);
+    el.querySelector("[data-back]")?.addEventListener("click", leave);
+    el.querySelector("[data-pdf]").addEventListener("click", () => printConv(c, T));
+  }
+
+  // A2: afdrukken / bewaren als PDF (in de browser, in de taal van de installateur, met foto's)
+  async function printConv(c, T) {
+    const myLang = langCode(), partner = c.support.naam || c.support.username;
+    const imgs = {};
+    for (const x of c.messages) if (x.photo && x.photo !== "deleted") { try { imgs[x.photo] = await photoUrl(x.photo); } catch {} }
+    const rows = c.messages.map(x => {
+      const mine = x.sender === authUsername;
+      const who = mine ? T.you : partner;
+      const tr = !mine && x.tr && x.tr[myLang];
+      const body = x.photo === "deleted" ? "<i>📷</i>"
+        : x.photo ? (imgs[x.photo] ? `<img src="${imgs[x.photo]}">` : "📷")
+        : esc(tr || x.text).replace(/\n/g, "<br>") + (tr ? `<div class="o">${esc(x.text)}</div>` : "");
+      return `<div class="m ${mine ? "me" : ""}"><div class="h"><b>${esc(who)}</b> · ${dateStr(x.ts)}</div><div class="b">${body}</div></div>`;
+    }).join("");
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(T.printTitle)}</title><style>
+      body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:24px;font-size:12pt}
+      h1{font-size:16pt;margin:0 0 4px} .meta{color:#555;margin-bottom:16px;font-size:10pt}
+      .m{border:1px solid #ddd;border-radius:8px;padding:8px 10px;margin:0 0 8px;page-break-inside:avoid}
+      .m.me{background:#fff8d1;border-color:#f5d77a} .h{font-size:9pt;color:#555;margin-bottom:4px}
+      .o{font-size:9pt;color:#777;font-style:italic;margin-top:4px} img{max-width:320px;max-height:320px;border-radius:6px}
+      .hint{color:#888;font-size:9pt;margin-top:16px} @media print{.hint{display:none}}
+    </style></head><body>
+      <h1>${esc(T.printTitle)}</h1>
+      <div class="meta">${esc(fmt(T.convWith, partner))} · ${esc(groupName(c.group))} · ${dateStr(c.created)}${c.closed ? " – " + dateStr(c.closed) : ""}</div>
+      ${rows}<div class="hint">${esc(T.printHint)}</div></body></html>`;
+    const fr = document.createElement("iframe");
+    fr.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    document.body.appendChild(fr);
+    fr.srcdoc = html;
+    fr.onload = async () => {
+      const d = fr.contentDocument;
+      await Promise.all([...d.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+      fr.contentWindow.focus(); fr.contentWindow.print();
+      setTimeout(() => fr.remove(), 60000);
+    };
   }
 
   // Twee grote keuzes bovenaan de Chat-tab; tijdens een live gesprek verborgen
@@ -1006,6 +1103,7 @@
     stopped = false; backoff = 1000;
     me = null; conv = null; selGroup = null; lastNotice = ""; lastError = ""; chatMode = "ai";
     histItems = null; histQuery = ""; histOpen = null; lastClosedForNote = null;
+    roConv = null; roFrom = null; myHist = null; rendered.ro = null;
     ovLive = null; ovStats = null; ovOpenSup = null; clearInterval(ovTimer); auditData = null; auditMsg = "";
     rendered.chat = rendered.desk = null;
     const old = ws; ws = null;
