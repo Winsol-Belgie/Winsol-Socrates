@@ -657,3 +657,11 @@ img.chat-mode-ico { width:40px; height:40px; border-radius:50%; object-fit:cover
 .sup-my-row small { display:block; color:var(--muted); font-size:0.78rem; }
 .sup-my-open { color:var(--muted); font-size:1.3rem; }
 @media (max-width:560px) { .sup-my-row { grid-template-columns:1fr 20px; } .sup-my-row .sup-hist-date { grid-column:1 / -1; } }
+/* Mijn gesprekken: dichtklapbaar */
+.sup-my-card summary { list-style:none; cursor:pointer; display:flex; align-items:center; }
+.sup-my-card summary::-webkit-details-marker { display:none; }
+.sup-my-card summary h2 { margin:0; flex:1; display:flex; align-items:center; gap:8px; }
+.sup-my-card summary::after { content:"▸"; color:var(--muted); font-size:1.1rem; transition:transform .15s; }
+.sup-my-card[open] summary::after { transform:rotate(90deg); }
+.sup-my-card[open] summary { margin-bottom:8px; }
+.sup-my-count { background:#f1f1f3; color:#374151; border-radius:999px; padding:1px 8px; font-size:0.78rem; font-weight:600; }
