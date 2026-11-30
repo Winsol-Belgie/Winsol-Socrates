@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" type="image/png" href="SO-Crates_Icon.png" />
     <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#f5c518" />
+    <meta name="theme-color" content="#FFD500" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="SO!Crates" />
-    <link rel="apple-touch-icon" href="SO-Crates_Icon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body>
 
@@ -35,6 +35,7 @@
           <button class="login-btn" id="login-submit-btn" type="button">Aanmelden</button>
           <div id="login-error" class="login-error"></div>
           <button class="login-guest-btn" id="login-guest-btn" type="button">Ga verder zonder login</button>
+          <button type="button" class="login-guest-btn pwa-install-login" data-install hidden>📲 Installeer app</button>
           <div id="login-contact" class="login-contact">Indien nog geen login, neem contact op met <a href="mailto:pergolasupport@winsol.eu">pergolasupport@winsol.eu</a></div>
         </div>
         <div class="language-box login-lang">
@@ -72,6 +73,7 @@
             </select>
           </div>
         </div>
+        <button type="button" class="pwa-install-btn" data-install hidden>📲 Installeer app</button>
         <span id="topbar-userinfo"><span id="topbar-loggedin">Ingelogd als</span> <b id="hero-username"></b> (<span id="topbar-role"></span>)</span>
         <button id="logoutBtn" class="btn-dark" type="button">Uitloggen</button>
       </div>
@@ -1416,11 +1418,7 @@
       });
     })();
     </script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
-    }
-  </script>
       <script src="support.js"></script>
+    <script src="pwa.js"></script>
   </body>
 </html>
