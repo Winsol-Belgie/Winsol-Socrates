@@ -112,7 +112,8 @@
   let chatMode = "ai";
   let lastClosedForNote = null;
   let roConv = null, roFrom = null;               // afgesloten gesprek (enkel lezen) bij de installateur; roFrom: "closed" | "history"
-  let myHist = null;                              // "Mijn gesprekken"                   // {id, naam} na afsluiten door installateur
+  let myHist = null;                              // "Mijn gesprekken"
+  let myOpen = false;                             // kaart "Mijn gesprekken" open/dicht (standaard dicht)                   // {id, naam} na afsluiten door installateur
   let histItems = null, histQuery = "", histOpen = null, histFocusNote = false, histMsg = "";
   let ovLive = null, ovStats = null, ovPeriod = "month", ovFrom = "", ovTo = "", ovOpenSup = null, ovTimer = null;
   const missedSent = {};                          // groep → tijdstip (gemiste vraag max. 1x per 10 min melden)                            // "ai" = SO!Crates, "live" = live support                              // hoogste id van de ander dat we al bevestigd hebben
@@ -393,9 +394,11 @@
         : `<p class="sup-note">${esc(T.myNone)}</p>`;
       el.innerHTML = `<div class="sup-card">${notice}<h2>💬 ${esc(T.title)}</h2><p class="sup-sub">${esc(T.sub)} ${esc(T.choose)}:</p>
         <div class="sup-groups">${btns || `<span class="sup-note">${esc(T.none)}</span>`}</div>${err}</div>
-        <div class="sup-card" style="margin-top:12px"><h2>🕘 ${esc(T.myTitle)}</h2>
+        <details class="sup-card sup-my-card" style="margin-top:12px" ${myOpen ? "open" : ""}>
+          <summary><h2>🕘 ${esc(T.myTitle)}${Array.isArray(mh) ? ` <span class="sup-my-count">${mh.length}</span>` : ""}</h2></summary>
           <p class="sup-sub">${esc(T.mySub.replace("{max}", myHist?.max || 10).replace("{days}", myHist?.days || 30))}</p>
-          <div class="sup-my-list">${myList}</div></div>`;
+          <div class="sup-my-list">${myList}</div></details>`;
+      el.querySelector(".sup-my-card").addEventListener("toggle", e => { myOpen = e.target.open; });
       el.querySelectorAll("[data-grp]").forEach(b => b.addEventListener("click", () => { selGroup = b.dataset.grp; lastError = ""; lastNotice = ""; renderChat(); }));
       el.querySelectorAll("[data-my]").forEach(b => b.addEventListener("click", () => send({ type: "myConv", convId: b.dataset.my })));
       return;
