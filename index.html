@@ -16,6 +16,16 @@
     <link rel="apple-touch-icon" href="app-apple-touch-icon.png" />
   </head>
   <body>
+    <!-- Laadscherm: meteen zichtbaar, verdwijnt zodra login of app getoond wordt -->
+    <div id="boot-screen" class="boot-screen">
+      <img src="app-icon-192.png" alt="" class="boot-logo" />
+      <div class="boot-title">Winsol SO!Crates</div>
+      <div class="boot-spinner" id="boot-spinner"></div>
+      <div class="boot-msg" id="boot-msg"></div>
+      <div class="boot-actions" id="boot-actions" hidden>
+        <button type="button" class="login-btn" id="boot-retry">Opnieuw proberen</button>
+      </div>
+    </div>
 
     <!-- ── LOGIN SCHERM ──────────────────────────────────────────────────── -->
     <div id="login-screen" style="display:none;">
@@ -504,7 +514,9 @@
     }
 
     let authSupport = false, authSupervisor = false;
+    function hideBoot() { const b = document.getElementById("boot-screen"); if (b) b.style.display = "none"; }
     function showApp(username, role, info) {
+      hideBoot();
       authUsername = username;
       authRole     = role;
       authSupport  = !!(info && info.support);
@@ -557,6 +569,7 @@
     }
 
     function showLogin() {
+      hideBoot();
       document.getElementById("login-screen").style.display = "flex";
       document.getElementById("main-app").style.display     = "none";
     }
@@ -657,23 +670,33 @@
       const token = localStorage.getItem("socrates_token");
       if (!token) { showLogin(); return; }
       authToken = token;
+      const msg = document.getElementById("boot-msg"), acts = document.getElementById("boot-actions"), spin = document.getElementById("boot-spinner");
+      if (msg) { msg.textContent = ""; acts.hidden = true; spin.hidden = false; }
+      const ctrl = new AbortController();
+      const slow = setTimeout(() => { if (msg) msg.textContent = "Even geduld, de server antwoordt traag…"; }, 3000);
+      const stop = setTimeout(() => ctrl.abort(), 8000);
       try {
-        const res  = await fetch(`${TS_API}/auth/me`, { headers: { "X-Auth-Token": token } });
+        const res = await fetch(`${TS_API}/auth/me`, { headers: { "X-Auth-Token": token }, signal: ctrl.signal, cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           showApp(data.username, data.role, data);
-        } else {
+        } else if (res.status === 401) {
+          // Sessie echt verlopen of ongeldig → opnieuw aanmelden
           localStorage.removeItem("socrates_token");
           authToken = null;
           showLogin();
+        } else {
+          throw new Error("HTTP " + res.status);
         }
-      } catch {
-        // Offline of worker onbeschikbaar: toon login zodat gebruiker kan proberen
-        localStorage.removeItem("socrates_token");
-        authToken = null;
-        showLogin();
-      }
+      } catch (e) {
+        // Geen verbinding of server traag: aanmelding NIET wissen, wel opnieuw laten proberen
+        if (msg) {
+          msg.textContent = "Geen verbinding met de server. Controleer je internet en probeer opnieuw.";
+          acts.hidden = false; spin.hidden = true;
+        }
+      } finally { clearTimeout(slow); clearTimeout(stop); }
     }
+    document.getElementById("boot-retry").addEventListener("click", checkSession);
 
     checkSession();
 

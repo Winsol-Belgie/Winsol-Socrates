@@ -3,7 +3,7 @@
 // - Afbeeldingen/iconen van de app: cache eerst (snel), op de achtergrond bijgewerkt
 // - Worker-API (login, chat, foto's, handleidingen, live support): nooit via de service worker
 // VERSION ophogen bij wijzigingen aan dit bestand → app toont "Nieuwe versie beschikbaar".
-const VERSION = "socrates-2026-11-30c";
+const VERSION = "socrates-2026-12-08";
 const CORE = ["./", "./index.html", "./app.js", "./support.js", "./styles.css", "./manifest.json",
               "./app-icon-192.png", "./app-icon-512.png", "./app-favicon-32.png", "./SO-Crates_Icon.png", "./SO-Crates_Logo_mini.png"];
 
@@ -41,12 +41,17 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
-  // netwerk eerst (HTML, JS, CSS, JSON)
+  // netwerk eerst (HTML, JS, CSS, JSON) — maar hooguit 3 s wachten: daarna de bewaarde versie tonen.
+  // Het netwerkantwoord wordt op de achtergrond toch bewaard, zodat de volgende keer de nieuwe versie klaarstaat.
   // (een navigatie-Request mag niet met extra opties gekopieerd worden → dan via de URL)
-  const fresh = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req, { cache: "no-cache" });
-  e.respondWith(
-    fresh
-      .then(res => { if (res.ok) caches.open(VERSION).then(c => c.put(req, res.clone())); return res; })
-      .catch(async () => (await caches.match(req)) || (req.mode === "navigate" ? caches.match("./index.html") : Response.error()))
-  );
+  const fresh = (req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req, { cache: "no-cache" }))
+    .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; });
+  e.waitUntil(fresh.catch(() => {}));
+  e.respondWith((async () => {
+    const cached = await caches.match(req) || (req.mode === "navigate" ? await caches.match("./index.html") : null);
+    if (!cached) return fresh.catch(() => Response.error());
+    const timeout = new Promise(r => setTimeout(() => r(null), 3000));
+    const res = await Promise.race([fresh.catch(() => null), timeout]);
+    return res || cached;
+  })());
 });
