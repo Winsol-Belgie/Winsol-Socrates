@@ -9,7 +9,7 @@
 
   // ── Teksten voor de installateur (6 talen). Supportkant = Nederlands. ─────
   const L = {
-    nl: { myTitle:"Mijn gesprekken", mySub:"Je laatste {max} afgesloten gesprekken van de afgelopen {days} dagen.", myNone:"Nog geen afgesloten gesprekken.", msgsN:"ber.", closedByOther:"{n} heeft het gesprek afgesloten.", closedByMe:"Je hebt het gesprek afgesloten.", newChat:"Nieuw gesprek", pdf:"Bewaar als PDF / afdrukken", convWith:"Gesprek met {n}", you:"Jij", printTitle:"Supportgesprek Winsol", printHint:"Tip: kies „Opslaan als PDF” als printer.", readonly:"Afgesloten gesprek — enkel lezen.",
+    nl: { down:"Live support is tijdelijk niet beschikbaar. Stel je vraag aan SO!Crates of mail ons.", myTitle:"Mijn gesprekken", mySub:"Je laatste {max} afgesloten gesprekken van de afgelopen {days} dagen.", myNone:"Nog geen afgesloten gesprekken.", msgsN:"ber.", closedByOther:"{n} heeft het gesprek afgesloten.", closedByMe:"Je hebt het gesprek afgesloten.", newChat:"Nieuw gesprek", pdf:"Bewaar als PDF / afdrukken", convWith:"Gesprek met {n}", you:"Jij", printTitle:"Supportgesprek Winsol", printHint:"Tip: kies „Opslaan als PDF” als printer.", readonly:"Afgesloten gesprek — enkel lezen.",
           pTitle:"Voor je start: privacy", pAccept:"Akkoord, start de chat", pCancel:"Annuleren",
           pBody:["Je gesprek en je foto's worden bewaard om je te helpen en onze service te verbeteren: tekst 24 maanden en foto's 12 maanden na het afsluiten van het gesprek. Daarna worden ze automatisch gewist.", "Berichten worden automatisch vertaald via een AI-dienst (OpenAI). Spraak wordt omgezet naar tekst; de opname zelf wordt niet bewaard.", "Alles wordt versleuteld verstuurd en versleuteld opgeslagen in de EU. Dit is geen end-to-end-versleuteling: supportmedewerkers van Winsol en hun teamleiding kunnen je gesprekken lezen.", "Fotografeer bij voorkeur geen personen, nummerplaten of huisnummers.", "Vragen over je gegevens? Mail naar pergolasupport@winsol.eu."],
           drop:"Laat los om te versturen", tipDrop:"Tip: sleep een afbeelding in het gesprek of plak een schermafdruk (Ctrl+V).",
@@ -23,7 +23,7 @@
           mail:"Mail support", back:"Terug", end:"Afsluiten", endQ:"Gesprek afsluiten?", ph:"Typ je bericht…", send:"Verstuur",
           ended:"Het gesprek werd afgesloten.", away:"{n} is momenteel niet verbonden. Je bericht komt aan zodra de verbinding terug is.",
           connecting:"Verbinden met support…", notAvail:"Deze medewerker is niet meer beschikbaar.", with:"Chat met {n}" },
-    fr: { myTitle:"Mes conversations", mySub:"Vos {max} dernières conversations clôturées des {days} derniers jours.", myNone:"Pas encore de conversations clôturées.", msgsN:"msg.", closedByOther:"{n} a clôturé la conversation.", closedByMe:"Vous avez clôturé la conversation.", newChat:"Nouvelle conversation", pdf:"Enregistrer en PDF / imprimer", convWith:"Conversation avec {n}", you:"Vous", printTitle:"Conversation support Winsol", printHint:"Astuce : choisissez « Enregistrer au format PDF » comme imprimante.", readonly:"Conversation clôturée — lecture seule.",
+    fr: { down:"Le support en direct est temporairement indisponible. Posez votre question à SO!Crates ou envoyez-nous un e-mail.", myTitle:"Mes conversations", mySub:"Vos {max} dernières conversations clôturées des {days} derniers jours.", myNone:"Pas encore de conversations clôturées.", msgsN:"msg.", closedByOther:"{n} a clôturé la conversation.", closedByMe:"Vous avez clôturé la conversation.", newChat:"Nouvelle conversation", pdf:"Enregistrer en PDF / imprimer", convWith:"Conversation avec {n}", you:"Vous", printTitle:"Conversation support Winsol", printHint:"Astuce : choisissez « Enregistrer au format PDF » comme imprimante.", readonly:"Conversation clôturée — lecture seule.",
           pTitle:"Avant de commencer : confidentialité", pAccept:"J'accepte, démarrer le chat", pCancel:"Annuler",
           pBody:["Votre conversation et vos photos sont conservées pour vous aider et améliorer notre service : le texte 24 mois et les photos 12 mois après la clôture de la conversation. Elles sont ensuite supprimées automatiquement.", "Les messages sont traduits automatiquement par un service d'IA (OpenAI). La voix est convertie en texte ; l'enregistrement lui-même n'est pas conservé.", "Tout est transmis et stocké de manière chiffrée dans l'UE. Il ne s'agit pas d'un chiffrement de bout en bout : les collaborateurs du support Winsol et leur responsable peuvent lire vos conversations.", "Évitez de photographier des personnes, des plaques d'immatriculation ou des numéros de maison.", "Des questions sur vos données ? Écrivez à pergolasupport@winsol.eu."],
           drop:"Relâchez pour envoyer", tipDrop:"Astuce : glissez une image dans la conversation ou collez une capture d'écran (Ctrl+V).",
@@ -37,7 +37,7 @@
           mail:"E-mail au support", back:"Retour", end:"Terminer", endQ:"Terminer la conversation ?", ph:"Tapez votre message…", send:"Envoyer",
           ended:"La conversation est terminée.", away:"{n} n'est pas connecté pour le moment. Votre message arrivera dès le retour de la connexion.",
           connecting:"Connexion au support…", notAvail:"Ce collaborateur n'est plus disponible.", with:"Chat avec {n}" },
-    en: { myTitle:"My conversations", mySub:"Your last {max} closed conversations from the past {days} days.", myNone:"No closed conversations yet.", msgsN:"msg.", closedByOther:"{n} closed the conversation.", closedByMe:"You closed the conversation.", newChat:"New conversation", pdf:"Save as PDF / print", convWith:"Conversation with {n}", you:"You", printTitle:"Winsol support conversation", printHint:"Tip: choose “Save as PDF” as the printer.", readonly:"Closed conversation — read only.",
+    en: { down:"Live support is temporarily unavailable. Ask SO!Crates or send us an e-mail.", myTitle:"My conversations", mySub:"Your last {max} closed conversations from the past {days} days.", myNone:"No closed conversations yet.", msgsN:"msg.", closedByOther:"{n} closed the conversation.", closedByMe:"You closed the conversation.", newChat:"New conversation", pdf:"Save as PDF / print", convWith:"Conversation with {n}", you:"You", printTitle:"Winsol support conversation", printHint:"Tip: choose “Save as PDF” as the printer.", readonly:"Closed conversation — read only.",
           pTitle:"Before you start: privacy", pAccept:"I agree, start the chat", pCancel:"Cancel",
           pBody:["Your conversation and photos are kept to help you and improve our service: text for 24 months and photos for 12 months after the conversation is closed. After that they are deleted automatically.", "Messages are translated automatically by an AI service (OpenAI). Speech is converted to text; the recording itself is not kept.", "Everything is sent and stored encrypted in the EU. This is not end-to-end encryption: Winsol support staff and their team lead can read your conversations.", "Please avoid photographing people, licence plates or house numbers.", "Questions about your data? E-mail pergolasupport@winsol.eu."],
           drop:"Drop to send", tipDrop:"Tip: drag an image into the chat or paste a screenshot (Ctrl+V).",
@@ -51,7 +51,7 @@
           mail:"E-mail support", back:"Back", end:"End chat", endQ:"End the conversation?", ph:"Type your message…", send:"Send",
           ended:"The conversation has ended.", away:"{n} is not connected at the moment. Your message will arrive as soon as the connection is back.",
           connecting:"Connecting to support…", notAvail:"This colleague is no longer available.", with:"Chat with {n}" },
-    de: { myTitle:"Meine Gespräche", mySub:"Ihre letzten {max} abgeschlossenen Gespräche der letzten {days} Tage.", myNone:"Noch keine abgeschlossenen Gespräche.", msgsN:"Nachr.", closedByOther:"{n} hat das Gespräch beendet.", closedByMe:"Sie haben das Gespräch beendet.", newChat:"Neues Gespräch", pdf:"Als PDF speichern / drucken", convWith:"Gespräch mit {n}", you:"Sie", printTitle:"Winsol-Supportgespräch", printHint:"Tipp: Wählen Sie „Als PDF speichern“ als Drucker.", readonly:"Beendetes Gespräch — nur lesen.",
+    de: { down:"Der Live-Support ist vorübergehend nicht verfügbar. Fragen Sie SO!Crates oder schreiben Sie uns eine E-Mail.", myTitle:"Meine Gespräche", mySub:"Ihre letzten {max} abgeschlossenen Gespräche der letzten {days} Tage.", myNone:"Noch keine abgeschlossenen Gespräche.", msgsN:"Nachr.", closedByOther:"{n} hat das Gespräch beendet.", closedByMe:"Sie haben das Gespräch beendet.", newChat:"Neues Gespräch", pdf:"Als PDF speichern / drucken", convWith:"Gespräch mit {n}", you:"Sie", printTitle:"Winsol-Supportgespräch", printHint:"Tipp: Wählen Sie „Als PDF speichern“ als Drucker.", readonly:"Beendetes Gespräch — nur lesen.",
           pTitle:"Bevor Sie beginnen: Datenschutz", pAccept:"Einverstanden, Chat starten", pCancel:"Abbrechen",
           pBody:["Ihr Gespräch und Ihre Fotos werden gespeichert, um Ihnen zu helfen und unseren Service zu verbessern: Text 24 Monate und Fotos 12 Monate nach Abschluss des Gesprächs. Danach werden sie automatisch gelöscht.", "Nachrichten werden automatisch von einem KI-Dienst (OpenAI) übersetzt. Sprache wird in Text umgewandelt; die Aufnahme selbst wird nicht gespeichert.", "Alles wird verschlüsselt übertragen und verschlüsselt in der EU gespeichert. Es handelt sich nicht um eine Ende-zu-Ende-Verschlüsselung: Supportmitarbeiter von Winsol und ihre Teamleitung können Ihre Gespräche lesen.", "Fotografieren Sie möglichst keine Personen, Kennzeichen oder Hausnummern.", "Fragen zu Ihren Daten? Schreiben Sie an pergolasupport@winsol.eu."],
           drop:"Zum Senden loslassen", tipDrop:"Tipp: Ziehen Sie ein Bild in den Chat oder fügen Sie einen Screenshot ein (Strg+V).",
@@ -65,7 +65,7 @@
           mail:"E-Mail an Support", back:"Zurück", end:"Beenden", endQ:"Gespräch beenden?", ph:"Nachricht eingeben…", send:"Senden",
           ended:"Das Gespräch wurde beendet.", away:"{n} ist derzeit nicht verbunden. Ihre Nachricht kommt an, sobald die Verbindung wieder steht.",
           connecting:"Verbindung zum Support…", notAvail:"Dieser Mitarbeiter ist nicht mehr verfügbar.", with:"Chat mit {n}" },
-    es: { myTitle:"Mis conversaciones", mySub:"Sus últimas {max} conversaciones cerradas de los últimos {days} días.", myNone:"Aún no hay conversaciones cerradas.", msgsN:"mens.", closedByOther:"{n} ha cerrado la conversación.", closedByMe:"Ha cerrado la conversación.", newChat:"Nueva conversación", pdf:"Guardar como PDF / imprimir", convWith:"Conversación con {n}", you:"Usted", printTitle:"Conversación de soporte Winsol", printHint:"Consejo: elija «Guardar como PDF» como impresora.", readonly:"Conversación cerrada — solo lectura.",
+    es: { down:"El soporte en directo no está disponible temporalmente. Pregunte a SO!Crates o envíenos un correo.", myTitle:"Mis conversaciones", mySub:"Sus últimas {max} conversaciones cerradas de los últimos {days} días.", myNone:"Aún no hay conversaciones cerradas.", msgsN:"mens.", closedByOther:"{n} ha cerrado la conversación.", closedByMe:"Ha cerrado la conversación.", newChat:"Nueva conversación", pdf:"Guardar como PDF / imprimir", convWith:"Conversación con {n}", you:"Usted", printTitle:"Conversación de soporte Winsol", printHint:"Consejo: elija «Guardar como PDF» como impresora.", readonly:"Conversación cerrada — solo lectura.",
           pTitle:"Antes de empezar: privacidad", pAccept:"Acepto, iniciar el chat", pCancel:"Cancelar",
           pBody:["Su conversación y sus fotos se conservan para ayudarle y mejorar nuestro servicio: el texto 24 meses y las fotos 12 meses después de cerrar la conversación. Después se eliminan automáticamente.", "Los mensajes se traducen automáticamente mediante un servicio de IA (OpenAI). La voz se convierte en texto; la grabación en sí no se conserva.", "Todo se envía y se almacena cifrado en la UE. No se trata de un cifrado de extremo a extremo: el personal de soporte de Winsol y su responsable pueden leer sus conversaciones.", "Evite fotografiar personas, matrículas o números de casa.", "¿Preguntas sobre sus datos? Escriba a pergolasupport@winsol.eu."],
           drop:"Suelte para enviar", tipDrop:"Consejo: arrastre una imagen al chat o pegue una captura de pantalla (Ctrl+V).",
@@ -79,7 +79,7 @@
           mail:"Correo a soporte", back:"Volver", end:"Finalizar", endQ:"¿Finalizar la conversación?", ph:"Escribe tu mensaje…", send:"Enviar",
           ended:"La conversación ha finalizado.", away:"{n} no está conectado en este momento. Tu mensaje llegará en cuanto vuelva la conexión.",
           connecting:"Conectando con soporte…", notAvail:"Este técnico ya no está disponible.", with:"Chat con {n}" },
-    it: { myTitle:"Le mie conversazioni", mySub:"Le tue ultime {max} conversazioni chiuse degli ultimi {days} giorni.", myNone:"Nessuna conversazione chiusa.", msgsN:"mess.", closedByOther:"{n} ha chiuso la conversazione.", closedByMe:"Hai chiuso la conversazione.", newChat:"Nuova conversazione", pdf:"Salva come PDF / stampa", convWith:"Conversazione con {n}", you:"Tu", printTitle:"Conversazione di supporto Winsol", printHint:"Suggerimento: scegli «Salva come PDF» come stampante.", readonly:"Conversazione chiusa — sola lettura.",
+    it: { down:"Il supporto dal vivo non è temporaneamente disponibile. Chiedi a SO!Crates o inviaci un'e-mail.", myTitle:"Le mie conversazioni", mySub:"Le tue ultime {max} conversazioni chiuse degli ultimi {days} giorni.", myNone:"Nessuna conversazione chiusa.", msgsN:"mess.", closedByOther:"{n} ha chiuso la conversazione.", closedByMe:"Hai chiuso la conversazione.", newChat:"Nuova conversazione", pdf:"Salva come PDF / stampa", convWith:"Conversazione con {n}", you:"Tu", printTitle:"Conversazione di supporto Winsol", printHint:"Suggerimento: scegli «Salva come PDF» come stampante.", readonly:"Conversazione chiusa — sola lettura.",
           pTitle:"Prima di iniziare: privacy", pAccept:"Accetto, avvia la chat", pCancel:"Annulla",
           pBody:["La conversazione e le foto vengono conservate per aiutarti e migliorare il nostro servizio: il testo per 24 mesi e le foto per 12 mesi dopo la chiusura della conversazione. Poi vengono eliminate automaticamente.", "I messaggi vengono tradotti automaticamente da un servizio di IA (OpenAI). La voce viene convertita in testo; la registrazione non viene conservata.", "Tutto viene trasmesso e archiviato in forma crittografata nell'UE. Non si tratta di crittografia end-to-end: il personale di supporto Winsol e il loro responsabile possono leggere le tue conversazioni.", "Evita di fotografare persone, targhe o numeri civici.", "Domande sui tuoi dati? Scrivi a pergolasupport@winsol.eu."],
           drop:"Rilascia per inviare", tipDrop:"Suggerimento: trascina un'immagine nella chat o incolla uno screenshot (Ctrl+V).",
@@ -105,6 +105,7 @@
 
   // ── Toestand ───────────────────────────────────────────────────────────────
   let ws = null, stopped = true, backoff = 1000, reconnectTimer = null, pingTimer = null;
+  let downSince = null;                            // sinds wanneer de verbinding met de hub niet lukt
   let info = {}, me = null, presence = { groups: [], supports: [] }, conv = null;
   let selGroup = null, lastNotice = "", lastError = "";
   const rendered = { chat: null, desk: null };   // conv-id die momenteel in elk paneel staat
@@ -144,7 +145,7 @@
     ws = sock;
     sock.onopen = () => {
       if (ws !== sock) return;
-      backoff = 1000;
+      backoff = 1000; downSince = null;
       clearInterval(pingTimer);
       pingTimer = setInterval(() => { try { sock.send("ping"); } catch {} }, 25000);
       render();
@@ -155,7 +156,11 @@
       handle(m);
     };
     // Alleen de huidige verbinding mag opnieuw verbinden (oude, bewust gesloten sockets niet)
-    sock.onclose = () => { if (ws !== sock) return; clearInterval(pingTimer); ws = null; render(); schedule(); };
+    sock.onclose = () => {
+      if (ws !== sock) return; clearInterval(pingTimer); ws = null;
+      if (!downSince) { downSince = Date.now(); setTimeout(render, 15500); }
+      render(); schedule();
+    };
     sock.onerror = () => { try { sock.close(); } catch {} };
   }
   function schedule() {
@@ -371,7 +376,11 @@
     rendered.ro = null;
 
     if (!connected()) {
-      el.innerHTML = `<div class="sup-card"><div class="sup-note">${esc(T.connecting)}</div></div>`;
+      // Vangnet: lukt verbinden niet binnen 15 s, dan duidelijke melding + mail i.p.v. eindeloos "Verbinden…"
+      el.innerHTML = downSince && Date.now() - downSince > 15000
+        ? `<div class="sup-card"><div class="sup-banner">⚠️ ${esc(T.down)}</div><div class="sup-actions">
+             <a class="ts-btn secondary ts-btn-sm" href="${mailHref("")}">✉️ ${esc(T.mail)}</a></div></div>`
+        : `<div class="sup-card"><div class="sup-note">${esc(T.connecting)}</div></div>`;
       return;
     }
     const notice = lastNotice ? `<div class="sup-banner">${esc(lastNotice)}</div>` : "";
@@ -1103,7 +1112,7 @@
   // ── Start / stop (aangeroepen vanuit index.html) ───────────────────────────
   window.supStart = function (profile) {
     info = profile || {};
-    stopped = false; backoff = 1000;
+    stopped = false; backoff = 1000; downSince = null;
     me = null; conv = null; selGroup = null; lastNotice = ""; lastError = ""; chatMode = "ai";
     histItems = null; histQuery = ""; histOpen = null; lastClosedForNote = null;
     roConv = null; roFrom = null; myHist = null; rendered.ro = null;

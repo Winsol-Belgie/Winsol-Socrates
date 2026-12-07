@@ -156,6 +156,17 @@
         <!-- Admin panel -->
         <div id="admin-panel">
 
+          <!-- Systeemstatus (monitor) -->
+          <div class="ts-card" style="margin-bottom:12px;" id="sys-status-card">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 style="margin:0;flex:1;">🩺 Systeemstatus <span id="sys-overall" class="sys-pill">…</span></h2>
+              <button class="ts-btn secondary ts-btn-sm" id="sys-refresh">↻ Nu controleren</button>
+            </div>
+            <div id="sys-meta" class="sys-meta"></div>
+            <div id="sys-list" class="sys-list"></div>
+            <details id="sys-incidents" class="sys-incidents"><summary>Storingen en herstel (laatste 50)</summary><div id="sys-incidents-list"></div></details>
+          </div>
+
           <!-- Excel upload sectie (matrix + handleiding) -->
           <div class="ts-card" style="margin-bottom:12px;">
             <h2>📊 Excel uploaden</h2>
@@ -917,6 +928,60 @@
       } catch (e) { el.textContent = "Woordenlijst-info niet beschikbaar: " + e.message; }
     }
     document.getElementById("tab-btn-admin").addEventListener("click", adminShowGlossaryInfo);
+
+    // ── Systeemstatus ──────────────────────────────────────────────────────
+    // 1) de browser test zelf of de worker bereikbaar is (ook als die volledig plat ligt)
+    // 2) de worker test alle koppelingen (/admin/status) en geeft de automatische controles (elke 5 min) terug
+    let sysTimer = null;
+    async function sysLoad() {
+      const listEl = document.getElementById("sys-list"), metaEl = document.getElementById("sys-meta"), pill = document.getElementById("sys-overall");
+      if (!listEl || authRole !== "admin") return;
+      pill.className = "sys-pill"; pill.textContent = "controleren…";
+      const row = (st, label, detail, ms) => `<div class="sys-row"><span class="sys-dot ${st}"></span><span class="sys-label">${escHtml(label)}</span>
+        <span class="sys-detail">${escHtml(detail || "")}</span><span class="sys-ms">${ms != null ? ms + " ms" : ""}</span></div>`;
+      const rows = [row("ok", "Webpagina (GitHub Pages)", "geladen", null)];
+      let worker = null;
+      const t0 = performance.now();
+      try {
+        const r = await fetch(`${TS_API}/health`, { cache: "no-store" });
+        worker = r.ok;
+        rows.push(row(r.ok ? "ok" : "fail", "Worker (Cloudflare)", r.ok ? "bereikbaar" : `HTTP ${r.status}`, Math.round(performance.now() - t0)));
+      } catch (e) {
+        worker = false;
+        rows.push(row("fail", "Worker (Cloudflare)", "onbereikbaar: Cloudflare of internet?", Math.round(performance.now() - t0)));
+      }
+      if (!worker) {
+        listEl.innerHTML = rows.join("");
+        pill.className = "sys-pill fail"; pill.textContent = "storing";
+        metaEl.textContent = "De worker antwoordt niet: de andere controles kunnen niet uitgevoerd worden. Zie draaiboek in de README.";
+        return;
+      }
+      try {
+        const res = await fetch(`${TS_API}/admin/status`, { headers: { "X-Auth-Token": authToken }, cache: "no-store" });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || res.status);
+        for (const c of d.checks) rows.push(row(c.status, c.label, c.detail, c.ms));
+        listEl.innerHTML = rows.join("");
+        const lbl = { ok: "alles ok", warn: "aandacht", fail: "storing" };
+        pill.className = "sys-pill " + d.overall; pill.textContent = lbl[d.overall] || d.overall;
+        const auto = d.lastAuto ? `laatste automatische controle ${new Date(d.lastAuto.checkedAt).toLocaleString("nl-BE")}` : "nog geen automatische controle (cron start na de deploy)";
+        metaEl.textContent = `Gecontroleerd ${new Date(d.checkedAt).toLocaleTimeString("nl-BE")} · ${auto} · meldingen naar Teams: ${d.alerts ? "aan" : "uit (secret ALERT_WEBHOOK_URL ontbreekt)"}`;
+        document.getElementById("sys-incidents-list").innerHTML = (d.incidents || []).length
+          ? `<table class="sup-table"><thead><tr><th>Wanneer</th><th>Onderdeel</th><th>Wat</th><th>Detail</th></tr></thead><tbody>${d.incidents.map(i =>
+              `<tr><td>${new Date(i.ts).toLocaleString("nl-BE")}</td><td>${escHtml(i.label)}</td><td>${i.change === "storing" ? "🔴 storing" : "🟢 hersteld"}</td><td>${escHtml(i.detail || "")}</td></tr>`).join("")}</tbody></table>`
+          : `<p class="sup-note">Nog geen storingen geregistreerd.</p>`;
+      } catch (e) {
+        rows.push(row("fail", "Statuscontrole", "mislukt: " + e.message, null));
+        listEl.innerHTML = rows.join("");
+        pill.className = "sys-pill fail"; pill.textContent = "storing";
+      }
+    }
+    document.getElementById("sys-refresh").addEventListener("click", sysLoad);
+    document.getElementById("tab-btn-admin").addEventListener("click", () => {
+      sysLoad();
+      clearInterval(sysTimer);
+      sysTimer = setInterval(() => { if (document.getElementById("tab-admin").classList.contains("active") && document.visibilityState === "visible") sysLoad(); }, 60000);
+    });
 
     function adminParseUsersWorkbook(workbook) {
       // Tabblad GROEPEN: CODE | NAAM | VOLGORDE   (productgroepen voor live support)
