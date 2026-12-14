@@ -192,7 +192,7 @@
         }
         notifiedConv = conv.id;
       }
-      ackVisible(); return;
+      ackVisible(); updateAppBadge(); return;
     }
     if (m.type === "msg") {
       if (conv && conv.id === m.convId) {
@@ -206,7 +206,7 @@
             const i = conv.installer;
             notifySupport(`Bericht van ${i.naam || i.username}`, m.message.photo ? "📷 Foto" : (m.message.tr?.nl || m.message.text));
           }
-          ackVisible();
+          ackVisible(); updateAppBadge();
         }
       }
       return;
@@ -229,7 +229,7 @@
         conv = null; selGroup = null;
         lastNotice = "";
       }
-      render();
+      render(); updateAppBadge();
       if (canArchive()) loadHistory();
       return;
     }
@@ -279,7 +279,7 @@
       });
     } catch {}
   }
-  const supportLooking = () => document.visibilityState === "visible" && document.getElementById("tab-support")?.classList.contains("active");
+  const supportLooking = () => document.visibilityState === "visible" && document.hasFocus() && document.getElementById("tab-support")?.classList.contains("active");
   function flashTitle(text) {
     clearInterval(titleTimer);
     let on = false;
@@ -301,6 +301,15 @@
       } catch {}
     }
   }
+  // Cijfer op het app-icoon (taakbalk/dock): aantal nog niet gelezen berichten van de installateur.
+  // Werkt enkel in de geïnstalleerde app; de kleur bepaalt de browser.
+  function updateAppBadge() {
+    if (!("setAppBadge" in navigator)) return;
+    const n = isSupportSide()
+      ? conv.messages.filter(x => x.sender !== authUsername && !x.pending && !x.delivered && x.id > ackedUpTo).length
+      : 0;
+    (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  }
   async function askNotifyPermission() {
     unlockSound();
     if ("Notification" in window && Notification.permission === "default") {
@@ -317,8 +326,10 @@
     if (!conv || document.visibilityState !== "visible") return;
     const tabId = conv.support.username === authUsername ? "tab-support" : "tab-chat";
     if (!document.getElementById(tabId)?.classList.contains("active")) return;
+    if (tabId === "tab-support" && !document.hasFocus()) return;   // venster niet actief → nog niet gelezen
     const max = conv.messages.filter(x => x.sender !== authUsername && !x.pending).reduce((a, x) => Math.max(a, x.id), 0);
     if (max > ackedUpTo) { ackedUpTo = max; send({ type: "ack", convId: conv.id, upTo: max }); }
+    updateAppBadge();
   }
 
   // ── Helpers ────────────────────────────────────────────────────────────────
@@ -1121,7 +1132,7 @@
     const old = ws; ws = null;
     if (old) { try { old.close(); } catch {} }
     clearTimeout(reconnectTimer);
-    render();
+    render(); updateAppBadge();
     connect();
   };
   window.supStop = function () {
@@ -1135,6 +1146,7 @@
     document.getElementById("tab-chat")?.classList.remove("sup-live", "mode-ai", "mode-live");
     const cm = document.getElementById("chat-mode"); if (cm) cm.innerHTML = "";
     badge(false);
+    updateAppBadge();
     updateToolbar();
   };
 
@@ -1146,6 +1158,10 @@
   // Bij elke tabwissel de Reset-knop juist tonen/verbergen en zichtbare berichten bevestigen
   document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTimeout(() => { updateToolbar(); ackVisible(); }, 0)));
   document.addEventListener("visibilitychange", ackVisible);
+  window.addEventListener("focus", () => {
+    if (supportLooking()) { clearInterval(titleTimer); document.title = baseTitle; }
+    ackVisible();
+  });
   // Support-tab openen → badge weg
   document.getElementById("tab-btn-support")?.addEventListener("click", () => {
     badge(false);
