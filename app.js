@@ -1,5 +1,5 @@
 // app.js
-const API_URL = "https://winsol-socrates-dev.gwenn-vanthournout.workers.dev/ask";
+const API_URL = "https://winsol-socrates-dev.winsol.workers.dev/ask";
 
 const chat     = document.getElementById("chat");
 const input    = document.getElementById("input");

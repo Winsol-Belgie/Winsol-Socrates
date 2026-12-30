@@ -3,7 +3,7 @@
 // - Afbeeldingen/iconen van de app: cache eerst (snel), op de achtergrond bijgewerkt
 // - Worker-API (login, chat, foto's, handleidingen, live support): nooit via de service worker
 // VERSION ophogen bij wijzigingen aan dit bestand → app toont "Nieuwe versie beschikbaar".
-const VERSION = "socrates-2026-12-14";
+const VERSION = "socrates-2026-12-30";
 const CORE = ["./", "./index.html", "./app.js", "./support.js", "./styles.css", "./manifest.json",
               "./app-icon-192.png", "./app-icon-512.png", "./app-favicon-32.png", "./SO-Crates_Icon.png", "./SO-Crates_Logo_mini.png"];
 
